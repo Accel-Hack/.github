@@ -115,7 +115,6 @@ export default function Home() {
         <div className={styles.news_summary_container_sp}>
           <NewsSummary newses={NEWSES} />
         </div>
-
         <Link
           href="/services/meguru"
           className={styles.mobile_meguru_link}
