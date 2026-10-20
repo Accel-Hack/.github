@@ -35,7 +35,6 @@
 .link_box:hover .link_box_md_subtext {
   color: var(--color-text-inverse);
 }
-
 .link_box:focus-visible {
   outline: 3px solid var(--company-color);
   outline-offset: 4px;
