@@ -54,6 +54,7 @@ const OurMessageArticle: React.FC = () => {
                   className={styles.image}
                 />
               </div>
+
               <div className={styles.title}>
                 <div className={styles.role}>{item.role}</div>
                 <div className={styles.name}>{item.name}</div>
