@@ -67,7 +67,6 @@
   height: 298px;
   overflow: hidden;
 }
-
 .image {
   object-fit: cover;
   width: auto;
@@ -82,7 +81,6 @@
   box-sizing: border-box;
   color: var(--color-text-default);
 }
-
 .card_header {
   display: flex;
   flex-direction: column;
