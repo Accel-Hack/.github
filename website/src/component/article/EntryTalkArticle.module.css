@@ -66,6 +66,7 @@
   letter-spacing: 0em;
   color: var(--color-text-inverse);
 }
+
 .small_media_note {
   display: none;
 }
