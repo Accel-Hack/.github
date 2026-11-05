@@ -26,6 +26,42 @@ const ContentFooter: React.FC = () => {
       </div>
 
       <FrameBottomLine className={styles.frame_bottom_line} />
+      <SideLineCover
+        style={{
+          position: 'absolute',
+          bottom: '0',
+          left: '18px',
+        }}
+        className={styles.cover_side_line}
+      />
+      <SideLineCover
+        style={{
+          position: 'absolute',
+          bottom: '0',
+          right: '18px',
+        }}
+        className={styles.cover_side_line}
+      />
+      <div className={styles.triangle_container}>
+        <FrameCornerTriangle
+          style={{
+            position: 'absolute',
+            top: '7px',
+            left: '18px',
+            transform: 'rotate(-90deg)',
+          }}
+          className={styles.triangle}
+        />
+        <FrameCornerTriangle
+          style={{
+            position: 'absolute',
+            top: '7px',
+            right: '18px',
+            transform: 'rotate(90deg) scaleX(-1)',
+          }}
+          className={styles.triangle}
+        />
+      </div>
     </div>
   );
 };
