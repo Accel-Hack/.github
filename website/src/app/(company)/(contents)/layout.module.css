@@ -36,20 +36,33 @@
   flex-direction: column;
 }
 
-.small_media_footer {
-  width: 100%;
-  height: auto;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.background_left_top_line {
+  position: absolute;
+  top: 0;
+  left: 12rem;
+  width: 7rem;
+  height: 7rem;
+  z-index: -1;
+  transform: translate3d(
+    calc(var(--parallax-x) * -13px),
+    calc(var(--parallax-y) * -13px),
+    0
+  );
+  transition: transform 220ms ease-out;
 }
 
-.content {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+.squares {
+  position: absolute;
+  top: 22px;
+  right: 6rem;
+  height: 2.5rem;
+  z-index: -1;
+  transform: translate3d(
+    calc(var(--parallax-x) * 20px),
+    calc(var(--parallax-y) * 20px),
+    0
+  );
+  transition: transform 260ms ease-out;
 }
 
 .tabmenu_container {
