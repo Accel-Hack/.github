@@ -3,7 +3,6 @@
 import React from 'react';
 import TabMenu from '@/component/layout/TabMenu';
 import styles from './layout.module.css';
-import Squares from '@/asset/img/layout/squares.svg';
 import ContentHeader from '@/component/molecule/ContentHeader';
 import { usePathname } from 'next/navigation';
 import { NavItem } from '@/component/molecule/PullDown';
@@ -100,8 +99,9 @@ export default function ContentLayout({
             <SmallMediaFooter />
           </footer>
         </div>
-
-        <Squares className={`${styles.squares} small_media_hidden`} />
+        <div className={styles.tabmenu_container}>
+          <TabMenu />
+        </div>
       </div>
     </div>
   );
