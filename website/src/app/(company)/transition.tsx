@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation';
 
 export default function Transition({ children }: { children?: ReactNode }) {
   const path = usePathname() ?? '/';
-  // console.log('Transition path:', path); // デバッグ用のログ
 
   return (
     <AnimatePresence mode={'wait'}>
