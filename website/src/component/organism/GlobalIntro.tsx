@@ -28,6 +28,10 @@ export default function GlobalIntro({ children, page }: GlobalIntroProps) {
     return null;
   }
 
+  if (isAccessed === null) {
+    return null;
+  }
+
   if (isAccessed === false && page === '/') {
     return (
       <>
