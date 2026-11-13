@@ -6,7 +6,6 @@ import styles from './layout.module.css';
 import ContentHeader from '@/component/molecule/ContentHeader';
 import { usePathname } from 'next/navigation';
 import { NavItem } from '@/component/molecule/PullDown';
-
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
