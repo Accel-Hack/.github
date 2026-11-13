@@ -10,7 +10,6 @@ export type LinkBoxVariant =
   | 'blog'
   | 'contact'
   | 'privacy';
-
 export type CursorVariant = 'default' | 'mint';
 
 type Props = {
