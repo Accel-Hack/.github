@@ -1,6 +1,8 @@
 import styles from '@/component/layout/ContentFooter.module.css';
 import Square from '@/asset/img/top/square.svg';
 import FrameBottomLine from '@/asset/img/layout/frame_bottom_line.svg';
+import FrameCornerTriangle from '@/asset/img/layout/frame_corner_triangle.svg';
+import SideLineCover from '@/asset/img/layout/side_line_cover.svg';
 
 import FrameCornerTriangle from '@/asset/img/layout/frame_corner_triangle.svg';
 import SideLineCover from '@/asset/img/layout/side_line_cover.svg';
