@@ -3,13 +3,14 @@
 import React from 'react';
 import TabMenu from '@/component/layout/TabMenu';
 import styles from './layout.module.css';
+
 import ContentHeader from '@/component/molecule/ContentHeader';
 import { usePathname } from 'next/navigation';
 import { NavItem } from '@/component/molecule/PullDown';
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
-
+import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 const titleMap: { [key: string]: string } = {
   about: 'About',
   service: 'Works',
@@ -98,9 +99,22 @@ export default function ContentLayout({
             <SmallMediaFooter />
           </footer>
         </div>
-        <div className={styles.tabmenu_container}>
-          <TabMenu />
-        </div>
+         {/* 左右のAccelHackのレイヤー */}
+        <div className="small_media_hidden">
+          <div className={`${styles.background} ${styles.bg_responsive}`}>
+            <div className={styles.background_logo}>
+              <AccelHackLogo
+                aria-label="AccelHack"
+                className={styles.background_logo_img}
+              />
+            </div>
+            <div className={styles.background_logo}>
+              <AccelHackLogo
+                aria-label="AccelHack"
+                className={styles.background_logo_img}
+              />
+            </div>
+          </div>
       </div>
     </div>
   );
