@@ -99,7 +99,7 @@ export default function ContentLayout({
             <SmallMediaFooter />
           </footer>
         </div>
-         {/* 左右のAccelHackのレイヤー */}
+        {/* 左右のAccelHackのレイヤー */}
         <div className="small_media_hidden">
           <div className={`${styles.background} ${styles.bg_responsive}`}>
             <div className={styles.background_logo}>
@@ -115,6 +115,7 @@ export default function ContentLayout({
               />
             </div>
           </div>
+        </div>
       </div>
     </div>
   );

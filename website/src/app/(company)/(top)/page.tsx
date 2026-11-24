@@ -144,7 +144,6 @@ export default function Home() {
         <TopDiagonalLine className={styles.top_diagonal_line} />
         <BackgroundLeftTopLine className={styles.background_left_top_line} />
       </div>
-
       <footer className={styles.footer}>
         <ContentFooter />
         <Footer />
