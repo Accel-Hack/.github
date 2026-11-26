@@ -11,6 +11,7 @@ import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
 import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
+
 const titleMap: { [key: string]: string } = {
   about: 'About',
   service: 'Works',

@@ -37,6 +37,15 @@
   flex-direction: column;
 }
 
+.small_media_footer {
+  width: 100%;
+  height: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .content {
   flex: 1;
   min-height: 0;
