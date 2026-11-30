@@ -1,0 +1,767 @@
+/* ============================================================
+   試算ツール v2：入力エリアの再設計
+   STEP 1 必須4項目 / STEP 2 詳細設定（任意・折りたたみ）/ STEP 3 試算
+   styles.css の後に読み込み、入力パネル（.inputs-v2）だけを上書きする
+   ============================================================ */
+
+.inputs-v2 {
+  --v2-accent: #1f7f77;
+  --v2-accent-soft: #e8f4f0;
+  --v2-card: #fff;
+  --v2-line: #d9e6e1;
+  --v2-muted: #5f7680;
+}
+
+.inputs-v2 .panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.inputs-v2 .panel-title h2 {
+  font-size: 26px;
+}
+
+/* ---- 流れのガイド ---- */
+.step-guide {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  counter-reset: none;
+}
+.step-guide li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--v2-accent-soft);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  position: relative;
+}
+.step-guide li b {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--v2-accent);
+  color: #fff;
+  font-size: 12px;
+}
+.step-guide li:nth-child(2) {
+  background: #f2f5f4;
+  color: var(--v2-muted);
+}
+.step-guide li:nth-child(2) b {
+  background: #9fb3b0;
+}
+
+/* ---- ステップカード共通 ---- */
+.inputs-v2 .step-card {
+  background: var(--v2-card);
+  border: 1px solid var(--v2-line);
+  border-radius: 16px;
+  padding: 28px;
+  margin: 0 0 18px;
+}
+.inputs-v2 .step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.inputs-v2 .step-head h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.inputs-v2 .step-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--v2-accent);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.inputs-v2 .req-badge,
+.inputs-v2 .opt-badge {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.inputs-v2 .req-badge {
+  background: #d9534f;
+  color: #fff;
+}
+.inputs-v2 .opt-badge {
+  background: #e7ecea;
+  color: var(--v2-muted);
+}
+.inputs-v2 .step-lead {
+  font-size: 13px;
+  color: var(--v2-muted);
+  margin-bottom: 22px;
+}
+
+/* ---- STEP 1：必須 ---- */
+.inputs-v2 .step-basic {
+  border: 2px solid var(--v2-accent);
+  box-shadow: 0 10px 30px #1f7f7714;
+}
+.inputs-v2 .block-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.inputs-v2 .block-note,
+.inputs-v2 .method-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--v2-muted);
+}
+.inputs-v2 .preset-section {
+  margin: 0 0 24px;
+}
+.inputs-v2 .preset-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.inputs-v2 .preset-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-align: left;
+}
+.inputs-v2 .preset-card svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.inputs-v2 .preset-card > span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.inputs-v2 .preset-card strong {
+  font-size: 14px;
+}
+.inputs-v2 .preset-card b {
+  font-size: 16px;
+}
+.inputs-v2 .preset-card small {
+  display: none;
+}
+
+.inputs-v2 .basic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.inputs-v2 .basic-block {
+  background: #f7faf9;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+.inputs-v2 .basic-block .field {
+  margin: 0 0 18px;
+}
+.inputs-v2 .basic-block .field:last-child {
+  margin-bottom: 0;
+}
+.inputs-v2 .basic-block label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.inputs-v2 .basic-block .field-help,
+.inputs-v2 .basic-block .slider-limit-note {
+  font-size: 11px;
+}
+.inputs-v2 .basic-block .amount-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.inputs-v2 .step-basic .daily-method,
+.inputs-v2 .step-basic .methods-note {
+  font-size: 12px;
+  color: var(--v2-muted);
+  margin-top: 14px;
+}
+.inputs-v2 .step-basic .daily-method:empty,
+.inputs-v2 .step-basic .methods-note:empty {
+  display: none;
+}
+.inputs-v2 .daily-overview {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+}
+.inputs-v2 .daily-overview h3 {
+  font-size: 12px;
+}
+.inputs-v2 .daily-overview > p {
+  font-size: 11px;
+}
+
+/* ---- STEP 2：詳細設定（折りたたみ） ---- */
+.inputs-v2 .step-advanced {
+  padding: 0;
+  margin-top: 0;
+  border-style: dashed;
+}
+.inputs-v2 .step-advanced[open] {
+  border-style: solid;
+}
+.inputs-v2 .step-advanced > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 28px;
+  font-size: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.inputs-v2 .step-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+.inputs-v2 .step-advanced > summary:hover {
+  background: #fafcfb;
+  border-radius: 16px;
+}
+.inputs-v2 .step-advanced .summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.inputs-v2 .step-advanced .summary-text strong {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.inputs-v2 .step-advanced .summary-text small {
+  font-size: 12px;
+  color: var(--v2-muted);
+  font-weight: 400;
+}
+.inputs-v2 .step-advanced .chevron {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent);
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+.inputs-v2 .step-advanced[open] .chevron {
+  transform: rotate(45deg);
+}
+.inputs-v2 .step-advanced > .advanced-body {
+  padding: 0 28px 28px;
+  display: grid;
+  gap: 14px;
+}
+.inputs-v2 .adv-group {
+  border: 1px solid var(--v2-line);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+.inputs-v2 .adv-group > h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-left: 10px;
+  border-left: 3px solid var(--v2-accent);
+  line-height: 1.4;
+}
+/* 既存CSSで小さくなっていた詳細欄の文字を読みやすく戻す */
+.inputs-v2 .advanced-body label {
+  font-size: 13px;
+}
+.inputs-v2 .advanced-body input {
+  font-size: 17px;
+}
+.inputs-v2 .advanced-body .number-box {
+  min-height: 46px;
+}
+.inputs-v2 .advanced-body .label-note {
+  font-size: 10px;
+}
+.inputs-v2 .adv-group .field,
+.inputs-v2 .adv-group .facility-row {
+  margin-bottom: 14px;
+}
+.inputs-v2 .adv-group .input-method-card,
+.inputs-v2 .adv-group .payment-ratio,
+.inputs-v2 .adv-group .group-toggle {
+  margin: 0 0 12px;
+}
+.inputs-v2 .adv-group .settings-details {
+  margin: 12px 0;
+}
+.inputs-v2 .adv-group .separate-settings {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--v2-line);
+}
+.inputs-v2 .adv-group .section-number {
+  display: none;
+}
+.inputs-v2 .adv-group .subheading h3 {
+  font-size: 15px;
+}
+.inputs-v2 .adv-group .methods-note,
+.inputs-v2 .adv-group .field-help {
+  font-size: 11px;
+}
+
+/* ---- STEP 3：プラン選択・試算ボタン ---- */
+.inputs-v2 .step-final {
+  background: #fff;
+  border: 1px solid var(--v2-line);
+  border-radius: 16px;
+  padding: 22px 28px 20px;
+}
+.inputs-v2 .step-final .step-head {
+  margin-bottom: 12px;
+}
+.inputs-v2 .step-final .step-head h3 {
+  font-size: 17px;
+}
+.inputs-v2 .campaign-toggle {
+  padding: 14px 16px;
+  margin: 0;
+}
+.inputs-v2 .campaign-toggle #campaign-help {
+  font-size: 10px;
+}
+.inputs-v2 .selected-plan {
+  margin: 10px 0 0;
+}
+.inputs-v2 .calculate-action {
+  margin-top: 14px;
+}
+.inputs-v2 .calculate-button {
+  width: 100%;
+  justify-content: center;
+}
+.inputs-v2 .step-final .preset-note,
+.inputs-v2 .step-final .recording-notice {
+  margin: 10px 0 0;
+  font-size: 10px;
+}
+.inputs-v2 .step-final .recording-notice {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+/* ---- スマホ ---- */
+@media (max-width: 760px) {
+  .step-guide {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .step-guide li {
+    padding: 9px 12px;
+  }
+  .inputs-v2 .step-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+  .inputs-v2 .basic-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inputs-v2 .basic-block {
+    padding: 16px;
+  }
+  .inputs-v2 .preset-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .inputs-v2 .preset-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 6px;
+    gap: 4px;
+  }
+  .inputs-v2 .preset-card > span {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .inputs-v2 .step-advanced {
+    padding: 0;
+  }
+  .inputs-v2 .step-advanced > summary {
+    padding: 18px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .inputs-v2 .step-advanced .summary-text {
+    flex-basis: calc(100% - 50px);
+    order: 2;
+  }
+  .inputs-v2 .step-advanced .chevron {
+    order: 1;
+    margin-left: auto;
+  }
+  .inputs-v2 .step-advanced > .advanced-body {
+    padding: 0 12px 16px;
+  }
+  .inputs-v2 .adv-group {
+    padding: 16px 14px;
+  }
+  .inputs-v2 .step-final {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+  .inputs-v2 .step-final .campaign-offer b {
+    font-size: 24px !important;
+  }
+}
+
+@media print {
+  .step-guide,
+  .inputs-v2 .step-advanced > summary {
+    display: none !important;
+  }
+}
+
+/* ---- 調整：スライダー付きの欄（稼働率・割合） ---- */
+.inputs-v2 .basic-block .field-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.inputs-v2 .basic-block .field-top > label {
+  flex-basis: 100%;
+}
+.inputs-v2 .basic-block .number-box.compact {
+  width: 116px;
+  flex: 0 0 auto;
+}
+.inputs-v2 .basic-block .quick-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.inputs-v2 .basic-block .quick-values button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+/* ---- 調整：1日の宿泊規模（サマリー表示） ---- */
+.inputs-v2 .daily-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+.inputs-v2 .daily-overview h3 {
+  margin: 0;
+}
+.inputs-v2 .daily-overview .daily-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+}
+.inputs-v2 .daily-overview .daily-metrics > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.inputs-v2 .daily-overview .daily-metrics span,
+.inputs-v2 .daily-overview .daily-metrics small {
+  font-size: 11px;
+}
+.inputs-v2 .daily-overview .daily-metrics strong {
+  font-size: 20px;
+}
+.inputs-v2 .daily-overview > p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.inputs-v2 .step-final .quick-values-note {
+  margin: 4px 0 0;
+  font-size: 10px;
+  color: var(--v2-muted);
+}
+
+/* ---- 調整：STEP 3 のプラン選択をコンパクトに ---- */
+.inputs-v2 .campaign-toggle {
+  padding: 14px 18px !important;
+  box-shadow: none;
+}
+.inputs-v2 .campaign-header {
+  margin-bottom: 4px;
+}
+.inputs-v2 .campaign-badge {
+  font-size: 11px;
+}
+.inputs-v2 .campaign-body > strong {
+  font-size: 15px !important;
+}
+.inputs-v2 .campaign-body > small,
+.inputs-v2 .campaign-check-hint {
+  font-size: 11px !important;
+}
+.inputs-v2 .campaign-offer {
+  font-size: 13px;
+  margin: 2px 0;
+}
+.inputs-v2 .campaign-offer b {
+  font-size: 28px !important;
+}
+.inputs-v2 .selected-plan {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.inputs-v2 .selected-plan strong {
+  font-size: 22px;
+}
+.inputs-v2 .selected-plan small {
+  font-size: 11px !important;
+}
+
+/* ---- 調整：スマホの目安ボタンを横一列に ---- */
+@media (max-width: 760px) {
+  .inputs-v2 .basic-block .number-box.compact {
+    width: 100%;
+  }
+  .inputs-v2 .basic-block .quick-values {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    flex-basis: 100%;
+    gap: 4px;
+  }
+  .inputs-v2 .basic-block .quick-values button {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto !important;
+    padding: 7px 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .inputs-v2 .basic-block .amount-options button {
+    font-size: 13px;
+    padding: 10px 0;
+    white-space: nowrap;
+  }
+}
+
+/* 基本の4項目：縦並び時に入力欄が間延びしないよう幅を制限 */
+.inputs-v2 .basic-block .field > .number-box:not(.compact) {
+  max-width: 360px;
+}
+.inputs-v2 .basic-block .amount-options {
+  max-width: 480px;
+}
+
+/* ---- 入力補助（入力例・目安・金額ボタン）を補助的な見た目に ---- */
+.inputs-v2 .basic-block .quick-values,
+.inputs-v2 .basic-block .amount-options {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px !important;
+  max-width: none;
+  margin: 8px 0 0;
+}
+.inputs-v2 .basic-block .field-top .quick-values {
+  margin: 0;
+}
+.inputs-v2 .basic-block .quick-values::before,
+.inputs-v2 .basic-block .amount-options::before {
+  content: '目安';
+  flex: 0 0 auto;
+  margin-right: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v2-muted);
+}
+.inputs-v2 .basic-block .quick-values button,
+.inputs-v2 .basic-block .amount-options button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 11px !important;
+  border: 1px solid #d7e3de;
+  border-radius: 999px;
+  background: transparent;
+  color: #5d7378;
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.inputs-v2 .basic-block .quick-values button:hover:not(:disabled),
+.inputs-v2 .basic-block .amount-options button:hover {
+  border-color: #9cc7b8;
+  background: #f0f8f4;
+  color: #265c50;
+}
+.inputs-v2 .basic-block .quick-values button[aria-pressed='true'],
+.inputs-v2 .basic-block .amount-options button[aria-pressed='true'] {
+  border-color: #9cc7b8;
+  background: #e8f4ee;
+  color: #1d6f63;
+  font-weight: 600;
+}
+
+/* 入力例：大きなカードではなく、控えめな選択チップに */
+.inputs-v2 .preset-section {
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.inputs-v2 .preset-section .block-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v2-muted);
+}
+.inputs-v2 .preset-section .block-note {
+  font-size: 11px;
+  font-weight: 400;
+}
+.inputs-v2 .preset-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.inputs-v2 .preset-row .preset-card {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+  padding: 4px 12px !important;
+  border: 1px solid #d7e3de !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #5d7378;
+  font-size: 12px;
+}
+.inputs-v2 .preset-row .preset-card svg {
+  width: 15px !important;
+  height: 15px !important;
+  stroke: #7fa79c;
+}
+.inputs-v2 .preset-row .preset-card > span {
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+}
+.inputs-v2 .preset-row .preset-card strong,
+.inputs-v2 .preset-row .preset-card b {
+  font-size: 12px !important;
+  font-weight: 500;
+  color: inherit;
+}
+.inputs-v2 .preset-row .preset-card:hover,
+.inputs-v2 .preset-row .preset-card.is-selected {
+  border-color: #9cc7b8 !important;
+  background: #e8f4ee !important;
+  color: #1d6f63;
+}
+@media (max-width: 760px) {
+  .inputs-v2 .preset-section {
+    gap: 6px;
+  }
+  .inputs-v2 .preset-section .block-title {
+    flex-basis: 100%;
+  }
+  .inputs-v2 .basic-block .quick-values {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .inputs-v2 .basic-block .quick-values,
+  .inputs-v2 .basic-block .amount-options,
+  .inputs-v2 .preset-row {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+  }
+  .inputs-v2 .preset-row {
+    flex-basis: 100%;
+  }
+  .inputs-v2 .basic-block .quick-values button,
+  .inputs-v2 .basic-block .amount-options button,
+  .inputs-v2 .preset-row .preset-card {
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    padding: 4px 0 !important;
+    font-size: 11px !important;
+  }
+  .inputs-v2 .preset-row .preset-card strong,
+  .inputs-v2 .preset-row .preset-card b {
+    font-size: 11px !important;
+  }
+  .inputs-v2 .preset-row .preset-card svg {
+    display: none;
+  }
+}
+
+/* ---- 基本の4項目：入力欄の幅・数字の位置をそろえる ---- */
+.inputs-v2 .basic-block .number-box,
+.inputs-v2 .basic-block .number-box.compact {
+  width: 100% !important;
+  max-width: 360px;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  flex: 0 0 auto;
+}
+.inputs-v2 .basic-block .number-box.compact input {
+  text-align: left;
+}
+.inputs-v2 .basic-block .field-top .quick-values {
+  flex: 0 0 100%;
+}

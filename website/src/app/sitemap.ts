@@ -11,6 +11,11 @@ const STATIC_PATHS: {
 }[] = [
   { path: '', priority: 1.0, changeFrequency: 'weekly' },
   { path: '/services/meguru', priority: 0.9, changeFrequency: 'monthly' },
+  {
+    path: '/services/meguru/simulator',
+    priority: 0.8,
+    changeFrequency: 'monthly',
+  },
   { path: '/services/adet', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/service', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.7, changeFrequency: 'monthly' },

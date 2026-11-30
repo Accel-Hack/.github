@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c51">
+  <meta name="description" content="感謝の受付システム『めぐる』。ホテル・旅館の客室数や稼働率から、心付けの利用件数・流通額・手数料・受取額をかんたんに試算。">
+  <title>心付け受付システム「めぐる」｜ホテル・旅館向け試算ページ</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="心付け受付システム「めぐる」">
+  <meta property="og:title" content="「めぐる」心付け試算システム｜ホテル・旅館向け">
+  <meta property="og:description" content="客室数や稼働率から、心付けの受取見込額を簡単に試算。現金・キャッシュレス、個人客・団体の条件を変えて比較できます。">
+  <meta property="og:url" content="https://www.accelhack.com/services/meguru/simulator">
+  <meta property="og:image" content="https://www.accelhack.com/images/meguru/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="めぐる 旅館・ホテル向けキャッシュレス心付け・チップサービス">
+  <link rel="icon" type="image/png" href="/services/meguru/simulator/meguru-logo.png">
+  <link rel="canonical" href="https://www.accelhack.com/services/meguru/simulator">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SZF4DZFL7"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8SZF4DZFL7');</script>
+  <link rel="stylesheet" href="/services/meguru/simulator/styles.css?v=20261119-office-email">
+  <link rel="stylesheet" href="/services/meguru/simulator/estimator-v2.css?v=20261130d">
+  <script type="module" src="/services/meguru/simulator/app.mjs?v=20261127-v2"></script>
+  <script type="module" src="/services/meguru/simulator/material-activity.mjs?v=20261119-service-guide"></script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a href="/services/meguru" class="brand" aria-label="めぐる サービス紹介"><img class="brand-logo" src="/services/meguru/simulator/meguru-logo.png" alt="めぐる MEGURU"><span class="brand-caption">心付け受付システム</span></a>
+  <div class="header-right"><a href="#how-it-works" class="text-link">計算のしくみ <span aria-hidden="true">↗</span></a><span class="private-badge">心付け試算ツール</span></div>
+</div></header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow"><span></span> HOTEL & RYOKAN SIMULATOR</p><h1>感謝がめぐる、<wbr>その先を試算。</h1><p class="page-purpose">このページは、ホテル・旅館向けの<strong>心付け受付システム「めぐる」の試算ページ</strong>です。客室数や稼働率などを入力すると、心付けの受取見込額を試算できます。</p><p class="intro-description">これまでの現金の心付けに、キャッシュレスという新たな受取手段を。現金を持たないゲストからも感謝を受け取れる可能性を試算できます。</p><p class="intro-description">基本の4項目（客室数・稼働率・心付けを贈る組の割合・平均額）を入力して「試算する」を押すだけ。必要に応じて、団体客や現金・キャッシュレスの配分などの詳細も設定できます。</p><a class="intro-materials-link" href="#guide-materials-title">案内資料を見る</a></div>
+    <div class="pricing-note"><span>めぐるの基本料金</span><div>初期 <b>0</b>円 <i></i> 月額 <b>0</b>円 <i></i> 手数料 <b>15</b>％</div><small>通常15％／キャンペーン選択で12％（決済手数料込み）</small></div>
+  </section>
+  <div class="workspace" id="workspace">
+  <section class="inputs-panel inputs-v2" aria-labelledby="input-title">
+    <div class="panel-title"><h2 id="input-title">試算条件を入力</h2><button type="button" id="reset" class="reset">初期値に戻す</button></div>
+    <ol class="step-guide" aria-label="試算の流れ"><li><b>1</b><span>基本の4項目を入力</span></li><li><b>2</b><span>必要なら詳細設定</span></li><li><b>3</b><span>試算する</span></li></ol>
+    <form id="calculator" novalidate>
+      <section class="step-card step-basic" aria-labelledby="basic-title">
+        <div class="step-head"><span class="step-badge">STEP 1</span><h3 id="basic-title">基本の4項目</h3><span class="req-badge">必須</span></div>
+        <p class="step-lead">この4項目だけで試算できます。ほかの条件は標準的な値で計算します。</p>
+<div class="preset-section"><h4 class="block-title">入力例から選ぶ <span class="block-note">数値がわからない場合はこちら</span></h4><div class="preset-row" aria-label="入力例"><button type="button" class="preset-card" data-preset="ryokan" aria-label="旅館・70室の入力例を使う"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 16 4l12 8M6 11v17h20V11M3 28h26M12 28V16h8v12M9 9h14M10 20h3M19 20h3"/></svg><span><strong>旅館</strong><b>70室</b></span><small>この例で入力 ↗</small></button><button type="button" class="preset-card" data-preset="small" aria-label="小規模・25室の入力例を使う"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 15 12-10 12 10M7 13v15h18V13M13 28V18h6v10M4 28h24"/></svg><span><strong>小規模</strong><b>25室</b></span><small>この例で入力 ↗</small></button><button type="button" class="preset-card" data-preset="hotel" aria-label="ホテル・100室の入力例を使う"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 28V4h18v24M3 28h26M13 28v-6h6v6M11 9h2m6 0h2m-10 6h2m6 0h2"/></svg><span><strong>ホテル</strong><b>100室</b></span><small>この例で入力 ↗</small></button></div></div>
+        <div class="basic-grid">
+          <div class="basic-block">
+            <h4 class="block-title">施設の規模</h4>
+            <div class="field"><label for="rooms">客室数</label><div class="number-box"><input id="rooms" name="rooms" type="number" min="1" max="100000" step="1" value="70" inputmode="numeric" aria-describedby="rooms-error"><span>室</span></div><small class="field-error" id="rooms-error"></small></div>
+            <div class="field range-field"><div class="field-top"><label for="occupancy">客室稼働率</label><div class="number-box compact"><input id="occupancy" name="occupancy" type="number" min="0" max="100" step="0.1" value="70" inputmode="decimal" aria-describedby="occupancy-error"><span>％</span></div></div><input type="range" id="occupancyRange" min="0" max="100" step="1" value="70" aria-label="客室稼働率のスライダー" data-for="occupancy"><div class="range-ticks"><span>0％</span><span>50％</span><span>100％</span></div><small class="field-error" id="occupancy-error"></small></div>
+          </div>
+          <div class="basic-block">
+            <h4 class="block-title">心付けの想定 <span class="method-tag" id="method-heading">現金・キャッシュレス共通の設定</span></h4>
+            <div class="daily-entry"><div id="tipDailyField" hidden><label for="tipDaily">心付けを贈る組数（1日平均）</label><div class="number-box"><input id="tipDaily" type="number" min="0" step="any" inputmode="decimal" aria-describedby="tipDaily-help tipDaily-error"><span>組／日</span></div><small id="tipDaily-help">共通設定では両方の合計、別設定では現金分を入力します。0.5組＝平均2日に1組。</small><small class="field-error" id="tipDaily-error"></small></div></div>
+            <div class="field range-field"><div class="field-top"><label for="tipRate">心付けを贈る組の割合</label><div class="number-box compact"><input id="tipRate" name="tipRate" type="number" min="0" max="100" step="0.01" value="10" inputmode="decimal" aria-describedby="tipRate-help tipRate-error"><span>％</span></div></div><input type="range" id="tipRateRange" min="0" max="30" step="0.1" value="10" aria-label="心付けを贈る組の割合のスライダー（0〜30％）" data-for="tipRate"><div class="range-ticks"><span>0％</span><span>15％</span><span>30％</span></div><p class="slider-limit-note">スライダーは30％まで。数字の直接入力は100％まで可能です。</p><p class="field-help" id="tipRate-help">各決済方法で、宿泊組のうち心付けを贈る組の割合</p><small class="field-error" id="tipRate-error"></small></div>
+            <div class="field"><label for="averageTip">心付け1回あたりの平均額</label><div class="number-box"><input id="averageTip" name="averageTip" type="number" min="0" max="1000000" step="1" value="1000" inputmode="numeric" aria-describedby="averageTip-help averageTip-error"><span>円</span></div><div class="amount-options"><button type="button" data-amount="500">500円</button><button type="button" data-amount="1000">1,000円</button><button type="button" data-amount="2000">2,000円</button></div><p class="field-help" id="averageTip-help">心付けを贈る1組あたり、1滞在での平均額</p><small class="field-error" id="averageTip-error"></small></div>
+          </div>
+        </div>
+        <div class="daily-method" id="cash-daily-summary" aria-live="polite"></div>
+        <p class="methods-note" id="daily-total" aria-live="polite"></p>
+        <section class="daily-overview" aria-labelledby="daily-title" aria-live="polite"><h3 id="daily-title">まず、1日の宿泊規模を確認</h3><div class="daily-metrics"><div><span>1日の稼働客室数</span><strong id="daily-occupied">—</strong><small id="daily-room-formula"></small></div><div id="daily-group-metric" hidden><span>個人・団体の合計組数（1日平均）</span><strong id="daily-groups">—</strong><small>個人客の組数 ＋ 団体・グループの組数</small></div></div><p>基本は1室＝1組。連泊・複数室利用は「詳しく設定」の条件を反映します。組数は営業日あたりの平均です。</p></section>
+      </section>
+
+      <details class="step-card step-advanced advanced" id="advanced">
+        <summary><span class="step-badge">STEP 2</span><span class="summary-text"><strong>詳細設定 <span class="opt-badge">任意</span></strong><small>施設名・宿泊人数・現金とキャッシュレスの配分・団体客・営業日数などを変更できます。</small></span><span class="chevron" aria-hidden="true">＋</span></summary>
+        <div class="advanced-body">
+          <section class="adv-group" aria-labelledby="adv-facility"><h4 id="adv-facility">施設の情報</h4>
+                <div class="facility-row"><label for="facilityName">施設名 <span class="optional">任意</span></label><input id="facilityName" type="text" maxlength="80" placeholder="例：めぐる旅館" autocomplete="off"></div>
+            <div class="field"><label for="dor">1室あたりの宿泊人数 <span class="label-note">DOR</span></label><div class="number-box"><input id="dor" name="dor" type="number" min="1" max="20" step="0.1" value="2.5" inputmode="decimal" aria-describedby="dor-error"><span>人</span></div><small class="field-error" id="dor-error"></small></div>
+          </section>
+          <section class="adv-group" aria-labelledby="adv-method"><h4 id="adv-method">心付けの入力方法</h4>
+            <fieldset class="input-method-card"><legend>入力方法を選択</legend><div class="input-method-options"><label class="input-method-toggle"><input type="radio" name="inputMode" value="percent" id="inputByPercent" checked><span><strong>宿泊組数に対する割合（％）から入力する</strong><small>宿泊組数のうち、心付けを贈る組の割合を指定します。人数の割合ではありません。</small></span></label><label class="input-method-toggle"><input type="radio" name="inputMode" value="daily" id="inputByDaily"><span><strong>1日あたりの組数から入力する</strong><small>入力した組数から、割合を自動計算します。</small></span></label></div><p id="input-method-status" role="status">入力方法：割合（％）</p></fieldset>
+          </section>
+          <section class="adv-group" aria-labelledby="adv-payment"><h4 id="adv-payment">現金とキャッシュレス</h4>
+            <div class="payment-ratio" role="group" aria-labelledby="payment-title"><h3 id="payment-title">宿泊組数の配分（現金・キャッシュレス）</h3><p class="field-help" id="payment-help">宿泊組数を現金とキャッシュレスへ振り分ける割合です（合計100％）。心付け件数・金額の比率ではありません。キャッシュレスのみを試算する場合は100％に設定します。</p><div class="field-grid"><div class="field"><label for="cashRate">現金</label><div class="number-box"><input id="cashRate" name="cashRate" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal" aria-describedby="payment-help cashRate-error"><span>％</span></div><small class="field-error" id="cashRate-error"></small></div><div class="field"><label for="cashlessRate">キャッシュレス（めぐる利用）</label><div class="number-box"><input id="cashlessRate" name="cashlessRate" type="number" min="0" max="100" step="0.1" value="100" inputmode="decimal" aria-describedby="payment-help cashlessRate-error"><span>％</span></div><small class="field-error" id="cashlessRate-error"></small></div></div><input type="range" id="cashlessRateRange" min="0" max="100" step="0.1" value="100" aria-label="現金・キャッシュレスの比率" aria-describedby="ratio-summary" data-for="cashlessRate"><div class="range-ticks"><span>現金100％</span><span>キャッシュレス100％</span></div><p id="ratio-summary" class="ratio-summary">現金 0％ ／ キャッシュレス 100％</p><p class="field-help">共通設定・別設定のどちらでも、この配分で宿泊組数を振り分けてから、各方法の心付け発生率・平均額を掛けます。心付け件数・金額そのものの比率ではありません。</p></div>
+            <div class="settings-details" id="settings-details"><label class="group-toggle"><input type="checkbox" id="settingsModeToggle" aria-controls="settings-mode-options" aria-expanded="false"><span><strong>現金・キャッシュレスの設定方法を選ぶ</strong></span></label><div id="settings-mode-options" hidden>      <fieldset class="input-method-card settings-mode-card"><legend>現金・キャッシュレスの設定方法</legend><div class="input-method-options"><label class="input-method-toggle"><input type="radio" name="settingsMode" value="common" id="commonSettings" checked aria-describedby="separate-help"><span><strong>現金・キャッシュレス共通の条件で試算する</strong><small>心付けを贈る割合・平均額を共通にします。</small></span></label><label class="input-method-toggle"><input type="radio" name="settingsMode" value="separate" id="separateSettings" aria-controls="cashless-settings" aria-describedby="separate-help"><span><strong>現金とキャッシュレスを分けて試算する</strong><small>心付けを贈る割合・平均額をそれぞれ設定します。</small></span></label></div><p id="separate-help" role="status">共通の条件で試算します。</p></fieldset></div></div>
+      <div class="separate-settings" id="cashless-settings" hidden><div class="subheading step-heading"><span class="section-number">④</span><h3>キャッシュレスの設定</h3></div><p class="step-caption">めぐる利用分</p><div class="daily-method" id="cashless-daily-summary" aria-live="polite"></div><div class="daily-entry"><div id="cashlessDailyField" hidden><label for="cashlessDaily">心付けを贈る組数（1日平均）</label><div class="number-box"><input id="cashlessDaily" type="number" min="0" step="any" inputmode="decimal" aria-describedby="cashlessDaily-help cashlessDaily-error"><span>組／日</span></div><small id="cashlessDaily-help"></small><small class="field-error" id="cashlessDaily-error"></small></div></div><div class="field cashless-rate-field"><label for="cashlessTipRate">心付けを贈る組の割合</label><div class="number-box"><input id="cashlessTipRate" name="cashlessTipRate" type="number" min="0" max="100" step="0.01" value="10" inputmode="decimal" aria-describedby="cashlessTipRate-error"><span>％</span></div><input type="range" id="cashlessTipRateRange" min="0" max="30" step="0.1" value="10" data-for="cashlessTipRate" aria-label="キャッシュレスの心付け発生率のスライダー（0〜30％）"><div class="range-ticks"><span>0％</span><span>15％</span><span>30％</span></div><p class="slider-limit-note">スライダーは30％まで。数字の直接入力は100％まで可能です。</p><small class="field-error" id="cashlessTipRate-error"></small></div><div class="field"><label for="cashlessAverageTip">1組あたり平均額</label><div class="number-box"><input id="cashlessAverageTip" name="cashlessAverageTip" type="number" min="0" max="1000000" step="1" value="1000" inputmode="numeric" aria-describedby="cashlessAverageTip-error"><span>円</span></div><div class="amount-options"><button type="button" data-amount="500" data-amount-for="cashlessAverageTip">500円</button><button type="button" data-amount="1000" data-amount-for="cashlessAverageTip">1,000円</button><button type="button" data-amount="2000" data-amount-for="cashlessAverageTip">2,000円</button></div><small class="field-error" id="cashlessAverageTip-error"></small></div><section class="group-tip-settings" id="group-cashless-tip-settings" hidden>        <h4>団体・グループの心付け</h4><p class="daily-method" id="group-cashless-tip-summary" aria-live="polite"></p>
+        <div class="daily-entry"><div id="groupCashlessDailyField" hidden><label for="groupCashlessDaily">団体で心付けを贈る組数（1日平均）</label><div class="number-box"><input id="groupCashlessDaily" type="number" min="0" step="any" inputmode="decimal" aria-describedby="groupCashlessDaily-error"><span>組／日</span></div><small class="field-error" id="groupCashlessDaily-error"></small></div></div>
+        <div class="field-grid"><div class="field"><label for="groupCashlessTipRate">心付けを贈る団体の割合</label><div class="number-box"><input id="groupCashlessTipRate" type="number" min="0" max="100" step="0.01" value="10" inputmode="decimal" aria-describedby="groupCashlessTipRate-error"><span>％</span></div><small class="field-error" id="groupCashlessTipRate-error"></small></div><div class="field"><label for="groupCashlessAverageTip">団体1組あたりの平均心付け額</label><div class="number-box"><input id="groupCashlessAverageTip" type="number" min="0" max="1000000" step="1" value="2000" inputmode="numeric" aria-describedby="groupCashlessAverageTip-error"><span>円</span></div><small class="field-error" id="groupCashlessAverageTip-error"></small></div></div>
+        <p class="field-help" id="group-cashless-method-help">キャッシュレスに配分した団体の心付けを入力します。</p>
+</section></div>
+            <p class="methods-note">共通設定では、配分後の組数に同じ発生率・平均額を適用します。別設定では、現金・キャッシュレスそれぞれの条件を適用します。</p>
+          </section>
+          <section class="adv-group" aria-labelledby="adv-group"><h4 id="adv-group">団体・グループ客</h4>
+            <label class="group-toggle"><input type="checkbox" id="groupMode" aria-controls="group-settings" aria-describedby="groupMode-help"><span><strong>個人客と団体・グループで条件を分けて算出する（任意）</strong><small id="groupMode-help"><b>チェックなし：</b>個人客・団体を区別せず、同じ条件でまとめて計算します。<br><b>チェックあり：</b>団体の使用客室数や心付けの条件を別に設定して計算します。</small></span></label>
+      <div id="group-settings" hidden>
+        <p class="field-help">個人客は1室＝1組、団体は複数室＝1組として分けて計算します。団体の使用客室数や心付けの条件を入力してください。初期値は説明用です。</p>
+        <fieldset class="input-method-card group-allocation-choice"><legend>団体の利用規模を入力</legend><div class="input-method-options"><label class="input-method-toggle"><input type="radio" name="groupAllocationMode" id="groupAllocationByPercent" value="percent" checked><span><strong>客室の割合（％）から入力</strong></span></label><label class="input-method-toggle"><input type="radio" name="groupAllocationMode" id="groupAllocationByCount" value="count"><span><strong>1日あたりの団体組数から入力</strong></span></label></div></fieldset>
+        <div class="field" id="groupCountDailyField" hidden><label for="groupCountDaily">1日あたりに宿泊する団体・グループの組数</label><div class="number-box"><input id="groupCountDaily" type="number" min="0" step="any" inputmode="decimal" aria-describedby="groupCountDaily-help groupCountDaily-error"><span>組／日</span></div><p class="field-help" id="groupCountDaily-help">団体の組数 × 下の平均使用客室数 × 平均泊数から使用客室数を求め、割合を逆算します。心付けを贈る組数ではありません。</p><small class="field-error" id="groupCountDaily-error"></small></div>
+        <div class="field range-field"><div class="field-top"><label for="groupRoomRate">団体・グループに使う客室の割合</label><div class="number-box compact"><input id="groupRoomRate" type="number" min="0" max="100" step="0.1" value="20" inputmode="decimal" aria-describedby="groupRoomRate-error"><span>％</span></div></div><input type="range" id="groupRoomRateRange" min="0" max="100" step="1" value="20" data-for="groupRoomRate" aria-label="個人・団体の利用客室比率"><div class="range-ticks"><span>個人客100％</span><span>団体100％</span></div><p class="ratio-summary" id="group-ratio-summary" aria-live="polite"></p><small class="field-error" id="groupRoomRate-error"></small><p class="field-help">稼働している客室数の比率です。人数や組数の比率ではありません。</p></div>
+        <div class="field"><label for="groupRooms">団体1組あたりの平均使用客室数</label><div class="number-box"><input id="groupRooms" type="number" min="1" max="100000" step="0.1" value="5" inputmode="decimal" aria-describedby="groupRooms-error"><span>室／組</span></div><small class="field-error" id="groupRooms-error"></small><p class="field-help">例：5室をまとめて利用し、代表して1回心付けを贈るなら「5室」。平均使用室数は入力し、団体の組数を自動算出します。</p></div>
+        <div class="field"><label for="groupDor">団体の1室あたり宿泊人数 <span class="label-note">DOR</span></label><div class="number-box"><input id="groupDor" type="number" min="1" max="20" step="0.1" value="2" inputmode="decimal" aria-describedby="groupDor-help groupDor-error"><span>人／室</span></div><p class="field-help" id="groupDor-help">団体の宿泊人数の目安に使用します。団体の組数・心付け額には重ねて掛けません。</p><small class="field-error" id="groupDor-error"></small></div>
+        <div class="group-volume-summary" id="group-volume-summary" role="status"><strong>1日平均の宿泊内訳</strong><ul><li id="group-individual-summary"></li><li id="group-room-summary"></li><li id="group-total-summary"></li><li id="group-formula-summary"></li><li id="group-people-summary"></li></ul></div>
+      </div>
+            <p class="individual-scope" id="individual-scope" hidden>以下は団体・グループを除く個人客の設定です。団体の心付けは、この下の「団体・グループの心付け」で入力します。</p>
+<section class="group-tip-settings" id="group-tip-settings" hidden>        <h4>団体・グループの心付け</h4><p class="daily-method" id="group-tip-summary" aria-live="polite"></p>
+        <div class="daily-entry"><div id="groupDailyField" hidden><label for="groupDaily">団体で心付けを贈る組数（1日平均）</label><div class="number-box"><input id="groupDaily" type="number" min="0" step="any" inputmode="decimal" aria-describedby="groupDaily-error"><span>組／日</span></div><small class="field-error" id="groupDaily-error"></small></div></div>
+        <div class="field-grid"><div class="field"><label for="groupTipRate">心付けを贈る団体の割合</label><div class="number-box"><input id="groupTipRate" type="number" min="0" max="100" step="0.01" value="10" inputmode="decimal" aria-describedby="groupTipRate-error"><span>％</span></div><small class="field-error" id="groupTipRate-error"></small></div><div class="field"><label for="groupAverageTip">団体1組あたりの平均心付け額</label><div class="number-box"><input id="groupAverageTip" type="number" min="0" max="1000000" step="1" value="2000" inputmode="numeric" aria-describedby="groupAverageTip-error"><span>円</span></div><small class="field-error" id="groupAverageTip-error"></small></div></div>
+        <p class="field-help" id="group-method-help">共通設定では両方の合計、別設定では現金分の団体を入力します。</p>
+</section>
+          </section>
+          <section class="adv-group" aria-labelledby="adv-days"><h4 id="adv-days">営業日数・泊数</h4>
+        <div class="field-grid"><div class="field"><label for="days">月あたり営業日数</label><div class="number-box"><input id="days" name="days" type="number" min="1" max="31" step="1" value="30" inputmode="numeric" aria-describedby="days-error"><span>日</span></div><small class="field-error" id="days-error"></small></div><div class="field"><label for="stay">平均泊数</label><div class="number-box"><input id="stay" name="stay" type="number" min="1" max="365" step="0.1" value="1" inputmode="decimal" aria-describedby="stay-error"><span>泊</span></div><small class="field-error" id="stay-error"></small></div></div>
+        <div class="field" id="legacy-group-field"><label for="roomsPerGroup">1組あたり利用客室数</label><div class="number-box"><input id="roomsPerGroup" name="roomsPerGroup" type="number" min="1" max="1000" step="0.1" value="1" inputmode="decimal" aria-describedby="roomsPerGroup-error"><span>室</span></div><small class="field-error" id="roomsPerGroup-error"></small><p class="field-help">基本は1室＝1組。団体が複数室を使う場合に調整できます。</p></div>
+          </section>
+        </div>
+      </details>
+
+      <section class="step-final" aria-labelledby="final-title">
+        <div class="step-head"><span class="step-badge">STEP 3</span><h3 id="final-title">料金プランを選んで試算</h3></div>
+        <span id="plan-step-number" hidden>④</span>
+        <label class="campaign-toggle" id="campaign-option"><input type="checkbox" id="campaignApplied" aria-describedby="campaign-help"><span class="campaign-body"><span class="campaign-header"><span class="campaign-badge">リリース記念</span><span class="campaign-check-hint" id="campaign-check-hint">チェックして12％で試算する</span></span><strong>リリース記念早期申し込みキャンペーン</strong><span class="campaign-offer"><span>通常 <s>15％</s></span><span aria-hidden="true">→</span><b>12<small>％</small></b></span><small id="campaign-help">先着100施設・導入から1年間。決済手数料込みのシステム利用料率が15％から12％に。試算上の選択であり、お申し込みや適用確定にはなりません。</small></span></label>
+        <div class="selected-plan" aria-live="polite"><span id="selected-plan-name">通常プラン</span><strong id="selected-plan-rate">15％</strong><small>決済手数料込み・キャッシュレスの心付け額に適用</small></div>
+        <div hidden><section class="simple-estimate" aria-label="簡単に試算する"><label class="group-toggle simple-estimate-toggle"><input type="checkbox" id="simpleEstimate" aria-describedby="simpleEstimate-help"><span><strong>簡単に試算する</strong><small id="simpleEstimate-help">細かな設定を入力せずに進めたい方はこちら。チェックすると「試算する」ボタンへ移動します。</small></span></label></section></div>
+        <div class="calculate-action"><button type="submit" id="calculate" class="button primary calculate-button" aria-controls="results-panel"><span class="calculate-spinner" aria-hidden="true"></span><span id="calculate-label">この条件で試算する</span><span class="calculate-arrow" aria-hidden="true">→</span></button><p>入力内容を変更したら、もう一度ボタンを押してください。</p></div>
+            <p class="preset-note">入力例・初期値は説明用の仮置きです。</p>
+            <p class="recording-notice">試算を実行した条件・結果は、利用状況の確認のため運営者の管理用一覧に記録されます。施設名・氏名・メールアドレスは記録しません。</p>
+      </section>
+    </form>
+    <p id="record-status" class="record-status" role="status" aria-live="polite">ボタンを押して実行した試算内容を記録します</p>
+  </section>
+  <section class="results-panel" hidden id="results-panel" aria-labelledby="result-title" aria-busy="false">
+    <div class="results-heading"><div><p class="eyebrow">YOUR ESTIMATE</p><h2 id="result-title" tabindex="-1">試算結果 <span id="result-facility"></span></h2></div><div class="period-switch" role="group" aria-label="表示期間"><button type="button" id="month" aria-pressed="true">月間</button><button type="button" id="year" aria-pressed="false">年間</button></div></div>
+    <div class="result-status" id="result-status" role="status" aria-live="polite"></div>
+    <div id="estimate-placeholder" class="estimate-placeholder"><div class="estimate-orbit" aria-hidden="true"><span></span><span></span><span></span></div><h3 id="placeholder-title">試算結果を表示します</h3><p id="placeholder-description">条件を確認して「試算する」ボタンを押してください。</p></div>
+    <div id="result-content" hidden>
+    <div class="result-plan" id="result-plan"><div><small>今回の試算に適用中</small><h3 id="result-plan-name">通常プラン</h3></div><strong id="result-plan-rate">15<span>％</span></strong><p id="result-plan-description">システム利用料率・決済手数料込み</p></div>
+    <div class="hero-result"><div class="hero-top"><span><span class="green-dot"></span>めぐる経由の受取見込額</span><span id="period-label" class="period-label">1か月あたり</span></div><div class="hero-value"><span class="currency">¥</span><output id="net">124,950</output></div><p id="net-caption">めぐる経由の心付け額 − システム利用料（決済手数料込み） − 月額費用</p><div class="hero-bottom"><span id="effective-fee">利用料 15％</span><span id="no-fixed-fee">初期・月額費用 0円</span></div></div>
+    <div class="kpi-grid"><article class="kpi"><div><span class="metric-icon gold">￥</span><h3>心付け合計額（控除前）</h3></div><p><span class="small-currency">¥</span><output id="gross">147,000</output></p><small>現金＋キャッシュレス・控除前</small></article><article class="kpi"><div><span class="metric-icon cyan">↗</span><h3>心付け全体の想定件数</h3></div><p><output id="transactions">147</output><span>件</span></p><small>1組につき1滞在で1件として集計</small></article><article class="kpi payment-kpi"><div><span class="metric-icon gold">￥</span><h3>現金の受取見込額</h3></div><p><output id="cash-gross">¥0</output></p><small>めぐるの手数料対象外・<b id="cash-transactions">0件</b></small></article><article class="kpi payment-kpi cashless-kpi"><div><span class="metric-icon cyan">￥</span><h3>キャッシュレスの心付け額（控除前）</h3></div><p><output id="cashless-gross">¥147,000</output></p><small>めぐる利用分・控除前・<b id="cashless-transactions">147件</b></small></article></div>
+    <div class="breakdown card"><div class="card-heading"><h3>めぐる経由分の内訳</h3><span id="breakdown-period">月間</span></div><div class="distribution" aria-hidden="true"><div id="net-bar"></div><div id="fee-bar"></div></div><div class="legend"><span><i class="legend-net"></i>手数料控除後 <b id="payout-ratio">85％</b></span><span><i class="legend-fee"></i>利用料 <b id="fee-ratio">15％</b></span></div><dl class="cost-list"><div><dt>めぐる経由の心付け額</dt><dd id="gross-detail">¥147,000</dd></div><div><dt>システム利用料（決済手数料込み） <span id="fee-detail-rate">15％</span></dt><dd id="fee">−¥22,050</dd></div><div><dt>月額費用 <span id="fixed-detail-label"></span></dt><dd id="fixed">¥0</dd></div><div class="cost-total"><dt>めぐる経由の受取見込額</dt><dd id="net-detail">¥124,950</dd></div><div id="initial-row" class="initial-row" hidden><dt>初期費用控除後 <small>初回のみ</small></dt><dd id="first-net"></dd></div></dl><p class="cost-note">めぐるの手数料はキャッシュレス分にのみ適用。受取見込額は月額費用も控除し、初期費用は初回のみ別途控除します。</p></div>
+    <div class="total-receipt"><div><h3>現金＋キャッシュレスの総受取見込額</h3><output id="total-net">¥124,950</output></div><p>現金の受取見込額 ＋ キャッシュレスの受取見込額（利用料控除後）</p><div id="initial-total-row" hidden><span>初期費用控除後（初回のみ）</span><output id="first-total-net"></output></div></div>
+    <p class="estimate-caution" role="note">キャッシュレスは、現金を持たないゲストからも心付けを受け取るための追加の手段です。この試算は導入前後の差額を計算するものではありません。現金から移行する場合もあるため、キャッシュレス分のすべてが収入の純増になるとは限らず、受取額・増収額を保証しません。</p>
+    <div class="group-result-card card" id="group-result-card" hidden><h3>個人・団体の内訳（表示期間）</h3><p>個人客：<strong id="individual-result"></strong></p><p>団体・グループ：<strong id="group-result"></strong></p></div><div class="assumptions-card"><div class="card-heading"><h3>いまの計算前提</h3><button type="button" id="edit-assumptions" class="text-link">変更 <span aria-hidden="true">↗</span></button></div><div id="assumption-chips" class="assumption-chips"></div><div class="volume-row"><span>宿泊組数 <b id="groups"></b></span><span>延べ宿泊人数 <b id="people-nights"></b></span></div><p class="dor-note">DORは人数の目安に使用。組単位の流通額には重ねて掛けません。</p></div>
+    <div class="scenario card"><div class="card-heading"><h3>発生率が変わったら？</h3><span>個人・団体の発生率を同じ倍率で比較</span></div><p class="field-help" id="group-scenario-note" hidden>団体の発生率も、控えめは0.5倍・高めは1.5倍で比較します。</p><div class="table-scroll"><table><caption class="sr-only">心付けを贈る組の割合を変えた場合の比較</caption><thead><tr><th scope="col">想定</th><th scope="col">発生率<br>現金 / めぐる</th><th scope="col">心付け総額<br>控除前</th><th scope="col">めぐる受取額<br>利用料控除後</th></tr></thead><tbody id="scenarios"></tbody></table></div></div>
+    <div class="actions"><button type="button" id="copy" class="button secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg>結果をコピー</button><button type="button" id="pdf" class="button primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span id="pdf-label">PDFを保存</span></button><button type="button" id="print" class="button secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/><path d="M17 11h1"/></svg>印刷</button></div><p id="pdf-link-row" class="pdf-link-row" hidden>保存されない場合：<a id="pdf-download-link" target="_blank" rel="noopener">PDFを開く</a></p><p class="result-note">年間は同じ月間条件×12で算出。組数・人数・件数は四捨五入して整数表示します（計算中は丸めません）。<br>金額は円単位で四捨五入。返金・税の調整・決済ごとの端数処理は含みません。</p>
+    </div>
+  </section>
+  </div>
+  <section class="guide-materials" aria-labelledby="guide-materials-title">
+    <h2 id="guide-materials-title" tabindex="-1">案内資料</h2>
+    <ul class="guide-material-list">
+      <li class="guide-material-row">
+        <div class="guide-material-body"><h3>「めぐる」ご案内資料</h3><p>サービスの特徴をまとめたパンフレットです。</p></div>
+        <div class="guide-material-actions">
+          <a href="/services/meguru/simulator/materials/meguru-brochure.html" target="_blank" rel="noopener noreferrer" aria-label="「めぐる」ご案内資料をWebで閲覧">Webで閲覧</a>
+          <a href="/services/meguru/simulator/downloads/meguru-brochure.pdf" download="めぐる_ご案内資料.pdf" aria-label="「めぐる」ご案内資料のPDFをダウンロード">PDFをダウンロード</a>
+        </div>
+      </li>
+      <li class="guide-material-row">
+        <div class="guide-material-body"><h3>「めぐる」サービスの考え方と館内でのご案内例</h3><p>開発の背景と、お客様への自然なご案内の考え方・文例をまとめています。</p></div>
+        <div class="guide-material-actions">
+          <a href="/services/meguru/simulator/materials/meguru-service-guide.html" target="_blank" rel="noopener noreferrer" aria-label="「めぐる」サービスの考え方と館内でのご案内例をWebで閲覧">Webで閲覧</a>
+          <a href="/services/meguru/simulator/downloads/meguru-service-guide.pdf" download="めぐる_サービスの考え方と館内でのご案内例.pdf" aria-label="「めぐる」サービスの考え方と館内でのご案内例のPDFをダウンロード">PDFをダウンロード</a>
+        </div>
+      </li>
+      <li class="guide-material-row">
+        <div class="guide-material-body"><h3>「めぐる」詳細案内資料</h3><p>ホテル・旅館向けのサービス説明資料です。</p></div>
+        <div class="guide-material-actions">
+          <a href="/services/meguru/simulator/materials/meguru-sales-guide.html" target="_blank" rel="noopener noreferrer" aria-label="「めぐる」詳細案内資料をWebで閲覧">Webで閲覧</a>
+        </div>
+      </li>
+      <li class="guide-material-row">
+        <div class="guide-material-body"><h3>リリース記念早期申し込みキャンペーン</h3><p>早期お申し込みの対象や適用条件をご案内します。</p></div>
+        <div class="guide-material-actions">
+          <a href="/services/meguru/simulator/materials/meguru-campaign.html" target="_blank" rel="noopener noreferrer" aria-label="リリース記念早期申し込みキャンペーンをWebで閲覧">Webで閲覧</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section class="guide-materials product-site" aria-labelledby="product-site-title">
+    <h2 id="product-site-title">サービス詳細・お問い合わせ</h2>
+    <p class="guide-intro">サービスの特徴や導入の流れは商品サイトをご覧ください。導入のご相談や詳しい資料のお問い合わせは「めぐる」事務局へ。</p>
+    <div class="guide-material-actions">
+      <a href="https://www.accelhack.com/services/meguru" target="_blank" rel="noopener noreferrer">「めぐる」商品サイトへ</a>
+      <a href="https://forms.gle/Niz8BUCKPRYX9a1w5" target="_blank" rel="noopener noreferrer">「めぐる」事務局へのお問い合わせ</a>
+    </div>
+    <p class="contact-details"><span>Eメール：<a href="mailto:meguru@accelhack.com">meguru@accelhack.com</a></span><span>FAX：<strong>050-3538-6457</strong></span></p>
+  </section>
+  <section id="how-it-works" class="how-it-works"><div class="how-intro"><p class="eyebrow">CALCULATION</p><h2>数字の根拠も、<br>その場で説明できます。</h2><p>心付けを支払う単位は「1人」ではなく「1組」。<br>連泊・複数室の利用も、前提を変えて試算できます。</p></div><ol class="formula-list"><li><span>01</span><div><h3>宿泊組数</h3><p>通常：客室数 × 稼働率 × 営業日数 ÷ 平均泊数 ÷ 1組あたり利用客室数<br>個人・団体別：客室を比率で分け、個人客は1室＝1組、団体は平均使用客室数で割って組数を求め、合計します。</p></div></li><li><span>02</span><div><h3>方法ごとの心付け額</h3><p>現金：宿泊組数 × 現金比率 × 現金の発生率 × 平均額<br>キャッシュレス：宿泊組数 × キャッシュレス比率 × キャッシュレスの発生率 × 平均額</p></div></li><li><span>03</span><div><h3>心付け合計額（控除前）</h3><p>現金の心付け額 ＋ キャッシュレスの心付け額<br>現金・キャッシュレスの比率は合計100％。共通設定では同じ発生率・平均額を使い、ラジオボタンで共通設定・別設定を切り替えられます。</p></div></li><li><span>04</span><div><h3>手数料控除後の受取見込額</h3><p>めぐる経由の額 − 同額 × 手数料率 − 月額費用 ＝ めぐる受取額<br>現金の額 ＋ めぐる受取額 ＝ 総受取見込額</p></div></li></ol></section>
+  <p class="estimate-disclaimer">本試算は入力条件にもとづく概算であり、心付けの発生・受取額・増収額を保証するものではありません。発生率・平均額は施設の実情に合わせてご設定ください。</p>
+</main>
+<footer><a class="footer-brand" href="#"><img src="/services/meguru/simulator/meguru-logo.png" alt="めぐる MEGURU"></a><span>感謝の受付システム「めぐる」</span><span>株式会社AccelHack</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="copy-dialog"><form method="dialog"><h2>試算結果をコピー</h2><p>下の文章を選択してコピーしてください。</p><textarea id="copy-text" readonly aria-label="コピーする試算結果"></textarea><button class="button primary">閉じる</button></form></dialog>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a60de8dc1e96e88c',t:'MTc5NTc0ODcwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60de8dc1e96e88c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
