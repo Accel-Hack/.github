@@ -65,6 +65,26 @@ const FAQS = [
   },
 ];
 
+const MEDIA = [
+  {
+    source: '川嶋Blog',
+    author: '株式会社旅月 代表取締役 川嶋雄司',
+    date: '2026-11-30',
+    title:
+      'お客様の前に出ない調理・清掃スタッフにも「ありがとう」が届く。旅館・ホテル向け心付けサービス「めぐる」に要注目！',
+    url: 'https://kawashimablog.com/archives/66009',
+  },
+  {
+    source: '株式会社宿力',
+    author: 'シニアコンサルタント 高間威行',
+    date: '2026-11-25',
+    title:
+      '日本のホテル・旅館にも、チップ文化という新しい選択肢を ～「ありがとう」を届ける仕組みが、宿泊業界のおもてなしを変えるかもしれない～',
+    url: 'https://yado-riki.com/reports/3756',
+  },
+];
+const formatDate = (iso: string) => iso.replace(/-/g, '.');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -78,6 +98,13 @@ const jsonLd = {
     {
       '@type': 'Service',
       '@id': `${PAGE_URL}#service`,
+      subjectOf: MEDIA.map((m) => ({
+        '@type': 'Article',
+        headline: m.title,
+        url: m.url,
+        datePublished: m.date,
+        publisher: { '@type': 'Organization', name: m.source },
+      })),
       name: 'めぐる',
       alternateName: 'MEGURU',
       serviceType: 'キャッシュレス心付け・デジタルチップサービス',
@@ -135,7 +162,20 @@ const jsonLd = {
   ],
 };
 
+const ESTIMATOR_URL = '/services/meguru/simulator';
+
 const asset = (name: string) => `/images/meguru/${name}.webp`;
+function Estimate({ label = '受取見込額を試算する' }: { label?: string }) {
+  return (
+    <a
+      className={`${styles.button} ${styles.buttonOutline}`}
+      href={ESTIMATOR_URL}
+    >
+      {label}
+      <span aria-hidden="true">→</span>
+    </a>
+  );
+}
 function Consult({ label = '無料で導入相談' }: { label?: string }) {
   return (
     <a
@@ -422,6 +462,45 @@ export default function MeguruPage() {
               <small>システム・決済手数料込み</small>
             </div>
           </div>
+          <div className={styles.estimator}>
+            <div>
+              <h3>
+                <span className={styles.nowrap}>あなたの施設では、</span>
+                <span className={styles.nowrap}>どれくらい届く？</span>
+              </h3>
+              <p>
+                客室数や稼働率を入力するだけで、心付けの利用件数・手数料・受取見込額をかんたんに試算できます。
+              </p>
+            </div>
+            <Estimate />
+          </div>
+        </section>
+        <section
+          id="media"
+          className={`${styles.section} ${styles.mediaSection} ${styles.wrap}`}
+          aria-labelledby="media-title"
+        >
+          <div className={styles.sectionHead}>
+            <h2 id="media-title">メディア掲載</h2>
+            <p>旅館・ホテル業界の専門メディアで紹介されました。</p>
+          </div>
+          <ul className={styles.media}>
+            {MEDIA.map((m) => (
+              <li key={m.url}>
+                <a href={m.url} target="_blank" rel="noopener noreferrer">
+                  <p className={styles.mediaMeta}>
+                    <span>{m.source}</span>
+                    <time dateTime={m.date}>{formatDate(m.date)}</time>
+                  </p>
+                  <h3>{m.title}</h3>
+                  <p className={styles.mediaAuthor}>{m.author}</p>
+                  <span className={styles.mediaMore}>
+                    記事を読む<span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
         <section
           id="faq"
@@ -443,7 +522,8 @@ export default function MeguruPage() {
         </section>
         <section className={styles.contact}>
           <h2>
-            あなたの旅館・ホテルにも、
+            <span className={styles.nowrap}>あなたの旅館・</span>
+            <span className={styles.nowrap}>ホテルにも、</span>
             <br />
             感謝がめぐる仕組みを。
           </h2>
@@ -452,8 +532,11 @@ export default function MeguruPage() {
             <br className={styles.mobileBreak} />
             まずはお気軽にご相談ください。
           </p>
-          <Consult />
-          <small>導入相談フォームへ移動します。</small>
+          <div className={styles.contactActions}>
+            <Consult />
+            <Estimate />
+          </div>
+          <small>導入相談フォームは別タブで開きます。</small>
         </section>
       </main>
       <footer className={`${styles.footer} ${styles.wrap}`}>
