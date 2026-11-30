@@ -599,3 +599,153 @@
 .inputs-v2 .basic-block .amount-options {
   max-width: 480px;
 }
+
+/* ---- 入力補助（入力例・目安・金額ボタン）を補助的な見た目に ---- */
+.inputs-v2 .basic-block .quick-values,
+.inputs-v2 .basic-block .amount-options {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px !important;
+  max-width: none;
+  margin: 8px 0 0;
+}
+.inputs-v2 .basic-block .field-top .quick-values {
+  margin: 0;
+}
+.inputs-v2 .basic-block .quick-values::before,
+.inputs-v2 .basic-block .amount-options::before {
+  content: '目安';
+  flex: 0 0 auto;
+  margin-right: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v2-muted);
+}
+.inputs-v2 .basic-block .quick-values button,
+.inputs-v2 .basic-block .amount-options button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 11px !important;
+  border: 1px solid #d7e3de;
+  border-radius: 999px;
+  background: transparent;
+  color: #5d7378;
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.inputs-v2 .basic-block .quick-values button:hover:not(:disabled),
+.inputs-v2 .basic-block .amount-options button:hover {
+  border-color: #9cc7b8;
+  background: #f0f8f4;
+  color: #265c50;
+}
+.inputs-v2 .basic-block .quick-values button[aria-pressed='true'],
+.inputs-v2 .basic-block .amount-options button[aria-pressed='true'] {
+  border-color: #9cc7b8;
+  background: #e8f4ee;
+  color: #1d6f63;
+  font-weight: 600;
+}
+
+/* 入力例：大きなカードではなく、控えめな選択チップに */
+.inputs-v2 .preset-section {
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.inputs-v2 .preset-section .block-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v2-muted);
+}
+.inputs-v2 .preset-section .block-note {
+  font-size: 11px;
+  font-weight: 400;
+}
+.inputs-v2 .preset-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.inputs-v2 .preset-row .preset-card {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+  padding: 4px 12px !important;
+  border: 1px solid #d7e3de !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #5d7378;
+  font-size: 12px;
+}
+.inputs-v2 .preset-row .preset-card svg {
+  width: 15px !important;
+  height: 15px !important;
+  stroke: #7fa79c;
+}
+.inputs-v2 .preset-row .preset-card > span {
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+}
+.inputs-v2 .preset-row .preset-card strong,
+.inputs-v2 .preset-row .preset-card b {
+  font-size: 12px !important;
+  font-weight: 500;
+  color: inherit;
+}
+.inputs-v2 .preset-row .preset-card:hover,
+.inputs-v2 .preset-row .preset-card.is-selected {
+  border-color: #9cc7b8 !important;
+  background: #e8f4ee !important;
+  color: #1d6f63;
+}
+@media (max-width: 760px) {
+  .inputs-v2 .preset-section {
+    gap: 6px;
+  }
+  .inputs-v2 .preset-section .block-title {
+    flex-basis: 100%;
+  }
+  .inputs-v2 .basic-block .quick-values {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .inputs-v2 .basic-block .quick-values,
+  .inputs-v2 .basic-block .amount-options,
+  .inputs-v2 .preset-row {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+  }
+  .inputs-v2 .preset-row {
+    flex-basis: 100%;
+  }
+  .inputs-v2 .basic-block .quick-values button,
+  .inputs-v2 .basic-block .amount-options button,
+  .inputs-v2 .preset-row .preset-card {
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    padding: 4px 0 !important;
+    font-size: 11px !important;
+  }
+  .inputs-v2 .preset-row .preset-card strong,
+  .inputs-v2 .preset-row .preset-card b {
+    font-size: 11px !important;
+  }
+  .inputs-v2 .preset-row .preset-card svg {
+    display: none;
+  }
+}
