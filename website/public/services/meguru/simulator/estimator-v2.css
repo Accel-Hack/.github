@@ -749,3 +749,19 @@
     display: none;
   }
 }
+
+/* ---- 基本の4項目：入力欄の幅・数字の位置をそろえる ---- */
+.inputs-v2 .basic-block .number-box,
+.inputs-v2 .basic-block .number-box.compact {
+  width: 100% !important;
+  max-width: 360px;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  flex: 0 0 auto;
+}
+.inputs-v2 .basic-block .number-box.compact input {
+  text-align: left;
+}
+.inputs-v2 .basic-block .field-top .quick-values {
+  flex: 0 0 100%;
+}
