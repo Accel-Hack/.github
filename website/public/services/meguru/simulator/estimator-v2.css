@@ -178,7 +178,7 @@
 
 .inputs-v2 .basic-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 .inputs-v2 .basic-block {
@@ -590,4 +590,12 @@
     padding: 10px 0;
     white-space: nowrap;
   }
+}
+
+/* 基本の4項目：縦並び時に入力欄が間延びしないよう幅を制限 */
+.inputs-v2 .basic-block .field > .number-box:not(.compact) {
+  max-width: 360px;
+}
+.inputs-v2 .basic-block .amount-options {
+  max-width: 480px;
 }
