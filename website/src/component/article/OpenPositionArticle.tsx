@@ -45,7 +45,9 @@ const OpenPositionArticle: React.FC = () => {
         <div className={styles.section_head_index}>06 / Open Positions</div>
         <div className={styles.section_head_title}>募集ポジション</div>
         <div className={styles.section_head_note}>
-          役割と条件から、自分に合うポジションを探してください。未経験からのポテンシャル採用も行っています。
+          役割と条件から、自分に合う <br className="small_media_visible" />
+          ポジションを探してください。 <br className="small_media_visible" />
+          未経験からのポテンシャル採用も行っています。
         </div>
       </div>
 

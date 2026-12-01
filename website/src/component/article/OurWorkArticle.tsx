@@ -42,7 +42,9 @@ const OurWorkArticle: React.FC = () => {
       </div>
       <div className={styles.statement}>
         <div className={styles.statement_title}>
-          企業の課題に、ソフトウェアで応える。
+          企業の課題に、
+          <br className="small_media_visible" />
+          ソフトウェアで応える。
         </div>
         <div className={styles.statement_message}>
           案件の種類と、関われる職種を紹介します。
