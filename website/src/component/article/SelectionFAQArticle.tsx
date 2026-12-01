@@ -1,7 +1,7 @@
 import styles from './SelectionFAQArticle.module.css';
 import { ChevronRightIcon } from '@heroicons/react/20/solid';
 import { ChevronDownIcon } from '@heroicons/react/16/solid';
-import React from 'react';
+import React, { Fragment } from 'react';
 
 const flowItems = [
   {
@@ -61,7 +61,7 @@ const SelectionFAQArticle: React.FC = () => {
         <div className={styles.sub_heading}>選考の流れ</div>
         <div className={styles.flow_steps}>
           {flowItems.map((item, i) => (
-            <React.Fragment key={i}>
+            <Fragment key={i}>
               <div className={styles.card}>
                 <div className={styles.label}>{item.label}</div>
                 <div className={styles.text_container}>
@@ -72,7 +72,7 @@ const SelectionFAQArticle: React.FC = () => {
                 </div>
               </div>
               {i !== 3 && <ChevronRightIcon className={styles.toggle_flow} />}
-            </React.Fragment>
+            </Fragment>
           ))}
         </div>
       </div>

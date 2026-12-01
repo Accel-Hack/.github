@@ -1,6 +1,8 @@
 .wrapper {
   width: 100%;
   position: relative;
+  padding-top: var(--spacing-4xl);
+  box-sizing: border-box;
 }
 
 .left {

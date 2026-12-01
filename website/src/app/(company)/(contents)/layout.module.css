@@ -5,6 +5,7 @@
   display: flex;
   overflow-y: hidden;
   flex-direction: column;
+  background: transparent;
 }
 
 .container {
@@ -16,7 +17,9 @@
   position: relative;
   overflow-y: auto;
   scrollbar-width: none;
+  background: transparent;
 }
+
 .content_wrapper {
   width: 100%;
   height: auto;
@@ -26,6 +29,8 @@
   gap: var(--spacing-5xl);
   box-sizing: border-box;
   position: relative;
+  background: transparent;
+  z-index: 20;
 }
 
 .footer {
@@ -34,6 +39,24 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  z-index: 10;
+}
+
+.background {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: var(--opacity-40);
+  z-index: -1;
+}
+
+.background_logo_img {
+  width: 180px;
+  height: auto;
 }
 
 .small_media_footer {
@@ -66,18 +89,12 @@
   height: 0;
   overflow: visible;
 }
+
 .article_container {
   position: relative;
   width: 100%;
-  min-width: 0;
-  flex: 1;
-  min-height: 0;
-  background: transparent;
+  /* background: transparent; */
   box-sizing: border-box;
-  padding: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
   border: 0;
   box-shadow: none;
 }
@@ -87,11 +104,9 @@
   position: relative;
   min-height: 100%;
   width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  /* max-width: 100%;
+  min-width: 0; */
   box-sizing: border-box;
-  padding: clamp(0.9rem, 1.8vw, 1.75rem) var(--content-inline-gutter)
-    clamp(6rem, 10vw, 10rem);
   overflow: visible;
   scroll-behavior: smooth;
   display: flex;
