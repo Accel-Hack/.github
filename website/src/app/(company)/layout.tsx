@@ -92,14 +92,14 @@ export default function CompanyLayout({
           <FrameSideMiddleLine
             style={{
               position: 'absolute',
-              zIndex: -2,
+              // zIndex: -2,
             }}
             className={styles.middle_line_left}
           />
           <FrameSideMiddleLine
             style={{
               position: 'absolute',
-              zIndex: -2,
+              // zIndex: -2,
             }}
             className={styles.middle_line_right}
           />
