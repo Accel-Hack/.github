@@ -13,7 +13,7 @@
 
 .link_text {
   width: auto;
-  font-family: 'axia', 'Noto Sans JP', sans-serif;
+  font-family: 'Noto Sans JP', sans-serif;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.75;
@@ -25,4 +25,19 @@
 .cursor {
   width: 20px;
   fill: var(--color-mint-50);
+}
+
+@media screen and (max-width: 768px) {
+  .link_box {
+    height: auto;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .link_text {
+    font-size: 14px;
+  }
+
+  .cursor {
+    width: 16px;
+  }
 }
