@@ -16,10 +16,10 @@ const FractalDiamond: React.FC = () => {
       </div>
 
       <svg
-        viewBox="0 0 468 150"
-        role="img"
-        className={styles.diamonds}
-        aria-label="プロジェクト全体のダブルダイヤモンドと、各工程の中にあるダブルダイヤモンド"
+        width="0"
+        height="0"
+        style={{ position: 'absolute' }}
+        aria-hidden="true"
       >
         <defs>
           <linearGradient
@@ -50,7 +50,14 @@ const FractalDiamond: React.FC = () => {
             <stop offset="100%" stopColor="var(--color-neutral-95)" />
           </linearGradient>
         </defs>
+      </svg>
 
+      <svg
+        viewBox="0 0 468 150"
+        role="img"
+        className={styles.diamonds}
+        aria-label="プロジェクト全体のダブルダイヤモンドと、各工程の中にあるダブルダイヤモンド"
+      >
         {[phases.slice(0, 2), phases.slice(2, 4)].map(
           (diamondPhases, diamondIndex) => (
             <g
@@ -88,6 +95,49 @@ const FractalDiamond: React.FC = () => {
         )}
       </svg>
 
+      <svg
+        viewBox="0 0 311 267"
+        role="img"
+        className={styles.small_media_diamonds}
+        aria-label="プロジェクト全体のダブルダイヤモンドと、各工程の中にあるダブルダイヤモンド（SP版）"
+      >
+        {[phases.slice(0, 2), phases.slice(2, 4)].map(
+          (diamondPhases, diamondIndex) => (
+            <g
+              className={styles.big_diamond}
+              transform={`translate(${diamondIndex * 139}, 0)`}
+              key={diamondIndex}
+            >
+              <polygon
+                points="69.5,0 139,75 69.5,150 0,75 "
+                className={styles.background_diamond}
+              />
+
+              <polyline
+                points="69.5,0 139,75 69.5,150 0,75 69.5,0"
+                className={styles.background_diamond_line}
+              />
+
+              {diamondPhases.map((phase, Index) => (
+                <g
+                  key={Index}
+                  transform={`translate(${Index * 16}, ${Index * 59})`}
+                >
+                  <polygon
+                    points="61.5,59 69.5,67 61.5,75 53.5,67"
+                    className={styles.inner_diamond}
+                  />
+                  <polygon
+                    points="77.5,59 85.5,67 77.5,75 69.5,67"
+                    className={styles.inner_diamond}
+                  />
+                </g>
+              ))}
+            </g>
+          ),
+        )}
+      </svg>
+
       <div className={styles.diamond_contents}>
         {[phases.slice(0, 2), phases.slice(2, 4)].map(
           (diamondPhases, diamondIndex) => (
@@ -113,7 +163,7 @@ const FractalDiamond: React.FC = () => {
 
       <div className={styles.caption}>
         AccelHackの課題解決フレームワーク「フラクタルダイヤモンド」。
-        <br />
+        <br className="small_media_hidden" />
         「見つける・深ぼる」で課題を定め、「解を出す・実装する」で形にします。
       </div>
     </div>

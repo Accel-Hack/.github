@@ -175,3 +175,94 @@
   color: var(--color-text-default);
   text-decoration: underline;
 }
+
+@media screen and (max-width: 768px) {
+  .wrapper {
+    margin-top: var(--spacing-5xl);
+  }
+
+  .section_head {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .section_head_index {
+    font-size: 11px;
+  }
+
+  .section_head_title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .statement {
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .statement_title {
+    font-size: 28px;
+    margin-bottom: 0;
+  }
+
+  .statement_message {
+    font-size: 14px;
+  }
+
+  .section_card {
+    gap: var(--spacing-md);
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .card_image {
+    width: 100%;
+    height: 156px;
+  }
+
+  .image {
+    height: 156px;
+  }
+
+  .card_text {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .category {
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0em;
+  }
+
+  .card_position {
+    padding-top: var(--spacing-sm);
+  }
+
+  .card_position_textbox {
+    gap: var(--spacing-sm);
+  }
+
+  .position_title {
+    font-size: 11px;
+  }
+
+  .card_footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .section_note {
+    margin-top: var(--spacing-md);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+}

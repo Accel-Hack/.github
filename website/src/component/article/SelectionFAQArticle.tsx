@@ -51,7 +51,9 @@ const SelectionFAQArticle: React.FC = () => {
         <div className={styles.section_head_index}>07 / Selection & FAQ</div>
         <div className={styles.section_head_title}>選考の流れ・FAQ</div>
         <div className={styles.section_head_note}>
-          エントリーから内定までの流れと、よくいただくご質問をまとめました。
+          エントリーから内定までの流れと、{' '}
+          <br className="small_media_visible" />
+          よくいただくご質問をまとめました。
         </div>
       </div>
 
@@ -62,9 +64,11 @@ const SelectionFAQArticle: React.FC = () => {
             <React.Fragment key={i}>
               <div className={styles.card}>
                 <div className={styles.label}>{item.label}</div>
-                <div className={styles.title}>{item.title}</div>
-                <div className={styles.text_description}>
-                  {item.description}
+                <div className={styles.text_container}>
+                  <div className={styles.title}>{item.title}</div>
+                  <div className={styles.text_description}>
+                    {item.description}
+                  </div>
                 </div>
               </div>
               {i !== 3 && <ChevronRightIcon className={styles.toggle_flow} />}
