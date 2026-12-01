@@ -1,3 +1,11 @@
+.pulldown {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
 .button {
   width: 290px;
   height: auto;
@@ -126,5 +134,11 @@
   }
   .button_title {
     font-size: 12px;
+  }
+  .section_menu {
+    width: 311px;
+  }
+  .item_title {
+    font-size: 14px;
   }
 }
