@@ -6,16 +6,16 @@ import { usePathname } from 'next/navigation';
 import TabItem from '@/component/molecule/TabItem';
 import { Page } from '@/enum/Page';
 import styles from './TabMenu.module.css';
+import Cursor from '@/asset/img/common/cursor.svg';
 
 const MainTabs = [Page.ABOUT, Page.SERVICE, Page.RECRUIT, Page.BLOG];
 const SubTabs = [Page.CONTACT];
 
 const MobileTabs = [
-  { page: Page.TOP, number: '00', caption: 'Top', detail: 'HOME' },
-  { page: Page.ABOUT, number: '01', caption: 'About', detail: 'COMPANY' },
-  { page: Page.SERVICE, number: '02', caption: 'Works', detail: 'PROJECTS' },
-  { page: Page.RECRUIT, number: '03', caption: 'Recruit', detail: 'PEOPLE' },
-  { page: Page.BLOG, number: '04', caption: 'Blog', detail: 'JOURNAL' },
+  { page: Page.ABOUT, caption: 'About', detail: '私たちについて' },
+  { page: Page.SERVICE, caption: 'Works', detail: '実績一覧' },
+  { page: Page.RECRUIT, caption: 'Recruit', detail: '採用情報' },
+  { page: Page.BLOG, caption: 'Blog', detail: '技術ブログ' },
 ];
 
 const TabMenu: React.FC = () => {
@@ -138,13 +138,10 @@ const TabMenu: React.FC = () => {
                   onClick={() => setIsOpen(false)}
                   style={{ '--menu-order': index } as React.CSSProperties}
                 >
-                  <span className={styles.mobileNumber}>{item.number}</span>
-                  <span className={styles.mobileLabel}>
-                    <strong>{item.caption}</strong>
-                    <small>{item.detail}</small>
-                  </span>
+                  <div className={styles.caption}>{item.caption}</div>
+                  <div className={styles.detail}>{item.detail}</div>
                   <span className={styles.mobileStatus}>
-                    {current ? 'CURRENT' : '→'}
+                    {current ? 'CURRENT' : <Cursor className={styles.cursor} />}
                   </span>
                 </Link>
               );

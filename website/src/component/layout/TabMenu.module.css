@@ -1,25 +1,36 @@
 .container {
   position: fixed;
-  top: 128px;
+  display: flex;
+  top: 0;
   right: 0;
   z-index: 1000;
-  width: 152px;
-  perspective: 900px;
+  /* perspective: 900px; */
   /* transform: translateY(-50%); */
 }
 
-.tab {
-  width: 100%;
+.desktopMenu {
+  width: 152px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  box-sizing: border-box;
+  margin-top: var(--spacing-4xl);
+  padding-top: var(--spacing-4xl);
 }
 
 .mainTabs,
 .subTabs {
-  display: grid;
-  gap: 5px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  box-sizing: border-box;
 }
 
-.subTabs {
-  margin-top: 5px;
+.tab {
+  width: 100%;
 }
 
 .menuButton,
