@@ -85,7 +85,7 @@ export default function ContentLayout({
               <div className={styles.articles}>{children}</div>
             </div>
           </div>
-          <div className={`${styles.tabmenu_container} small_media_hidden`}>
+          <div className={styles.tabmenu_container}>
             <TabMenu />
           </div>
         </div>
