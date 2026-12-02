@@ -115,6 +115,26 @@ export default function Home() {
         <div className={styles.news_summary_container_sp}>
           <NewsSummary newses={NEWSES} />
         </div>
+
+        <Link
+          href="/services/meguru"
+          className={styles.mobile_meguru_link}
+          aria-label="心付けサービス「めぐる」の紹介を見る"
+        >
+          <Image
+            src="/images/meguru/logo.webp"
+            alt="めぐる"
+            width={90}
+            height={49}
+            className={styles.meguru_logo}
+          />
+          <span className={styles.meguru_label}>
+            『めぐる』についてはこちら
+          </span>
+          <span className={styles.meguru_arrow} aria-hidden="true">
+            →
+          </span>
+        </Link>
       </div>
 
       <div className={styles.decorations}>
@@ -124,17 +144,15 @@ export default function Home() {
         <TopDiagonalLine className={styles.top_diagonal_line} />
         <BackgroundLeftTopLine className={styles.background_left_top_line} />
       </div>
-      <div className="small_media_hidden">
-        <footer className={styles.footer}>
-          <ContentFooter />
-          <Footer />
-        </footer>
-      </div>
-      <div className="small_media_visible">
-        <footer className={styles.small_media_footer}>
-          <SmallMediaFooter />
-        </footer>
-      </div>
+
+      <footer className={styles.footer}>
+        <ContentFooter />
+        <Footer />
+      </footer>
+
+      <footer className={styles.small_media_footer}>
+        <SmallMediaFooter />
+      </footer>
     </div>
   );
 }
