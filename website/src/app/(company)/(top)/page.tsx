@@ -9,7 +9,7 @@ import TopDiagonalLine from '@/asset/img/layout/top_diagonal_line.svg';
 import LinkBox from '@/component/molecule/LinkBox';
 import LinkBoxContainer from '@/component/molecule/LinkBoxContainer';
 import BackgroundLeftTopLine from '@/asset/img/layout/backgound_left_top_line.svg';
-import TopIntro from '@/component/organism/TopIntro';
+// import TopIntro from '@/component/organism/TopIntro';
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
@@ -17,7 +17,6 @@ import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
 export default function Home() {
   return (
     <div className={`${styles.page}`}>
-      <TopIntro />
       <div className={styles.container}>
         <div className={styles.left_container}>
           <div className={styles.image_container}>
@@ -28,7 +27,7 @@ export default function Home() {
             <br />
             すべての企業に届ける
           </p>
-          <div className={styles.news_summary_container}>
+          <div className={styles.news_summary_container_pc}>
             <NewsSummary newses={NEWSES} />
           </div>
           <Link
@@ -66,29 +65,42 @@ export default function Home() {
             <LinkBox
               href={Page.ABOUT}
               text="About"
+              subtext="私たちについて"
               size="lg"
-              hoverIcon={true}
             />
-            <LinkBox href={Page.SERVICE} text="Service" size="lg" />
+            <LinkBox
+              href={Page.WORKS}
+              text="Works"
+              subtext="実績一覧"
+              size="lg"
+            />
           </LinkBoxContainer>
 
           <LinkBoxContainer size="md">
             <LinkBox
               href={Page.RECRUIT}
               text="Recruit"
+              subtext="採用情報"
               size="md"
               variant="recruit"
             />
-            <LinkBox href={Page.BLOG} text="Blog" size="md" variant="blog" />
+            <LinkBox
+              href={Page.BLOG}
+              text="Blog"
+              subtext="技術ブログ"
+              size="md"
+              variant="blog"
+            />
           </LinkBoxContainer>
 
           <LinkBoxContainer size="sm">
             <LinkBox
               href={Page.CONTACT}
               text="Contact"
+              subtext="お問い合わせ"
               size="sm"
               variant="contact"
-              showCursor={false}
+              cursorVariant="mint"
             />
             {/*<LinkBox*/}
             {/*  href={Page.PRIVACY_POLICY}*/}
@@ -99,6 +111,30 @@ export default function Home() {
             {/*/>*/}
           </LinkBoxContainer>
         </div>
+
+        <div className={styles.news_summary_container_sp}>
+          <NewsSummary newses={NEWSES} />
+        </div>
+
+        <Link
+          href="/services/meguru"
+          className={styles.mobile_meguru_link}
+          aria-label="心付けサービス「めぐる」の紹介を見る"
+        >
+          <Image
+            src="/images/meguru/logo.webp"
+            alt="めぐる"
+            width={90}
+            height={49}
+            className={styles.meguru_logo}
+          />
+          <span className={styles.meguru_label}>
+            『めぐる』についてはこちら
+          </span>
+          <span className={styles.meguru_arrow} aria-hidden="true">
+            →
+          </span>
+        </Link>
       </div>
 
       <div className={styles.decorations}>
@@ -108,17 +144,15 @@ export default function Home() {
         <TopDiagonalLine className={styles.top_diagonal_line} />
         <BackgroundLeftTopLine className={styles.background_left_top_line} />
       </div>
-      <div className="small_media_hidden">
-        <footer className={styles.footer}>
-          <ContentFooter />
-          <Footer />
-        </footer>
-      </div>
-      <div className="small_media_visible">
-        <footer className={styles.small_media_footer}>
-          <SmallMediaFooter />
-        </footer>
-      </div>
+
+      <footer className={styles.footer}>
+        <ContentFooter />
+        <Footer />
+      </footer>
+
+      <footer className={styles.small_media_footer}>
+        <SmallMediaFooter />
+      </footer>
     </div>
   );
 }
