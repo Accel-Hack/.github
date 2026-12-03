@@ -34,7 +34,12 @@ export const WORK_CATEGORIES: Array<'すべて' | WorkCategory> = [
   '研修・セミナー',
 ];
 
-export const WORK_SUPPORTS: WorkSupport[] = ['課題発見', '設計', '開発'];
+export const WORK_SUPPORTS: Array<'すべて' | WorkSupport> = [
+  'すべて',
+  '課題発見',
+  '設計',
+  '開発',
+];
 
 export const WORK_CASES: WorkCase[] = [
   {
