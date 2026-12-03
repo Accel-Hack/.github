@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   WORK_CASES,
   WORK_CATEGORIES,
@@ -11,33 +11,24 @@ import {
   type WorkSupport,
 } from '@/data/workCases';
 import styles from './WorkCatalogArticle.module.css';
+import Link from 'next/link';
+import Cursor from '@/asset/img/common/cursor.svg';
+import { Page } from '@/enum/Page';
 
 type CategoryFilter = 'すべて' | WorkCategory;
+type SupportFilter = 'すべて' | WorkSupport;
 
 const WorkImage: React.FC<{
   work: WorkCase;
-  size: 'card' | 'detail' | 'modal';
-}> = ({ work, size }) => {
-  const sizeClass =
-    size === 'card'
-      ? styles.cardVisual
-      : size === 'detail'
-        ? styles.detail
-        : styles.modalVisual;
-
+}> = ({ work }) => {
   return (
-    <figure className={`${styles.visual} ${sizeClass}`}>
+    <figure className={styles.photoPlaceholder}>
       {work.image ? (
         <Image
           fill
           className={styles.projectPhoto}
           src={work.image.src}
           alt={work.image.alt}
-          sizes={
-            size === 'card'
-              ? '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
-              : '(max-width: 1024px) 100vw, 57vw'
-          }
           style={{ objectPosition: work.image.objectPosition ?? 'center' }}
         />
       ) : (
@@ -50,165 +41,166 @@ const WorkImage: React.FC<{
           <span className={styles.placeholderText}>IMAGE PENDING</span>
         </div>
       )}
-      <figcaption className={styles.visualCaption}>
-        PROJECT IMAGE / {work.number}
-      </figcaption>
     </figure>
   );
 };
 
 const WorkCatalogArticle: React.FC = () => {
   const [category, setCategory] = useState<CategoryFilter>('すべて');
-  const [support, setSupport] = useState<WorkSupport | null>(null);
-  const [modalWork, setModalWork] = useState<WorkCase>(WORK_CASES[0]);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const modalTriggerRef = useRef<HTMLElement | null>(null);
+  const [support, setSupport] = useState<SupportFilter>('すべて');
+  // const [modalWork, setModalWork] = useState<WorkCase>(WORK_CASES[0]);
+  // const dialogRef = useRef<HTMLDialogElement>(null);
+  // const modalTriggerRef = useRef<HTMLElement | null>(null);
 
   const filteredWorks = useMemo(() => {
     return WORK_CASES.filter((work) => {
       const matchesCategory =
         category === 'すべて' || work.category === category;
-      const matchesSupport = !support || work.supports.includes(support);
+      const matchesSupport =
+        support === 'すべて' ||
+        work.supports.map((item) => {
+          item.includes(support);
+        });
       return matchesCategory && matchesSupport;
     });
   }, [category, support]);
 
-  const scrollToWork = (work: WorkCase) => {
-    document
-      .getElementById(`work-${work.id}`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  // const scrollToWork = (work: WorkCase) => {
+  //   document
+  //     .getElementById(`work-${work.id}`)
+  //     ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // };
 
-  const openModal = (work: WorkCase, trigger: HTMLElement) => {
-    setModalWork(work);
-    modalTriggerRef.current = trigger;
-    window.requestAnimationFrame(() => dialogRef.current?.showModal());
-  };
+  // const openModal = (work: WorkCase, trigger: HTMLElement) => {
+  //   setModalWork(work);
+  //   modalTriggerRef.current = trigger;
+  //   window.requestAnimationFrame(() => dialogRef.current?.showModal());
+  // };
 
-  const closeModal = () => {
-    dialogRef.current?.close();
-  };
+  // const closeModal = () => {
+  //   dialogRef.current?.close();
+  // };
 
-  const handleDetailKeyDown = (
-    event: React.KeyboardEvent<HTMLElement>,
-    work: WorkCase,
-  ) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    openModal(work, event.currentTarget);
-  };
+  // const handleDetailKeyDown = (
+  //   event: React.KeyboardEvent<HTMLElement>,
+  //   work: WorkCase,
+  // ) => {
+  //   if (event.key !== 'Enter' && event.key !== ' ') return;
+  //   event.preventDefault();
+  //   openModal(work, event.currentTarget);
+  // };
 
   return (
     <div className={styles.page}>
-      <section className={styles.catalog} aria-labelledby="works-title">
-        <div className={styles.sectionBar}>PROJECT CATALOG / 05</div>
-
-        <div className={styles.catalogHeader}>
-          <div className={styles.introduction}>
-            <p className={styles.eyebrow}>ACCELHACK / WORKS</p>
-            <h2 id="works-title">
-              領域を横断して、
-              <br />
-              実績を見つける。
-            </h2>
-            <p>
-              業界や支援範囲から、AccelHackが向き合ってきたプロジェクトを探せます。
-            </p>
-          </div>
-
-          <div className={styles.filters} aria-label="実績の絞り込み">
-            <div className={styles.filterRow}>
-              <span className={styles.filterLabel}>CATEGORY</span>
-              <div className={styles.filterOptions}>
-                {WORK_CATEGORIES.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    className={`${styles.filterButton} ${
-                      category === item ? styles.activeFilter : ''
-                    }`}
-                    aria-pressed={category === item}
-                    onClick={() => setCategory(item)}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.filterRow}>
-              <span className={styles.filterLabel}>SUPPORT</span>
-              <div className={styles.filterOptions}>
-                {WORK_SUPPORTS.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    className={`${styles.filterButton} ${
-                      support === item ? styles.activeFilter : ''
-                    }`}
-                    aria-pressed={support === item}
-                    onClick={() =>
-                      setSupport((current) => (current === item ? null : item))
-                    }
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+      <section className={styles.sectionHeader} aria-labelledby="works-title">
+        <div className={styles.headerLabel}>Project Catalog</div>
+        <div className={styles.statement}>領域を横断して、実績を見つける。</div>
+        <div className={styles.lead}>
+          業界や支援範囲から、AccelHackが向き合ってきたプロジェクトを探せます。
         </div>
-
-        <div className={styles.projectIndex}>
-          <div className={styles.indexCount}>
-            INDEX / {String(filteredWorks.length).padStart(2, '0')}
-          </div>
-          <div className={styles.indexItems}>
-            {filteredWorks.map((work) => (
-              <button
-                key={work.id}
-                type="button"
-                onClick={() => scrollToWork(work)}
-              >
-                <span>{work.headline}</span>
-                <b aria-hidden="true">↗</b>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {filteredWorks.length > 0 ? (
-          <div className={styles.cardGrid} aria-live="polite">
-            {filteredWorks.map((work) => (
-              <article key={work.id} className={styles.card}>
-                <span className={styles.cardNumber}>{work.number}</span>
-                <WorkImage work={work} size="card" />
-                {work.client && (
-                  <p className={styles.clientName}>{work.client}</p>
-                )}
-                <h2>{work.headline}</h2>
-                <p className={styles.cardMeta}>
-                  {work.category} / {work.supports.join(' / ')}
-                </p>
-                <button
-                  type="button"
-                  className={styles.cardAction}
-                  aria-label={`${work.headline}の概要を見る`}
-                  onClick={() => scrollToWork(work)}
-                >
-                  ↗
-                </button>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className={styles.emptyState}>
-            条件に合う実績がありません。絞り込み条件を変更してください。
-          </p>
-        )}
       </section>
 
-      <div className={styles.workDetails} aria-label="実績詳細一覧">
+      <section className={styles.sectionProjects} aria-labelledby="works-lists">
+        <div className={styles.filters} aria-label="実績の絞り込み">
+          <div className={styles.filterCategoryRow}>
+            <span className={styles.filterLabel}>Category</span>
+            <div className={styles.filterOptions}>
+              {WORK_CATEGORIES.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`${styles.filterButton} ${
+                    category === item ? styles.activeFilter : ''
+                  }`}
+                  aria-pressed={category === item}
+                  onClick={() => setCategory(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.filterSupportRow}>
+            <span className={styles.filterLabel}>Support</span>
+            <div className={styles.filterOptions}>
+              {WORK_SUPPORTS.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`${styles.filterButton} ${
+                    support === item ? styles.activeFilter : ''
+                  }`}
+                  aria-pressed={support === item}
+                  onClick={() => setSupport(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className={styles.resultCount} aria-label="該当件数">
+          該当する実績　{String(filteredWorks.length).padStart(2, '0')}件
+        </div>
+
+        <div className={styles.workLists} aria-label="実績一覧">
+          {filteredWorks.length > 0 ? (
+            <>
+              {filteredWorks.map((work) => (
+                <Link
+                  key={work.id}
+                  className={styles.card}
+                  href={`/works/${work.id}`}
+                >
+                  <WorkImage work={work} />
+
+                  <div className={styles.body}>
+                    {work.client && (
+                      <p className={styles.clientName}>{work.client}</p>
+                    )}
+                    <div className={styles.title}>{work.headline}</div>
+                    <div className={styles.cardFooter}>
+                      <div className={styles.tags}>
+                        {work.category} / {work.supports.join(' / ')}
+                      </div>
+                      <Cursor className={styles.cursor} />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </>
+          ) : (
+            <p className={styles.emptyState}>
+              条件に合う実績がありません。絞り込み条件を変更してください。
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section
+        className={styles.sectionContact}
+        aria-labelledby="contact-panel"
+      >
+        <div className={styles.contactPanel} aria-label="お問い合わせ">
+          <div className={styles.panelHeader}>
+            <div className={styles.label}>Contact</div>
+            <div className={styles.headerHeading}>プロジェクトのご相談</div>
+            <div className={styles.headerLead}>
+              課題の整理から設計・開発まで、どの段階からでもご相談いただけます。まずはお気軽にお問い合わせください。
+            </div>
+          </div>
+
+          <Link className={styles.contactBotton} href={Page.CONTACT}>
+            <div className={styles.textWrapper}>
+              <div className={styles.label}>Contact</div>
+              <div className={styles.text}>お問い合わせ</div>
+            </div>
+            <Cursor className={styles.cursor} />
+          </Link>
+        </div>
+      </section>
+
+      {/* <div className={styles.workDetails} aria-label="実績詳細一覧">
         {WORK_CASES.map((work) => (
           <section
             key={work.id}
@@ -294,7 +286,7 @@ const WorkCatalogArticle: React.FC = () => {
             ))}
           </div>
         </div>
-      </dialog>
+      </dialog> */}
     </div>
   );
 };
