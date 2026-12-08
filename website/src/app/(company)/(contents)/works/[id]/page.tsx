@@ -93,6 +93,7 @@ export default async function WorksDetail({
               </div>
             )}
           </div>
+          <div className={styles.mobileSummary}>{work.summary}</div>
         </div>
       </section>
 
