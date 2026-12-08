@@ -69,6 +69,10 @@
   color: var(--color-text-default);
 }
 
+.mobileSummary {
+  display: none;
+}
+
 .photoArea {
   position: relative;
   width: 544px;
@@ -384,6 +388,11 @@
   text-decoration: none;
 }
 
+.messageTitle,
+.rowBody,
+.headerHeading {
+  word-break: auto-phrase;
+}
 .card:hover {
   transform: translate(-4px, -4px);
   box-shadow: var(--elevation-3);
@@ -405,4 +414,194 @@
 .card:hover .cursor {
   fill: var(--color-text-inverse);
   z-index: 101;
+}
+
+@media screen and (max-width: 768px) {
+  .introduction {
+    padding-top: var(--spacing-xl);
+  }
+
+  .top {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .textArea {
+    width: 100%;
+    gap: var(--spacing-md);
+  }
+
+  .message {
+    gap: var(--spacing-md);
+  }
+
+  .clientName {
+    font-size: 11px;
+  }
+
+  .messageTitle {
+    font-size: 28px;
+  }
+
+  .tags {
+    font-size: 11px;
+  }
+
+  .summary {
+    display: none;
+  }
+
+  .mobileSummary {
+    display: block;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0em;
+    color: var(--color-text-default);
+  }
+
+  .photoArea {
+    width: 100%;
+    aspect-ratio: 3/2;
+  }
+
+  .section {
+    padding-top: var(--spacing-5xl);
+    gap: var(--spacing-xl);
+  }
+
+  .headLabel {
+    font-size: 11px;
+  }
+
+  .heading {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .realVoice {
+    width: 100%;
+    padding-left: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .quote {
+    font-size: 16px;
+  }
+
+  .source {
+    font-size: 12px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-lg) 0;
+    gap: var(--spacing-sm);
+  }
+
+  .rowHead {
+    width: 100%;
+    gap: var(--spacing-2xs);
+  }
+
+  .rowHeading {
+    font-size: 18px;
+  }
+
+  .rowBody {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .head {
+    width: 311px;
+  }
+
+  .linkText {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .headCursor {
+    width: 12px;
+    height: 12px;
+  }
+
+  .cards {
+    width: 311px;
+    min-width: 0;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+  }
+
+  .card {
+    width: 260px;
+    flex-shrink: 0;
+  }
+
+  .photoPlaceholder {
+    width: 100%;
+    height: 207px;
+  }
+
+  .body {
+    padding: var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+
+  .title {
+    width: 100%;
+    height: auto;
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0em;
+  }
+
+  .cardFooter {
+    margin-top: 30px;
+  }
+
+  .sectionContact {
+    padding-top: var(--spacing-5xl);
+  }
+
+  .contactPanel {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-xl);
+    box-sizing: border-box;
+  }
+
+  .label {
+    font-size: 11px;
+  }
+
+  .headerHeading {
+    font-size: 28px;
+  }
+
+  .headerLead {
+    font-size: 14px;
+  }
+
+  .contactBotton {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .headerLabel {
+    font-size: 11px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+
+  .cursor {
+    width: 20px;
+    height: 20px;
+  }
 }
