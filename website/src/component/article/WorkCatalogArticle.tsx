@@ -192,7 +192,7 @@ const WorkCatalogArticle: React.FC = () => {
 
           <Link className={styles.contactBotton} href={Page.CONTACT}>
             <div className={styles.textWrapper}>
-              <div className={styles.label}>Contact</div>
+              <div className={styles.headerLabel}>Contact</div>
               <div className={styles.text}>お問い合わせ</div>
             </div>
             <Cursor className={styles.cursor} />

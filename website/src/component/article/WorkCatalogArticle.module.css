@@ -219,7 +219,8 @@
   letter-spacing: 0em;
   color: var(--color-text-subtle);
 }
-.placeholderNumber .placeholderText .tags {
+.placeholderNumber,
+.placeholderText {
   width: auto;
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 12px;
@@ -295,6 +296,7 @@
   width: 320px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: var(--spacing-lg);
   gap: var(--spacing-sm);
   box-sizing: border-box;
@@ -348,4 +350,165 @@
 .card:hover .cursor {
   fill: var(--color-text-inverse);
   z-index: 101;
+}
+
+@media screen and (max-width: 768px) {
+  .sectionHeader {
+    padding-top: var(--spacing-xl);
+    gap: var(--spacing-md);
+  }
+
+  .headerLabel {
+    font-size: 11px;
+    letter-spacing: +0.16em;
+  }
+
+  .statement {
+    font-size: 28px;
+  }
+
+  .lead {
+    font-size: 14px;
+  }
+
+  .sectionProjects {
+    padding-top: var(--spacing-xl);
+    gap: var(--spacing-md);
+  }
+
+  .filterCategoryRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .filterSupportRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .filterLabel {
+    width: 54px;
+    font-size: 11px;
+  }
+
+  .filterButton {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .resultCount {
+    font-size: 12px;
+  }
+
+  .workLists {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .card {
+    width: 311px;
+  }
+
+  .photoPlaceholder {
+    height: 207px;
+  }
+
+  .body {
+    padding: var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+
+  .clientName {
+    font-size: 11px;
+  }
+
+  .title {
+    height: 56px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .cardFooter {
+    margin-top: 30px;
+  }
+
+  .tags {
+    font-size: 11px;
+  }
+
+  .placeholderNumber,
+  .placeholderText {
+    width: auto;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0em;
+    color: var(--color-text-subtle);
+  }
+
+  .cursor {
+    width: 14px;
+    height: 14px;
+  }
+
+  .sectionContact {
+    padding-top: var(--spacing-5xl);
+  }
+
+  .contactPanel {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-xl);
+  }
+
+  .label {
+    font-size: 11px;
+  }
+
+  .headerHeading {
+    font-size: 28px;
+  }
+
+  .headerLead {
+    font-size: 14px;
+  }
+
+  .contactBotton {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .text {
+    font-size: 14px;
+  }
+  .contactBotton .cursor {
+    width: 20px;
+    height: 20px;
+  }
+  .card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--elevation-3);
+    z-index: 100;
+    background-color: var(--color-background-inverse-translucent);
+  }
+
+  .card:hover .clientName {
+    color: var(--color-mint-50);
+    z-index: 101;
+  }
+
+  .card:hover .title,
+  .card:hover .tags {
+    color: var(--color-text-inverse);
+    z-index: 101;
+  }
+
+  .card:hover .cursor {
+    fill: var(--color-text-inverse);
+    z-index: 101;
+  }
 }
