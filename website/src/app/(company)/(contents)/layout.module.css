@@ -134,6 +134,14 @@
       var(--spacing-xl);
   }
 
+  .tabmenu_container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: auto;
+    height: auto;
+    z-index: 50;
+  }
   /* .container {
     padding: 0.4rem;
   }
