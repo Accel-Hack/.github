@@ -1,6 +1,15 @@
+.pulldown {
+  width: fit-content;
+  position: relative;
+}
+
+.button_container {
+  display: grid;
+}
+
 .button {
-  width: 290px;
-  height: auto;
+  width: 100%;
+  grid-area: 1/1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8,7 +17,6 @@
   box-sizing: border-box;
   background-color: var(--color-neutral-100);
   border: var(--border-width-sm) solid var(--color-border-default);
-  position: relative;
 }
 
 .button_value {
@@ -19,6 +27,15 @@
   justify-content: space-between;
   gap: var(--spacing-sm);
   box-sizing: border-box;
+}
+
+.is_visible {
+  visibility: visible;
+}
+
+.is_hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .index {
@@ -51,6 +68,7 @@
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0em;
+  white-space: nowrap;
   color: var(--color-text-default);
 }
 
@@ -67,7 +85,7 @@
 }
 
 .section_menu {
-  width: 280px;
+  width: 100%;
   height: auto;
   background-color: var(--color-neutral-100);
   box-shadow: 0 8px 24px rgba(17, 19, 17, 0.12);
@@ -77,7 +95,8 @@
   padding: var(--spacing-xs) 0;
   box-sizing: border-box;
   position: absolute;
-  top: 90px;
+  top: 30px;
+  list-style: none;
 }
 
 .item {

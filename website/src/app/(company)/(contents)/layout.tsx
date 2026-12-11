@@ -21,7 +21,49 @@ const titleMap: { [key: string]: string } = {
 };
 
 const navItemMap: { [key: string]: NavItem[] } = {
+  about: [
+    {
+      id: 'section0',
+      num: '',
+      title: 'セクションを選ぶ',
+    },
+    {
+      id: 'section1',
+      num: '01',
+      title: 'ミッション',
+    },
+    {
+      id: 'section2',
+      num: '02',
+      title: '２人の視点',
+    },
+    {
+      id: 'section3',
+      num: '03',
+      title: '３つの行動指針',
+    },
+    {
+      id: 'section4',
+      num: '04',
+      title: '思いを形にしている仕組み',
+    },
+    {
+      id: 'section5',
+      num: '05',
+      title: '会社概要',
+    },
+    {
+      id: 'section6',
+      num: '06',
+      title: 'アクセス',
+    },
+  ],
   recruit: [
+    {
+      id: 'section1',
+      num: '01',
+      title: '採用メッセージ',
+    },
     {
       id: 'section1',
       num: '01',

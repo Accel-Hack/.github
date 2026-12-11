@@ -17,7 +17,11 @@ const items = [
 const AboutIntro: React.FC = () => {
   return (
     <div className={styles.page}>
-      <section className={styles.panel} aria-labelledby="about-intro">
+      <section
+        className={styles.panel}
+        aria-labelledby="about-intro"
+        id="section0"
+      >
         <div className={styles.diamond}></div>
         <div className={styles.title}>ACCELHACK/ABOUT</div>
         <div className={styles.catch}>
