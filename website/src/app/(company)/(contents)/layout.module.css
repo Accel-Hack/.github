@@ -114,14 +114,12 @@
   align-items: stretch;
 }
 
-
 .articles img,
 .articles video,
 .articles svg {
   max-width: 100%;
   height: auto;
 }
-
 
 @keyframes contentSurfaceIn {
   from {
