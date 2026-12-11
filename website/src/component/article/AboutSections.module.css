@@ -4,7 +4,7 @@
   padding-top: var(--spacing-6xl);
   gap: var(--spacing-3xl);
   box-sizing: border-box;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 90px;
 }
 
 .sectionHead {
