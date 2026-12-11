@@ -139,10 +139,17 @@
     flex: 1;
     width: 225px;
   }
+
   .button_value {
     gap: var(--spacing-xs);
   }
+
   .button_title {
     font-size: 12px;
+  }
+
+  .section_menu {
+    width: 311px;
+    right: 0;
   }
 }
