@@ -88,3 +88,48 @@
   bottom: 0;
   right: 0;
 }
+
+@media screen and (max-width: 768px) {
+  .panel {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+
+  .diamond {
+    width: 160px;
+    height: 160px;
+    top: -30px;
+    left: -30px;
+  }
+
+  .title {
+    font-size: 11px;
+  }
+
+  .catch {
+    font-size: 32px;
+  }
+
+  .tagline {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .item {
+    padding-top: var(--spacing-sm);
+  }
+
+  .keyword {
+    font-size: 18px;
+  }
+
+  .text {
+    font-size: 14px;
+    white-space: pre-line;
+  }
+
+  .mintLine {
+    width: 160px;
+  }
+}

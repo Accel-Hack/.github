@@ -582,4 +582,286 @@
 }
 
 @media screen and (max-width: 768px) {
+  .section {
+    padding-top: var(--spacing-5xl);
+    gap: var(--spacing-xl);
+  }
+
+  .content {
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .sectionLabel {
+    font-size: 11px;
+  }
+
+  .sectionHeading {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .content {
+    width: 100%;
+    display: flex;
+    gap: var(--spacing-3xl);
+    box-sizing: border-box;
+  }
+
+  .statement {
+    width: 100%;
+    font-size: 28px;
+  }
+
+  .contentBody {
+    width: 100%;
+    padding-left: 0;
+    gap: var(--spacing-md);
+    border-left: none;
+  }
+
+  .contentTitle {
+    font-size: 18px;
+  }
+
+  .paragraph {
+    font-size: 14px;
+  }
+
+  .items {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  .item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .memberImage {
+    width: 100%;
+    height: 207px;
+  }
+
+  .itemBody {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+
+  .bodyHeading {
+    width: 100%;
+  }
+
+  .role {
+    font-size: 12px;
+  }
+
+  .name {
+    font-size: 12px;
+  }
+
+  .keyword {
+    font-size: 20px;
+  }
+
+  .thoughtIntro {
+    font-size: 14px;
+    white-space: pre-line;
+  }
+
+  .listLabel {
+    font-size: 12px;
+  }
+
+  .listItem {
+    align-items: flex-start;
+  }
+
+  .check {
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+  }
+
+  .listText {
+    font-size: 14px;
+    white-space: pre-line;
+  }
+
+  .profile {
+    padding-top: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .groupLabel {
+    font-size: 12px;
+  }
+
+  .groupText {
+    font-size: 14px;
+  }
+
+  .plus {
+    width: 24px;
+    height: 24px;
+  }
+
+  .row {
+    flex-direction: column;
+    padding: var(--spacing-md) 0;
+    gap: var(--spacing-xs);
+  }
+
+  .rowName {
+    width: 100%;
+    gap: var(--spacing-2xs);
+  }
+
+  .nameLabel {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: +0.16em;
+  }
+
+  .nameTitle {
+    font-size: 20px;
+  }
+
+  .nameCaption {
+    font-size: 14px;
+  }
+
+  .valueText {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .cards {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .card {
+    width: 100%;
+    height: auto;
+  }
+
+  .cardBody {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .category {
+    font-size: 11px;
+  }
+
+  .cardHeading {
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0em;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+    gap: 0;
+    border-top: var(--border-width-sm) dashed var(--color-border-default);
+    box-sizing: border-box;
+  }
+
+  .metaRow {
+    display: flex;
+    align-items: center;
+    padding-top: var(--spacing-sm);
+    gap: var(--spacing-sm);
+    box-sizing: border-box;
+  }
+
+  .metaLabel {
+    font-size: 11px;
+  }
+
+  .cardFooter {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .linkText {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .cardCursor {
+    width: 12px;
+    height: 12px;
+  }
+
+  .companyRow {
+    flex-direction: column;
+    padding: var(--spacing-md) 0;
+    gap: var(--spacing-2xs);
+  }
+
+  .rowLabel {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .rowValue {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .accessContent {
+    gap: var(--spacing-md);
+  }
+
+  .mapContainer {
+    height: 280px;
+  }
+
+  .contact {
+    padding-top: var(--spacing-5xl);
+  }
+
+  .contactPanel {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-xl);
+  }
+
+  .contactPanel .sectionHeading {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-text-inverse);
+  }
+
+  .contactBotton {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .contactText {
+    font-size: 14px;
+  }
+
+  .contactCursor {
+    width: 20px;
+    height: 20px;
+  }
 }

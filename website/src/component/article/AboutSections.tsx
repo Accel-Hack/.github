@@ -15,11 +15,11 @@ const members = [
     name: '石川 貴大',
     keyword: 'アイデアを解き放つ力',
     thought:
-      'リソース不足で諦められ、埋もれていた素晴らしいアイデアを、誰もが気軽に、最速で形にできるようにする力。',
+      'リソース不足で諦められ、\n埋もれていた素晴らしいアイデアを、\n誰もが気軽に、最速で形にできる\nようにする力。',
     values: [
       'AIを使った、最大効率の開発手法',
       '自社プロダクトを出し続けること',
-      '技術とビジネスのノウハウを養い、提供すること',
+      '技術とビジネスのノウハウを養い、\n提供すること',
     ],
     photo: MemberIshikawa,
     profile: [
@@ -39,7 +39,7 @@ const members = [
     name: '河村 京介',
     keyword: '伸ばせる構造をつくる力',
     thought:
-      '立ち上げから構造・設計・UIの細部まで妥協なく磨き上げ、事業拡大に耐える「きれいな形」として実現する力。',
+      '立ち上げから構造・設計・UIの\n細部まで妥協なく磨き上げ、\n事業拡大に耐える\n「きれいな形」として実現する力。',
     values: [
       '読みやすく、直しやすいこと',
       '長く保守できて、壊れにくいこと',
@@ -65,19 +65,57 @@ const valueItems = [
     label: '01',
     title: 'User First, Best Fit',
     caption: '相手起点で、最適解を創る',
-    text: '意思決定の起点に、ユーザーとその「本当の目的」を置く。\n言われたまま作らず、前例にとらわれずゼロベースで問い直し、\n最も合理的な最適解を提案する。',
+    text: (
+      <>
+        意思決定の起点に、ユーザーとその
+        <br className="small_media_visible" />
+        「本当の目的」を置く。{'\n'}
+        言われたまま
+        <br className="small_media_visible" />
+        作らず、前例にとらわれずゼロベースで
+        <br className="small_media_visible" />
+        問い直し、{'\n'}
+        最も合理的な最適解を提案する。
+      </>
+    ),
   },
   {
     label: '02',
     title: 'Zero Compromise',
     caption: '妥協ゼロ',
-    text: 'スピードを言い訳に質を落とさない。\n見えにくい裏側の設計・コードから資料・文章まで、\n1→100の拡大に耐える「きれいな仕事」を最後の1%まで磨き上げる。',
+    text: (
+      <>
+        スピードを言い訳に質を落とさない。
+        <br className="small_media_visible" />
+        {'\n'}
+        見えにくい裏側の設計・コードから
+        <br className="small_media_visible" />
+        資料・文章まで、{'\n'}
+        1→100の拡大に耐える
+        <br className="small_media_visible" />
+        「きれいな仕事」を最後の1%まで
+        <br className="small_media_visible" />
+        磨き上げる。
+      </>
+    ),
   },
   {
     label: '03',
     title: 'Full Throttle Own It',
     caption: 'アクセル全開で、やり切る',
-    text: '評論家にならず、自らオーナーとして動く。\nどんな状況でも足を止めず、最速で前へ進め、\n掲げた約束は必ず行動を証明する。',
+    text: (
+      <>
+        評論家にならず、自らオーナーとして
+        <br className="small_media_visible" />
+        動く。{'\n'}
+        どんな状況でも足を止めず、
+        <br className="small_media_visible" />
+        最速で前へ進め、{'\n'}
+        掲げた約束は
+        <br className="small_media_visible" />
+        必ず行動を証明する。
+      </>
+    ),
   },
 ];
 
@@ -118,14 +156,51 @@ const companyItems = [
   { label: '社名', value: '株式会社アクセルハック' },
   {
     label: '所在地',
-    value: '〒102-0072\n東京都千代田区飯田橋1-5-6協和ビル6A室',
+    value: (
+      <>
+        〒102-0072
+        <br className="small_media_visible" />
+        {'\n'}東京都千代田区飯田橋1-5-6
+        <br className="small_media_visible" />
+        協和ビル6A室
+      </>
+    ),
   },
   { label: '設立', value: '2022年11月' },
-  { label: '役員', value: '代表取締役　石川 貴大\n代表取締役　河村 京介' },
+  {
+    label: '役員',
+    value: (
+      <>
+        代表取締役　石川 貴大
+        <br />
+        代表取締役　河村 京介
+      </>
+    ),
+  },
   {
     label: '事業内容',
-    value:
-      'AI導入支援（Microsoft365 / Copilotの活用、Claude / Claude Codeの導入、セミナー・研修）\nシステム開発（生成AIを組み込んだシステム開発、受託開発、保守の引き継ぎ）\n自社プロダクトの開発・運営（めぐる・AI-Pal・Tenpla）',
+    value: (
+      <>
+        AI導入支援
+        <br className="small_media_visible" />
+        （Microsoft365 / Copilotの活用、
+        <br className="small_media_visible" />
+        Claude / Claude Codeの導入、
+        <br className="small_media_visible" />
+        セミナー・研修）
+        <br className="small_media_visible" />
+        {'\n'}
+        システム開発
+        <br className="small_media_visible" />
+        （生成AIを組み込んだシステム開発、
+        <br className="small_media_visible" />
+        受託開発、保守の引き継ぎ）
+        <br className="small_media_visible" />
+        {'\n'}自社プロダクトの開発・運営
+        <br className="small_media_visible" />
+        （めぐる・AI-Pal・Tenpla）
+      </>
+    ),
   },
 ];
 
@@ -142,7 +217,9 @@ const AboutSections: React.FC = () => {
           <div className={styles.statement}>
             アイデアが、
             <br />
-            途中で終わらない世界へ。
+            途中で終わらない
+            <br className="small_media_visible" />
+            世界へ。
           </div>
           <div className={styles.contentBody}>
             <div className={styles.contentTitle}>
@@ -155,8 +232,10 @@ const AboutSections: React.FC = () => {
               <br />
               ひとつは、0→1のリソース不足。
               <br />
-              もうひとつは、きれいにつくれていなかったことによる、
-              <br />
+              もうひとつは、きれいにつくれていなかった
+              <br className="small_media_visible" />
+              ことによる、
+              <br className="small_media_hidden" />
               1→100での拡大の失敗です。
             </div>
             <div className={styles.paragraph}>
@@ -171,9 +250,13 @@ const AboutSections: React.FC = () => {
           <div className={styles.sectionLabel}>02 / Perspective</div>
           <div className={styles.sectionHeading}>2人の視点</div>
           <div className={styles.intro}>
-            0→1と1→100。アイデアが挫折する2つのポイントを、
+            0→1と1→100。
+            <br className="small_media_visible" />
+            アイデアが挫折する2つのポイントを、
             <br />
-            2人の代表がそれぞれの力で取り除きます。
+            2人の代表がそれぞれの力で
+            <br className="small_media_visible" />
+            取り除きます。
           </div>
         </div>
 
@@ -232,7 +315,9 @@ const AboutSections: React.FC = () => {
           <div className={styles.sectionLabel}>03 / Values</div>
           <div className={styles.sectionHeading}>３つの行動指針</div>
           <div className={styles.intro}>
-            AccelHackの全員が、日々の判断と行動で大切にしていることです。
+            AccelHackの全員が、
+            <br className="small_media_visible" />
+            日々の判断と行動で大切にしていることです。
           </div>
         </div>
 
@@ -258,7 +343,11 @@ const AboutSections: React.FC = () => {
           <div className={styles.sectionLabel}>04 / How We Work</div>
           <div className={styles.sectionHeading}>思いを形にしている仕組み</div>
           <div className={styles.intro}>
-            ミッションと行動指針を、日々の仕事の中で形にしている3つの仕組みです。
+            ミッションと行動指針を、
+            <br className="small_media_visible" />
+            日々の仕事の中で形にしている
+            <br className="small_media_visible" />
+            3つの仕組みです。
           </div>
         </div>
 
@@ -331,9 +420,15 @@ const AboutSections: React.FC = () => {
             <div className={`${styles.companyRow} ${styles['row-4']}`}>
               <div className={styles.rowLabel}>最寄り駅</div>
               <div className={styles.rowValue}>
-                飯田橋駅（JR中央・総武線、東京メトロ東西線・有楽町線・南北線、都営大江戸線）
+                飯田橋駅
+                <br className="small_media_visible" />
+                （JR中央・総武線、東京メトロ東西線・
+                <br className="small_media_visible" />
+                有楽町線・南北線、都営大江戸線）
                 <br />
-                九段下駅（東京メトロ東西線・半蔵門線、都営新宿線）
+                九段下駅
+                <br className="small_media_visible" />
+                （東京メトロ東西線・半蔵門線、都営新宿線）
               </div>
             </div>
           </div>
@@ -344,7 +439,11 @@ const AboutSections: React.FC = () => {
         <div className={styles.contactPanel}>
           <div className={styles.sectionHead}>
             <div className={styles.sectionLabel}>Contact</div>
-            <div className={styles.sectionHeading}>プロジェクトのご相談</div>
+            <div className={styles.sectionHeading}>
+              プロジェクトの
+              <br className="small_media_visible" />
+              ご相談
+            </div>
             <div className={styles.intro}>
               課題の整理から設計・開発まで、どの段階からでもご相談いただけます。まずはお気軽にお問い合わせください。
             </div>

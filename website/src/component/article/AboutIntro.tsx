@@ -4,13 +4,13 @@ import styles from './AboutIntro.module.css';
 const items = [
   {
     keyword: '「アクセル全開」',
-    text1: 'リソース不足で止まっていたアイデアを、最速で0→1へ。',
-    text2: 'AIやツールを駆使し、気軽にできるスピード。',
+    text1: 'リソース不足で止まっていた\nアイデアを、最速で0→1へ。',
+    text2: 'AIやツールを駆使し、\n気軽にできるスピード。',
   },
   {
     keyword: '「妥協ゼロ」',
-    text1: '1→100の拡大に耐える、きれいな設計・実装・仕上がり。',
-    text2: 'スピードを言い訳に質を落とさない誠実さ。',
+    text1: '1→100の拡大に耐える、\nきれいな設計・実装・仕上がり。',
+    text2: 'スピードを言い訳に\n質を落とさない誠実さ。',
   },
 ];
 
@@ -20,7 +20,11 @@ const AboutIntro: React.FC = () => {
       <section className={styles.panel} aria-labelledby="about-intro">
         <div className={styles.diamond}></div>
         <div className={styles.title}>ACCELHACK/ABOUT</div>
-        <div className={styles.catch}>アクセル全開、妥協ゼロ。</div>
+        <div className={styles.catch}>
+          アクセル全開、
+          <br className="small_media_visible" />
+          妥協ゼロ。
+        </div>
         <div className={styles.tagline}>
           {items.map((item, index) => (
             <div className={styles.item} key={index}>
