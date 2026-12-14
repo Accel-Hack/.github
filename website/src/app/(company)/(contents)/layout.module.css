@@ -25,7 +25,6 @@
   padding: var(--spacing-none) 0 var(--spacing-7xl) var(--spacing-7xl);
   gap: var(--spacing-5xl);
   box-sizing: border-box;
-
   position: relative;
 }
 
