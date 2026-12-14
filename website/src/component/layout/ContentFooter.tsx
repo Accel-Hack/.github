@@ -4,9 +4,6 @@ import FrameBottomLine from '@/asset/img/layout/frame_bottom_line.svg';
 import FrameCornerTriangle from '@/asset/img/layout/frame_corner_triangle.svg';
 import SideLineCover from '@/asset/img/layout/side_line_cover.svg';
 
-import FrameCornerTriangle from '@/asset/img/layout/frame_corner_triangle.svg';
-import SideLineCover from '@/asset/img/layout/side_line_cover.svg';
-
 const ContentFooter: React.FC = () => {
   return (
     <div className={styles.content_footer}>
