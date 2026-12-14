@@ -128,7 +128,6 @@
   right: 18px;
 }
 
-
 .sticky_decoration {
   position: sticky;
   bottom: 0;
@@ -203,7 +202,8 @@
   .background_logo {
     height: 100%;
     width: auto;
-
+  }
+}
 
 @media screen and (max-width: 768px) {
   .header {
@@ -282,4 +282,4 @@
     width: 11px;
     height: 11px;
   }
-}
+} */
