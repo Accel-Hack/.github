@@ -17,7 +17,7 @@ const AIOfferItems = [
   },
   {
     index: '02',
-    heading: 'Claude / Claude Code の安全な導入',
+    heading: 'Claude / Claude Code の\n安全な導入',
     desc: '情報の扱いや利用ルールを整えたうえで、Claude / Claude Codeを社内で安全に使える状態をつくります。',
   },
   {
@@ -28,15 +28,15 @@ const AIOfferItems = [
 ];
 
 const AIRequestItems = [
-  '今契約しているMicrosoftだけでAI効率化を図りたい',
-  'Claude / Claude Codeを安全に会社に導入したい',
-  '社員が生成AIを使いこなせるよう、研修を行いたい',
+  '今契約しているMicrosoftだけで\nAI効率化を図りたい',
+  'Claude / Claude Codeを\n安全に会社に導入したい',
+  '社員が生成AIを使いこなせるよう、\n研修を行いたい',
 ];
 
 const systemOfferItems = [
   {
     index: '01',
-    heading: '生成AIを組み込んだシステムの開発',
+    heading: '生成AIを組み込んだ\nシステムの開発',
     desc: '業務の流れに合わせて、生成AIを組み込んだシステムを一から設計・開発します。',
   },
   {
@@ -46,37 +46,55 @@ const systemOfferItems = [
   },
   {
     index: '03',
-    heading: '他社が作ったシステムの保守の引き継ぎ',
+    heading: '他社が作ったシステムの\n保守の引き継ぎ',
     desc: '既存のシステムを読み解き、仕様を整理したうえで保守・改修を引き継ぎます。',
   },
 ];
 
 const systemRequestItems = [
-  '生成AIを組み込んだシステムを一から開発したい',
-  'ベンダーロックされてしまったシステムの新しい保守先を探したい',
-  'システム開発の見積もりが高すぎる。もっと安く効率的に作れるベンダーに頼みたい',
+  '生成AIを組み込んだシステムを\n一から開発したい',
+  'ベンダーロックされてしまった\nシステムの新しい保守先を探したい',
+  'システム開発の見積もりが高すぎる。\nもっと安く効率的に作れる\nベンダーに頼みたい',
 ];
 
 const stepItems = [
   {
     index: 'Step 01',
     heading: 'ヒヤリング',
-    desc: '現状の業務や困りごと、\n目指す姿をお伺いします。',
+    desc: <>現状の業務や困りごと、{'\n'}目指す姿をお伺いします。</>,
   },
   {
     index: 'Step 02',
     heading: '課題の整理',
-    desc: '課題と優先順位を整理し、\n進め方とお見積りを\nご提案します。',
+    desc: (
+      <>
+        課題と優先順位を整理し、{'\n'}進め方とお見積りを
+        <br className="small_media_hidden" />
+        ご提案します。
+      </>
+    ),
   },
   {
     index: 'Step 03',
     heading: '実装',
-    desc: '導入・開発を進めます。\n途中経過を共有しながら\n調整します。',
+    desc: (
+      <>
+        導入・開発を進めます。{'\n'}途中経過を共有しながら
+        <br className="small_media_hidden" />
+        調整します。
+      </>
+    ),
   },
   {
     index: 'Step 04',
     heading: '運用・保守',
-    desc: '導入後の定着や改善、\nシステムの保守まで\n継続して支援します。',
+    desc: (
+      <>
+        導入後の定着や改善、{'\n'}システムの保守まで
+        <br className="small_media_hidden" />
+        継続して支援します。
+      </>
+    ),
   },
 ];
 
@@ -117,7 +135,7 @@ const ServiceSections: React.FC = () => {
             <div className={styles.index}>01 / AI Enablement</div>
             <div className={styles.introHeading}>AI導入支援</div>
             <div className={styles.lead}>
-              生成AIを「試して終わり」にせず、日々の業務の中で使い続けられる状態をつくります。今お使いの環境を活かしながら、ツールの導入から社内への定着までを支援します。
+              生成AIを「試して終わり」にせず、日々の業務で使い続けられる状態をつくります。今お使いの環境を活かしながら、ツールの導入から社内への定着までを支援します。
             </div>
           </div>
           <Image

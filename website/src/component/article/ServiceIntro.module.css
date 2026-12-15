@@ -69,6 +69,13 @@
   text-decoration: none;
 }
 
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  box-sizing: border-box;
+}
+
 .title {
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 20px;
@@ -98,4 +105,69 @@
   width: 24px;
   height: 24px;
   transform: rotate(90deg);
+}
+
+@media screen and (max-width: 768px) {
+  .section {
+    padding-top: var(--spacing-xl);
+    gap: var(--spacing-xl);
+  }
+
+  .intro {
+    gap: var(--spacing-md);
+  }
+
+  .introHead {
+    width: 100%;
+  }
+
+  .index {
+    font-size: 11px;
+  }
+
+  .catch {
+    width: 100%;
+    font-size: 32px;
+  }
+
+  .introLead {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .entries {
+    width: 100%;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    box-sizing: border-box;
+  }
+
+  .entry {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .textContainer {
+    flex: 1;
+    gap: var(--spacing-xs);
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .desc {
+    white-space: pre-line;
+  }
+
+  .linkFooter {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cursor {
+    width: 16px;
+    height: 16px;
+  }
 }

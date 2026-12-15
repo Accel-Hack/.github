@@ -7,19 +7,19 @@ const linkItems = [
   {
     index: 'AI Enablement',
     title: 'AI導入支援',
-    desc: 'Microsoft 365 / Copilotの活用や、Claudeの安全な導入、社内向けの研修まで支援します。',
+    desc: 'Microsoft 365 / Copilotの活用や、\nClaudeの安全な導入、\n社内向けの研修まで支援します。',
     href: '#section1',
   },
   {
     index: 'Development',
     title: 'システム開発',
-    desc: '生成AIを組み込んだシステムの開発や受託開発、他者が作ったシステムの保守の引き継ぎに対応します。',
+    desc: '生成AIを組み込んだシステムの開発や\n受託開発、他者が作ったシステムの\n保守の引き継ぎに対応します。',
     href: '#section2',
   },
   {
     index: 'Products',
     title: '自社プロダクト',
-    desc: '業種や課題に合わせて開発した、AccelHackの自社プロダクトを紹介します。',
+    desc: '業種や課題に合わせて開発した、\nAccelHackの自社プロダクトを\n紹介します。',
     href: '#section4',
   },
 ];
@@ -35,7 +35,11 @@ const ServiceIntro: React.FC = () => {
         <div className={styles.introHead}>
           <div className={styles.index}>Our Services</div>
           <div className={styles.catch}>
-            AIと開発の力で、アイデアを形にする。
+            AIと開発の力で、
+            <br className="small_media_visible" />
+            アイデアを
+            <br className="small_media_visible" />
+            形にする。
           </div>
         </div>
         <div className={styles.introLead}>
@@ -45,9 +49,12 @@ const ServiceIntro: React.FC = () => {
       <div className={styles.entries}>
         {linkItems.map((item, index) => (
           <Link className={styles.entry} href={item.href} key={index}>
-            <div className={styles.index}>{item.index}</div>
-            <div className={styles.title}>{item.title}</div>
-            <div className={styles.desc}>{item.desc}</div>
+            <div className={styles.textContainer}>
+              <div className={styles.index}>{item.index}</div>
+              <div className={styles.title}>{item.title}</div>
+              <div className={styles.desc}>{item.desc}</div>
+            </div>
+
             <div className={styles.linkFooter}>
               <Cursor className={styles.cursor} />
             </div>

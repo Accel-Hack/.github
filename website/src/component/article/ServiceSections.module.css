@@ -392,3 +392,195 @@
 .contactText {
   text-decoration: none;
 }
+
+@media screen and (max-width: 768px) {
+  .section {
+    width: 100%;
+    padding-top: var(--spacing-5xl);
+    gap: var(--spacing-xl);
+  }
+
+  .intro {
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .introHead {
+    width: 100%;
+  }
+
+  .index {
+    font-size: 11px;
+  }
+
+  .introHeading {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    max-width: none;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .titleImage {
+    width: 100%;
+    height: 207px;
+  }
+
+  .block {
+    width: 100%;
+    gap: var(--spacing-md);
+  }
+
+  .subHeading {
+    font-size: 18px;
+  }
+
+  .offers {
+    width: 100%;
+  }
+
+  .row {
+    height: auto;
+    padding: var(--spacing-md) 0;
+  }
+
+  .rowHead {
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  .rowIndex {
+    font-size: 18px;
+  }
+
+  .rowHeading {
+    white-space: pre-line;
+    font-size: 18px;
+  }
+
+  .rowDesc {
+    padding-left: var(--spacing-xl);
+  }
+
+  .desc {
+    font-size: 14px;
+  }
+
+  .requests {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .request {
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  .text {
+    white-space: pre-line;
+    font-size: 14px;
+  }
+
+  .link {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .linkText {
+    font-size: 14px;
+  }
+
+  .rightCursor {
+    width: 16px;
+    height: 16px;
+  }
+
+  .steps {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2xs);
+  }
+
+  .step {
+    width: 100%;
+    padding: var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+
+  .chevron {
+    width: 16px;
+    height: 16px;
+    transform: rotate(90deg);
+  }
+
+  .products {
+    gap: var(--spacing-md);
+  }
+
+  .product {
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    box-sizing: content-box;
+  }
+
+  .productImage {
+    width: 100%;
+    height: 163px;
+  }
+
+  .content {
+    width: 100%;
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .category {
+    font-size: 11px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .diagonalCursor {
+    width: 16px;
+    height: 16px;
+  }
+
+  .contact {
+    flex-direction: column;
+    padding-top: var(--spacing-5xl);
+  }
+
+  .contactPanel {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-xl);
+  }
+
+  .contactPanel .introHeading {
+    font-size: 28px;
+  }
+
+  .contactPanel .lead {
+    width: 100%;
+  }
+
+  .contactBotton {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .contactText {
+    font-size: 14px;
+  }
+
+  .contactCursor {
+    width: 20px;
+    height: 20px;
+  }
+}
