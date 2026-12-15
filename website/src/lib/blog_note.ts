@@ -17,7 +17,7 @@ const parser: Parser<string, CustomItem> = new Parser({
   },
 });
 
-export async function fetchLatestNoteBlogs(
+export default async function fetchLatestNoteBlogs(
   rssUrl: string,
   limit: number = 6,
 ): Promise<NoteBlog[]> {
@@ -40,8 +40,6 @@ export async function fetchLatestNoteBlogs(
           year: 'numeric',
           month: '2-digit',
           day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
         });
       }
 
