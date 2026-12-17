@@ -11,6 +11,7 @@ import { NavItem } from '@/component/molecule/PullDown';
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
+import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 
 const titleMap: { [key: string]: string } = {
   about: 'About',
@@ -85,21 +86,38 @@ export default function ContentLayout({
               <div className={styles.articles}>{children}</div>
             </div>
           </div>
-
           <div className={styles.tabmenu_container}>
             <TabMenu />
           </div>
         </div>
         <div className="small_media_hidden">
-          <footer className={styles.footer}>
+          <footer className={styles.footer} role="contentinfo">
             <ContentFooter />
             <Footer />
           </footer>
         </div>
         <div className="small_media_visible">
-          <footer className={styles.small_media_footer}>
+          <footer className={styles.small_media_footer} role="contentinfo">
             <SmallMediaFooter />
           </footer>
+        </div>
+
+        {/* 左右のAccelHackのレイヤー */}
+        <div className="small_media_hidden">
+          <div className={`${styles.background} ${styles.bg_responsive}`}>
+            <div className={styles.background_logo}>
+              <AccelHackLogo
+                aria-label="AccelHack"
+                className={styles.background_logo_img}
+              />
+            </div>
+            <div className={styles.background_logo}>
+              <AccelHackLogo
+                aria-label="AccelHack"
+                className={styles.background_logo_img}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
