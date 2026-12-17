@@ -3,10 +3,15 @@
 import React from 'react';
 import TabMenu from '@/component/layout/TabMenu';
 import styles from './layout.module.css';
-import BackgroundLeftTopLine from '@/asset/img/layout/backgound_left_top_line.svg';
-import Squares from '@/asset/img/layout/squares.svg';
+
 import ContentHeader from '@/component/molecule/ContentHeader';
 import { usePathname } from 'next/navigation';
+import { NavItem } from '@/component/molecule/PullDown';
+
+import ContentFooter from '@/component/layout/ContentFooter';
+import Footer from '@/component/layout/Footer';
+import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
+import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 
 const titleMap: { [key: string]: string } = {
   about: 'About',
@@ -14,6 +19,51 @@ const titleMap: { [key: string]: string } = {
   recruit: 'Recruit',
   blog: 'Blog',
   news: 'News',
+};
+
+const navItemMap: { [key: string]: NavItem[] } = {
+  recruit: [
+    {
+      id: 'section1',
+      num: '01',
+      title: '採用メッセージ',
+    },
+    {
+      id: 'section2',
+      num: '02',
+      title: '代表の挨拶',
+    },
+    {
+      id: 'section3',
+      num: '03',
+      title: 'AccelHackでできる仕事',
+    },
+    {
+      id: 'section4',
+      num: '04',
+      title: '働く魅力',
+    },
+    {
+      id: 'section5',
+      num: '05',
+      title: '働き方・制度',
+    },
+    {
+      id: 'section6',
+      num: '06',
+      title: '募集ポジション',
+    },
+    {
+      id: 'section7',
+      num: '07',
+      title: '選考の流れ・FAQ',
+    },
+    {
+      id: 'section8',
+      num: '08',
+      title: '応募・カジュアル面談',
+    },
+  ],
 };
 
 export default function ContentLayout({
@@ -26,41 +76,50 @@ export default function ContentLayout({
   const page = pathSegments[0] || '';
   const title = titleMap[page] || 'Accel Hack';
 
-  const updateParallax = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'touch') return;
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-
-    event.currentTarget.style.setProperty('--parallax-x', x.toFixed(3));
-    event.currentTarget.style.setProperty('--parallax-y', y.toFixed(3));
-  };
-
-  const resetParallax = (event: React.PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty('--parallax-x', '0');
-    event.currentTarget.style.setProperty('--parallax-y', '0');
-  };
-
   return (
-    <>
-      <div
-        className={styles.scene}
-        onPointerMove={updateParallax}
-        onPointerLeave={resetParallax}
-      >
-        <div className={styles.container}>
+    <div className={styles.scene}>
+      <div className={styles.container} id="content">
+        <div className={styles.content_wrapper}>
           <div className={styles.content}>
-            <ContentHeader caption={title} />
+            <ContentHeader caption={title} navItems={navItemMap[page]} />
             <div className={styles.article_container} data-article-container>
               <div className={styles.articles}>{children}</div>
             </div>
           </div>
+          <div className={styles.tabmenu_container}>
+            <TabMenu />
+          </div>
         </div>
-        <BackgroundLeftTopLine className={styles.background_left_top_line} />
-        <Squares className={`${styles.squares} small_media_hidden`} />
+        <div className="small_media_hidden">
+          <footer className={styles.footer} role="contentinfo">
+            <ContentFooter />
+            <Footer />
+          </footer>
+        </div>
+        <div className="small_media_visible">
+          <footer className={styles.small_media_footer} role="contentinfo">
+            <SmallMediaFooter />
+          </footer>
+        </div>
+
+        {/* 左右のAccelHackのレイヤー */}
+        <div className="small_media_hidden">
+          <div className={`${styles.background} ${styles.bg_responsive}`}>
+            <div className={styles.background_logo}>
+              <AccelHackLogo
+                aria-label="AccelHack"
+                className={styles.background_logo_img}
+              />
+            </div>
+            <div className={styles.background_logo}>
+              <AccelHackLogo
+                aria-label="AccelHack"
+                className={styles.background_logo_img}
+              />
+            </div>
+          </div>
+        </div>
       </div>
-      <TabMenu />
-    </>
+    </div>
   );
 }
