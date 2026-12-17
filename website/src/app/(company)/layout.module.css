@@ -9,6 +9,8 @@
   display: flex;
   flex-direction: column;
   margin: 0;
+  background-color: var(--color-background-default);
+  z-index: 0;
 }
 
 .header {
@@ -35,6 +37,8 @@
   scrollbar-width: none;
   min-height: 0;
   flex: 1;
+  background: transparent;
+  position: relative;
 }
 
 .frame {
@@ -57,15 +61,6 @@
   left: 87px;
 }
 
-.sticky_decoration {
-  position: sticky;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0;
-  pointer-events: none;
-  /* z-index: -1; */
-}
 .top_frame {
   pointer-events: none;
   position: fixed;
@@ -75,7 +70,7 @@
   z-index: 30;
 }
 
-.background {
+/* .background {
   position: absolute;
   top: 0;
   width: 100%;
@@ -83,7 +78,7 @@
   display: flex;
   justify-content: space-between;
   pointer-events: none;
-}
+} */
 
 .triangle_left {
   width: 14px;
@@ -109,10 +104,10 @@
 }
 
 /* SVGのスタイリング */
-.background_logo_img {
+/* .background_logo_img {
   width: 100%;
   height: 100%;
-}
+} */
 
 .side_end_line_left {
   height: 240px;
@@ -149,33 +144,6 @@
   right: 18px;
   top: 71px;
 }
-/* @media (width <= 450px) {
-  .bg_responsive {
-    flex-direction: column;
-  }
-}
-
-@media (width > 450px) {
-  .bg_responsive {
-    flex-direction: row;
-  }
-}
-
-@media (width <= 450px) {
-  .background_logo {
-    height: calc(20vw);
-    width: 100%;
-    background-color: rgba(0, 255, 0, 1);
-  }
-}
-
-@media (width > 450px) {
-  .background_logo {
-    height: 100%;
-    width: auto;
-    background-color: rgba(0, 255, 0, 1);
-  }
-} */
 
 @media screen and (max-width: 768px) {
   .header {
@@ -204,6 +172,7 @@
     top: 54px;
     left: 79px;
   }
+
   .frame_bottom_line {
     width: 90%;
     bottom: 0;
