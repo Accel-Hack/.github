@@ -11,11 +11,13 @@ import { NavItem } from '@/component/molecule/PullDown';
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
+import { Page } from '@/enum/Page';
 import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 
 const titleMap: { [key: string]: string } = {
   about: 'About',
   service: 'Works',
+  works: 'Works',
   recruit: 'Recruit',
   blog: 'Blog',
   news: 'News',
@@ -66,6 +68,13 @@ const navItemMap: { [key: string]: NavItem[] } = {
   ],
 };
 
+const linkMap: { [key: string]: { text: string; url: string } } = {
+  works: {
+    text: '実績一覧へ戻る',
+    url: Page.SERVICE,
+  },
+};
+
 export default function ContentLayout({
   children,
 }: Readonly<{
@@ -81,7 +90,11 @@ export default function ContentLayout({
       <div className={styles.container} id="content">
         <div className={styles.content_wrapper}>
           <div className={styles.content}>
-            <ContentHeader caption={title} navItems={navItemMap[page]} />
+            <ContentHeader
+              caption={title}
+              navItems={navItemMap[page]}
+              link={linkMap[page]}
+            />
             <div className={styles.article_container} data-article-container>
               <div className={styles.articles}>{children}</div>
             </div>

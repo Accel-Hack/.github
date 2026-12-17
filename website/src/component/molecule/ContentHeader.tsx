@@ -1,18 +1,31 @@
 import React from 'react';
 import styles from './ContentHeader.module.css';
 import PullDown, { NavItem } from './PullDown';
+import Link from 'next/link';
+import Cursor from '@/asset/img/common/cursor.svg';
 
 type Props = {
   caption: string;
   navItems?: NavItem[];
+  link?: { text: string; url: string };
 };
 
-const ContentHeader: React.FC<Props> = ({ caption, navItems }: Props) => {
+const ContentHeader: React.FC<Props> = ({ caption, navItems, link }: Props) => {
   return (
     <div className={styles.content_header}>
       <span className={styles.caption}>{caption}</span>
+      {navItems && navItems.length > 0 && (
+        <span className={styles.pulldown}>
+          <PullDown navItems={navItems} />
+        </span>
+      )}
 
-      {navItems && navItems.length > 0 && <PullDown navItems={navItems} />}
+      {link && (
+        <Link className={styles.link} href={link.url}>
+          <Cursor className={styles.cursor} />
+          <div className={styles.linkText}>{link.text}</div>
+        </Link>
+      )}
     </div>
   );
 };
