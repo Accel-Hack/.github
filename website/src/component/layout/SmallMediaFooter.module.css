@@ -41,12 +41,12 @@
   height: 81.98px;
   z-index: 1;
   transform: scaleX(-1);
-  color: var(--background-default);
+  color: var(--color-background-default);
 }
 
 .cover_side_line_right {
   width: 12px;
   height: 81.98px;
   z-index: 1;
-  color: var(--background-default);
+  color: var(--color-background-default);
 }
