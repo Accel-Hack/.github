@@ -28,13 +28,20 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
       const target = event.target as Node;
       if (!pullDownRef.current.contains(target)) setIsOpen(false);
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
 
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
 
@@ -105,11 +112,12 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
             key={i}
           >
             <React.Fragment>
-              <div className={styles.button_value}>
+              <span className={styles.button_value}>
                 <span className={styles.index}>Index</span>
                 <span className={styles.num}>{item.num}</span>
                 <span className={styles.button_title}>{item.title}</span>
-              </div>
+              </span>
+
               <ChevronDownIcon
                 className={isOpen ? styles.toggle_open : styles.toggle}
               />
