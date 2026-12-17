@@ -39,7 +39,6 @@
   flex: 1;
   background: transparent;
   position: relative;
-  z-index: 0;
 }
 
 .frame {
@@ -149,33 +148,6 @@
   right: 18px;
   top: 71px;
 }
-/* @media (width <= 450px) {
-  .bg_responsive {
-    flex-direction: column;
-  }
-}
-
-@media (width > 450px) {
-  .bg_responsive {
-    flex-direction: row;
-  }
-}
-
-@media (width <= 450px) {
-  .background_logo {
-    height: calc(20vw);
-    width: 100%;
-    background-color: rgba(0, 255, 0, 1);
-  }
-}
-
-@media (width > 450px) {
-  .background_logo {
-    height: 100%;
-    width: auto;
-    background-color: rgba(0, 255, 0, 1);
-  }
-} */
 
 @media screen and (max-width: 768px) {
   .header {
@@ -204,6 +176,7 @@
     top: 54px;
     left: 79px;
   }
+
   .frame_bottom_line {
     width: 90%;
     bottom: 0;

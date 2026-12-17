@@ -50,7 +50,7 @@ export default function CompanyLayout({
             className={`${styles.frame_top_line} small_media_hidden`}
           />
           <FrameBottomLine
-            className={`${styles.small_media_frame_top_line} small_media_vissible`}
+            className={`${styles.small_media_frame_top_line} small_media_visible`}
           />
           <ColorSquares
             style={{
@@ -106,6 +106,7 @@ export default function CompanyLayout({
         </div>
       </Transition>
 
+      {/* 左右のAccelHackのレイヤー */}
       {/* <div className="small_media_hidden">
         <div className={`${styles.background} ${styles.bg_responsive}`}>
           <div className={styles.background_logo}>

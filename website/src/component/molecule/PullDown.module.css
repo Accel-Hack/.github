@@ -1,14 +1,18 @@
 .pulldown {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  width: 280px;
+  min-width: 0;
+  position: relative;
+}
+
+.button_container {
+  min-width: 0;
+  display: grid;
 }
 
 .button {
-  width: 290px;
-  height: auto;
+  width: 100%;
+  min-width: 0;
+  grid-area: 1/1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,17 +20,26 @@
   box-sizing: border-box;
   background-color: var(--color-neutral-100);
   border: var(--border-width-sm) solid var(--color-border-default);
-  position: relative;
 }
 
 .button_value {
-  width: auto;
+  flex: 1;
   height: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--spacing-sm);
   box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.is_visible {
+  visibility: visible;
+}
+
+.is_hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .index {
@@ -38,6 +51,7 @@
   line-height: 1;
   letter-spacing: +0.16em;
   color: var(--color-text-subtle);
+  flex-shrink: 0;
 }
 
 .num {
@@ -49,6 +63,7 @@
   line-height: 1;
   letter-spacing: +0.16em;
   color: var(--color-text-accent);
+  flex-shrink: 0;
 }
 
 .button_title {
@@ -59,12 +74,16 @@
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0em;
+  white-space: nowrap;
   color: var(--color-text-default);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .toggle {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
 }
 
 .toggle_open {
@@ -72,10 +91,11 @@
   height: 16px;
   transition: transform 0.2s ease-in-out;
   transform: rotate(180deg);
+  flex-shrink: 0;
 }
 
 .section_menu {
-  width: 280px;
+  width: 100%;
   height: auto;
   background-color: var(--color-neutral-100);
   box-shadow: 0 8px 24px rgba(17, 19, 17, 0.12);
@@ -85,7 +105,7 @@
   padding: var(--spacing-xs) 0;
   box-sizing: border-box;
   position: absolute;
-  top: 90px;
+  top: 30px;
   list-style: none;
 }
 
@@ -125,20 +145,21 @@
     display: none;
   }
 
-  .button {
+  .pulldown {
     flex: 1;
-    width: 225px;
+    max-width: 280px;
   }
+
   .button_value {
     gap: var(--spacing-xs);
   }
+
   .button_title {
     font-size: 12px;
   }
+
   .section_menu {
-    width: 311px;
-  }
-  .item_title {
-    font-size: 14px;
+    width: 247px;
+    right: 0;
   }
 }

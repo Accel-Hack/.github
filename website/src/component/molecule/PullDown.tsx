@@ -16,9 +16,9 @@ type Props = {
 const PullDown: React.FC<Props> = ({ navItems }: Props) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [activeId, setActiveId] = React.useState(navItems[0].id);
-  const selectedNum = navItems.find((item) => item.id === activeId)?.num || '';
-  const selectedTitle =
-    navItems.find((item) => item.id === activeId)?.title || '';
+  // const selectedNum = navItems.find((item) => item.id === activeId)?.num || '';
+  // const selectedTitle =
+  //   navItems.find((item) => item.id === activeId)?.title || '';
   const pullDownRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,13 +28,20 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
       const target = event.target as Node;
       if (!pullDownRef.current.contains(target)) setIsOpen(false);
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
 
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
 
@@ -53,7 +60,7 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
 
     const option = {
       root: scrollContent,
-      rootMargin: '-5px 0px -80% 0px',
+      rootMargin: '-100px 0px -90% 0px',
       threshold: 0,
     };
 
@@ -94,23 +101,30 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
 
   return (
     <div className={styles.pulldown} ref={pullDownRef}>
-      <button
-        className={styles.button}
-        onClick={() => setIsOpen((isOpen) => !isOpen)}
-        aria-expanded={isOpen}
-      >
-        <div className={styles.button_value}>
-          <span className={styles.index}>Index</span>
-          <span className={styles.num}>{selectedNum}</span>
-          <span className={styles.button_title}>{selectedTitle}</span>
-        </div>
-        <span>
-          <ChevronDownIcon
-            className={isOpen ? styles.toggle_open : styles.toggle}
-          />
-        </span>
-      </button>
+      <div className={styles.button_container}>
+        {navItems.map((item, i) => (
+          <button
+            className={`${styles.button} ${
+              activeId === item.id ? styles.is_visible : styles.is_hidden
+            }`}
+            onClick={() => setIsOpen((isOpen) => !isOpen)}
+            aria-expanded={isOpen}
+            key={i}
+          >
+            <React.Fragment>
+              <span className={styles.button_value}>
+                <span className={styles.index}>Index</span>
+                <span className={styles.num}>{item.num}</span>
+                <span className={styles.button_title}>{item.title}</span>
+              </span>
 
+              <ChevronDownIcon
+                className={isOpen ? styles.toggle_open : styles.toggle}
+              />
+            </React.Fragment>
+          </button>
+        ))}
+      </div>
       {isOpen && (
         <ul className={styles.section_menu}>
           {navItems.map((item, i) => (

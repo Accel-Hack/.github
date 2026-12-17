@@ -30,7 +30,6 @@
   box-sizing: border-box;
   position: relative;
   background: transparent;
-  z-index: 20;
 }
 
 .footer {
@@ -73,12 +72,12 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .tabmenu_container {
   width: 152px;
   height: auto;
-  z-index: 10;
 }
 
 .sticky_decoration {
@@ -93,10 +92,10 @@
 .article_container {
   position: relative;
   width: 100%;
-  /* background: transparent; */
   box-sizing: border-box;
   border: 0;
   box-shadow: none;
+  min-width: 0;
 }
 
 .articles {
@@ -148,45 +147,6 @@
     padding: var(--spacing-none) var(--spacing-xl) var(--spacing-5xl)
       var(--spacing-xl);
   }
-
-  /* .container {
-    padding: 0.4rem;
-  }
-
-  .articles {
-    padding: 0.75rem 0.5rem 5rem;
-    height: auto;
-  }
-
-  .articles > *:not([data-content-section-rail]),
-  .articles > [data-content-navigation] {
-    width: 100%;
-  }
-
-  .container::before {
-    inset: 6px -6px -6px 6px;
-  }
-
-  .articles > *:not([data-content-section-rail]) {
-    padding: 0;
-    margin-bottom: 4rem;
-  }
-
-  .articles > [data-content-navigation] {
-    margin-bottom: 5rem;
-  }
-
-  .articles::before {
-    left: 0;
-  }
-
-  .articles
-    > *:not([data-content-navigation]):not(
-      [data-content-section-rail]
-    )::before {
-    top: -2rem;
-    width: 4rem;
-  } */
 }
 
 @media (prefers-reduced-motion: reduce) {
