@@ -144,14 +144,17 @@ export default function Home() {
         <BackgroundLeftTopLine className={styles.background_left_top_line} />
       </div>
 
-      <footer className={styles.footer}>
-        <ContentFooter />
-        <Footer />
-      </footer>
-
-      <footer className={styles.small_media_footer}>
-        <SmallMediaFooter />
-      </footer>
+      <div className="small_media_hidden">
+        <footer className={styles.footer} role="contentinfo">
+          <ContentFooter />
+          <Footer />
+        </footer>
+      </div>
+      <div className="small_media_visible">
+        <footer className={styles.small_media_footer} role="contentinfo">
+          <SmallMediaFooter />
+        </footer>
+      </div>
     </div>
   );
 }
