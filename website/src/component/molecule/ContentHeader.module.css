@@ -14,6 +14,7 @@
   top: 0;
   z-index: 20;
 }
+
 .caption {
   font-family: 'axia', sans-serif;
   font-size: 48px;
@@ -42,4 +43,8 @@
     line-height: 1.1;
     letter-spacing: -0.01em;
   }
+
+  /* .pulldown {
+    flex: 1;
+  } */
 }

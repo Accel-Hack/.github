@@ -117,12 +117,13 @@
   }
 
   .button {
-    flex: 1;
-    width: 225px;
+    max-width: 280px;
   }
+
   .button_value {
     gap: var(--spacing-xs);
   }
+
   .button_title {
     font-size: 12px;
   }
