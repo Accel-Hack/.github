@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/component/layout/Header';
 
 import styles from './layout.module.css';
-import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
+// import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 import FrameSideEndLine from '@/asset/img/layout/frame_side_end_line.svg';
 import FrameSideMiddleLine from '@/asset/img/layout/frame_side_middle_line.svg';
 import FrameCornerTriangle from '@/asset/img/layout/frame_corner_triangle.svg';
@@ -50,7 +50,7 @@ export default function CompanyLayout({
             className={`${styles.frame_top_line} small_media_hidden`}
           />
           <FrameBottomLine
-            className={`${styles.small_media_frame_top_line} small_media_vissible`}
+            className={`${styles.small_media_frame_top_line} small_media_visible`}
           />
           <ColorSquares
             style={{
@@ -107,7 +107,7 @@ export default function CompanyLayout({
       </Transition>
 
       {/* 左右のAccelHackのレイヤー */}
-      <div className="small_media_hidden">
+      {/* <div className="small_media_hidden">
         <div className={`${styles.background} ${styles.bg_responsive}`}>
           <div className={styles.background_logo}>
             <AccelHackLogo
@@ -122,7 +122,7 @@ export default function CompanyLayout({
             />
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
