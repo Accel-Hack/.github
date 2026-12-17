@@ -12,8 +12,7 @@
 
 .container {
   display: flex;
-  width: 100%;
-  max-width: 1120px;
+  max-width: 100%;
   align-items: stretch;
   box-sizing: border-box;
   /* gap: var(--spacing-5xl); */
@@ -21,7 +20,7 @@
 }
 
 .left_container {
-  width: 400px;
+  max-width: 400px;
   animation: topRevealLeft 0.9s 1.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   z-index: 10;
 }
@@ -176,7 +175,6 @@
   text-decoration: none;
   position: relative;
   z-index: 1;
-  animation: topRevealRight 1s 1.82s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .meguru_logo {
