@@ -127,7 +127,7 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
       </div>
       {isOpen && (
         <ul className={styles.section_menu}>
-          {navItems.map((item, i) => (
+          {navItems.slice(1).map((item, i) => (
             <li key={i}>
               <a
                 className={styles.item}

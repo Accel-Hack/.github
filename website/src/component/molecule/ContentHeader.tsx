@@ -11,7 +11,6 @@ const ContentHeader: React.FC<Props> = ({ caption, navItems }: Props) => {
   return (
     <div className={styles.content_header}>
       <span className={styles.caption}>{caption}</span>
-
       {navItems && navItems.length > 0 && <PullDown navItems={navItems} />}
     </div>
   );
