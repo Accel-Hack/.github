@@ -164,7 +164,6 @@
   top: 71px;
 }
 
-
 @media screen and (max-width: 768px) {
   .header {
     height: var(--spacing-xl);
@@ -245,4 +244,4 @@
     width: 11px;
     height: 11px;
   }
-} */
+}
