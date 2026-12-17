@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+// import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import TabItem from '@/component/molecule/TabItem';
 import { Page } from '@/enum/Page';
@@ -9,14 +9,6 @@ import styles from './TabMenu.module.css';
 
 const MainTabs = [Page.ABOUT, Page.SERVICE, Page.RECRUIT, Page.BLOG];
 const SubTabs = [Page.CONTACT];
-
-const MobileTabs = [
-  { page: Page.TOP, number: '00', caption: 'Top', detail: 'HOME' },
-  { page: Page.ABOUT, number: '01', caption: 'About', detail: 'COMPANY' },
-  { page: Page.SERVICE, number: '02', caption: 'Works', detail: 'PROJECTS' },
-  { page: Page.RECRUIT, number: '03', caption: 'Recruit', detail: 'PEOPLE' },
-  { page: Page.BLOG, number: '04', caption: 'Blog', detail: 'JOURNAL' },
-];
 
 const TabMenu: React.FC = () => {
   const pathname = usePathname();
@@ -91,7 +83,11 @@ const TabMenu: React.FC = () => {
         <span className={styles.menuButtonLabel} aria-hidden="true">
           {isOpen ? 'CLOSE' : 'MENU'}
         </span>
-        <span className={styles.navicon} aria-hidden="true" />
+        <span className={styles.navicon} aria-hidden="true">
+          <span className={styles.line1}></span>
+          <span className={styles.line2}></span>
+          <span className={styles.line3}></span>
+        </span>
       </button>
 
       <div className={styles.desktopMenu}>
@@ -120,38 +116,28 @@ const TabMenu: React.FC = () => {
           role="dialog"
           aria-label="ページメニュー"
         >
-          <div className={styles.mobileHeader}>
-            <span className={styles.mobileBrand}>ACCELHACK.inc</span>
-            <span className={styles.mobileIndex}>PAGE INDEX / 05</span>
-          </div>
-
           <div className={styles.mobileLinks}>
-            {MobileTabs.map((item, index) => {
-              const current = isCurrent(item.page);
-
-              return (
-                <Link
-                  key={item.page}
-                  href={item.page}
-                  className={`${styles.mobileLink} ${current ? styles.mobileLinkCurrent : ''}`}
-                  aria-current={current ? 'page' : undefined}
-                  onClick={() => setIsOpen(false)}
-                  style={{ '--menu-order': index } as React.CSSProperties}
-                >
-                  <span className={styles.mobileNumber}>{item.number}</span>
-                  <span className={styles.mobileLabel}>
-                    <strong>{item.caption}</strong>
-                    <small>{item.detail}</small>
-                  </span>
-                  <span className={styles.mobileStatus}>
-                    {current ? 'CURRENT' : '→'}
-                  </span>
-                </Link>
-              );
-            })}
+            <div className={styles.mainTabs}>
+              {MainTabs.map((page) => (
+                <div key={page} className={styles.tab}>
+                  <TabItem
+                    type="primary"
+                    page={page}
+                    isCurrent={isCurrent(page)}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className={styles.subTabs}>
+              {SubTabs.map((page) => (
+                <div key={page} className={styles.tab}>
+                  <TabItem type="secondary" page={page} />
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className={styles.mobileFooter}>
+          {/* <div className={styles.mobileFooter}>
             <Link
               href={Page.CONTACT}
               className={styles.contactLink}
@@ -164,7 +150,7 @@ const TabMenu: React.FC = () => {
               <b aria-hidden="true">↗</b>
             </Link>
             <p>ACCEL YOUR INNOVATION</p>
-          </div>
+          </div> */}
         </div>
       )}
     </nav>

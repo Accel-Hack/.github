@@ -1,25 +1,36 @@
 .container {
   position: fixed;
-  top: 128px;
+  display: flex;
+  top: 0;
   right: 0;
-  z-index: 1000;
-  width: 152px;
-  perspective: 900px;
+  z-index: 2000;
+  /* perspective: 900px; */
   /* transform: translateY(-50%); */
 }
 
-.tab {
-  width: 100%;
+.desktopMenu {
+  width: 152px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  box-sizing: border-box;
+  margin-top: var(--spacing-4xl);
+  padding-top: var(--spacing-4xl);
 }
 
 .mainTabs,
 .subTabs {
-  display: grid;
-  gap: 5px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  box-sizing: border-box;
 }
 
-.subTabs {
-  margin-top: 5px;
+.tab {
+  width: 100%;
 }
 
 .menuButton,
@@ -28,112 +39,102 @@
 }
 
 @media screen and (max-width: 768px) {
-  .container {
-    top: 0;
-    right: 0;
-    width: auto;
-    transform: none;
-    perspective: none;
-  }
-
   .desktopMenu {
     display: none;
   }
 
   .menuButton {
     position: fixed;
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     z-index: 1002;
-    display: grid;
-    grid-template-columns: auto 26px;
-    gap: 0.7rem;
+    width: 90px;
+    height: 48px;
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm)
+      var(--spacing-md);
+    gap: var(--spacing-xs);
+    box-sizing: border-box;
     align-items: center;
-    min-width: 92px;
-    min-height: 44px;
-    padding: 0 0.85rem;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 0;
-    background: var(--background-black);
-    color: var(--white);
+    background: var(--color-neutral-100);
+    color: var(--color-default);
+    box-shadow: 0px 2px 8px 0px rgba(17, 19, 17, 0.08);
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
-
+  /* 
   .menuButton:focus-visible {
     outline: 3px solid var(--company-color);
     outline-offset: 2px;
-  }
+  } */
 
   .menuButtonLabel {
-    font-family: var(--font-axia);
-    font-size: calc(0.54rem + var(--font-size-adjustment));
-    font-weight: 700;
-    letter-spacing: 0.18em;
-  }
-
-  .navicon,
-  .navicon::before,
-  .navicon::after {
-    display: block;
-    width: 26px;
-    height: 2px;
-    background: currentColor;
-    transition:
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.18s ease;
+    font-family: 'axia', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: +0.16em;
   }
 
   .navicon {
     position: relative;
+    width: 24px;
+    height: 24px;
   }
 
-  .navicon::before,
-  .navicon::after {
+  .line1,
+  .line2,
+  .line3 {
     position: absolute;
-    left: 0;
-    content: '';
+    left: 4px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-text-default);
   }
 
-  .navicon::before {
-    transform: translateY(-8px);
+  .line1 {
+    top: 7px;
   }
-
-  .navicon::after {
-    transform: translateY(8px);
+  .line2 {
+    top: 11px;
+  }
+  .line3 {
+    top: 15px;
   }
 
   .menuButtonOpen .navicon {
     background: transparent;
   }
 
-  .menuButtonOpen .navicon::before {
-    transform: rotate(45deg);
+  .menuButtonOpen .line1 {
+    transform: translateY(4px) rotate(45deg);
   }
 
-  .menuButtonOpen .navicon::after {
-    transform: rotate(-45deg);
+  .menuButtonOpen .line2 {
+    opacity: 0;
+  }
+
+  .menuButtonOpen .line3 {
+    transform: translateY(-4px) rotate(-45deg);
   }
 
   .mobileMenu {
     position: fixed;
-    inset: 0;
-    z-index: 1001;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    width: 100vw;
-    height: 100dvh;
+    top: 40px;
+    left: 0;
+    display: flex;
+    padding: var(--spacing-4xl) var(--spacing-xl) 0 var(--spacing-xl);
+    width: 100%;
+    height: 626px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 /
-        100% 3.5rem,
-      var(--background-black);
-    color: var(--white);
-    animation: menuEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    background: var(--color-background-default);
+    box-sizing: border-box;
+    /* animation: menuEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; */
+    z-index: -10;
   }
 
-  .mobileHeader {
+  /* .mobileHeader {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -154,15 +155,22 @@
     font-family: var(--font-axia);
     font-size: calc(0.48rem + var(--font-size-adjustment));
     letter-spacing: 0.16em;
-  }
+  } */
 
   .mobileLinks {
-    display: grid;
-    align-content: center;
-    padding: clamp(1rem, 4vh, 2.5rem) 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    box-sizing: border-box;
   }
 
-  .mobileLink {
+  .mainTabs,
+  .subTabs {
+    gap: var(--spacing-xs);
+  }
+  /* .mobileLink {
     --menu-order: 0;
     position: relative;
     display: grid;
@@ -212,9 +220,9 @@
   .mobileLinkCurrent::before {
     left: 0;
     opacity: 1;
-  }
+  } */
 
-  .mobileNumber {
+  /* .mobileNumber {
     color: var(--company-color);
     font-family: var(--font-axia);
     font-size: calc(0.62rem + var(--font-size-adjustment));
@@ -295,7 +303,7 @@
     font-size: calc(0.44rem + var(--font-size-adjustment));
     letter-spacing: 0.19em;
     text-align: right;
-  }
+  } */
 }
 
 @keyframes menuEnter {
