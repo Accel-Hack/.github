@@ -26,11 +26,6 @@
   height: auto;
 }
 
-.pulldown {
-  width: auto;
-  height: auto;
-}
-
 @media screen and (max-width: 768px) {
   .content_header {
     padding-top: var(--spacing-2xl);
@@ -43,8 +38,4 @@
     line-height: 1.1;
     letter-spacing: -0.01em;
   }
-
-  /* .pulldown {
-    flex: 1;
-  } */
 }
