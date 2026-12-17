@@ -11,7 +11,7 @@ import FrameBottomLine from '@/asset/img/layout/frame_bottom_line.svg';
 
 import ColorSquares from '@/asset/img/layout/color_squares.svg';
 
-import Transition from '@/app/(company)/transition';
+import IntroWrapper from '@/component/organism/IntroWrapper';
 
 export default function CompanyLayout({
   children,
@@ -20,7 +20,7 @@ export default function CompanyLayout({
 }>) {
   return (
     <div className={styles.body}>
-      <Transition>
+      <IntroWrapper>
         <header className={styles.header}>
           <Header />
         </header>
@@ -106,7 +106,7 @@ export default function CompanyLayout({
             className={styles.middle_line_right}
           />
         </div>
-      </Transition>
+      </IntroWrapper>
 
       {/* 左右のAccelHackのレイヤー */}
       {/* <div className="small_media_hidden">
