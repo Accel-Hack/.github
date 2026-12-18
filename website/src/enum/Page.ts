@@ -1,7 +1,8 @@
 export enum Page {
   TOP = '/',
   ABOUT = '/about',
-  SERVICE = '/service',
+  WORKS = '/works',
+  SERVICE = '/services',
   RECRUIT = '/recruit',
   BLOG = '/blog',
   NEWS = '/news',
