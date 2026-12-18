@@ -127,7 +127,7 @@ const jsonLd = {
           '@type': 'ListItem',
           position: 2,
           name: 'サービス',
-          item: `${SITE_URL}/service`,
+          item: `${SITE_URL}/services`,
         },
         { '@type': 'ListItem', position: 3, name: 'めぐる', item: PAGE_URL },
       ],
