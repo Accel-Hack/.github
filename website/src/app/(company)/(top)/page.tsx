@@ -8,8 +8,6 @@ import AccelHackLogo from '@/asset/img/top/logo.svg';
 import TopDiagonalLine from '@/asset/img/layout/top_diagonal_line.svg';
 import LinkBox from '@/component/molecule/LinkBox';
 import LinkBoxContainer from '@/component/molecule/LinkBoxContainer';
-import BackgroundLeftTopLine from '@/asset/img/layout/backgound_left_top_line.svg';
-// import TopIntro from '@/component/organism/TopIntro';
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
@@ -22,11 +20,11 @@ export default function Home() {
           <div className={styles.image_container}>
             <AccelHackLogo className={styles.logo_img} />
           </div>
-          <p className={styles.catch_copy}>
+          <span className={styles.catch_copy}>
             テクノロジーの恩恵を、
             <br />
             すべての企業に届ける
-          </p>
+          </span>
           <div className={styles.news_summary_container_pc}>
             <NewsSummary newses={NEWSES} />
           </div>
@@ -51,16 +49,6 @@ export default function Home() {
           </Link>
         </div>
         <div className={styles.right_container}>
-          <div
-            className={`${styles.background_box} ${styles.background_box_1}`}
-          ></div>
-          <div
-            className={`${styles.background_box} ${styles.background_box_2}`}
-          ></div>
-          <div
-            className={`${styles.background_box} ${styles.background_box_3}`}
-          ></div>
-
           <LinkBoxContainer size="lg">
             <LinkBox
               href={Page.ABOUT}
@@ -136,12 +124,21 @@ export default function Home() {
         </Link>
       </div>
 
+      <div
+        className={`${styles.background_box} ${styles.background_box_1}`}
+      ></div>
+      <div
+        className={`${styles.background_box} ${styles.background_box_2}`}
+      ></div>
+      <div
+        className={`${styles.background_box} ${styles.background_box_3}`}
+      ></div>
+
       <div className={styles.decorations}>
         <span className={styles.background_text} aria-hidden="true">
           踏み込め
         </span>
         <TopDiagonalLine className={styles.top_diagonal_line} />
-        <BackgroundLeftTopLine className={styles.background_left_top_line} />
       </div>
 
       <footer className={styles.footer} role="contentinfo">
