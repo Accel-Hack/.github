@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useId } from 'react';
 import styles from './PullDown.module.css';
 import { ChevronDownIcon } from '@heroicons/react/16/solid';
 
@@ -20,6 +20,8 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
   // const selectedTitle =
   //   navItems.find((item) => item.id === activeId)?.title || '';
   const pullDownRef = React.useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -99,6 +101,22 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
     };
   }, [navItems]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   return (
     <div className={styles.pulldown} ref={pullDownRef}>
       <div className={styles.button_container}>
@@ -109,7 +127,9 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
             }`}
             onClick={() => setIsOpen((isOpen) => !isOpen)}
             aria-expanded={isOpen}
+            aria-controls={menuId}
             key={i}
+            ref={buttonRef}
           >
             <React.Fragment>
               <span className={styles.button_value}>
@@ -126,8 +146,8 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
         ))}
       </div>
       {isOpen && (
-        <ul className={styles.section_menu}>
-          {navItems.map((item, i) => (
+        <ul className={styles.section_menu} id={menuId}>
+          {navItems.slice(1).map((item, i) => (
             <li key={i}>
               <a
                 className={styles.item}
