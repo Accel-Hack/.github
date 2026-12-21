@@ -7,7 +7,7 @@ import TabItem from '@/component/molecule/TabItem';
 import { Page } from '@/enum/Page';
 import styles from './TabMenu.module.css';
 
-const MainTabs = [Page.ABOUT, Page.SERVICE, Page.RECRUIT, Page.BLOG];
+const MainTabs = [Page.ABOUT, Page.WORKS, Page.RECRUIT, Page.BLOG];
 const SubTabs = [Page.CONTACT];
 
 const TabMenu: React.FC = () => {
