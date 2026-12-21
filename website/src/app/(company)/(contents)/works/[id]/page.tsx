@@ -97,19 +97,18 @@ export default async function WorksDetail({
         </div>
       </section>
 
-      <section className={styles.section} aria-label={'お客様の声'}>
-        <div className={styles.sectionHead}>
-          <div className={styles.headLabel}>Customer Voice</div>
-          <div className={styles.heading}>お客様の声</div>
-        </div>
-
-        {work.interview && (
+      {work.interview && (
+        <section className={styles.section} aria-label={'お客様の声'}>
+          <div className={styles.sectionHead}>
+            <div className={styles.headLabel}>Customer Voice</div>
+            <div className={styles.heading}>お客様の声</div>
+          </div>
           <div className={styles.realVoice}>
             <div className={styles.quote}>{work.interview.quote}</div>
             <div className={styles.source}>{work.interview.attribution}</div>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <section className={styles.section} aria-label={'プロジェクトの経緯'}>
         <div className={styles.sectionHead}>

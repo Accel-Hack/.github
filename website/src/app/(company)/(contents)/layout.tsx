@@ -70,7 +70,7 @@ const navItemMap: { [key: string]: NavItem[] } = {
 const linkMap: { [key: string]: { text: string; url: string } } = {
   works: {
     text: '実績一覧へ戻る',
-    url: Page.SERVICE,
+    url: Page.WORKS,
   },
 };
 
