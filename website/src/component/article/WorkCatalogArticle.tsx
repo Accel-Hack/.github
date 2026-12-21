@@ -14,7 +14,7 @@ import styles from './WorkCatalogArticle.module.css';
 import Link from 'next/link';
 import Cursor from '@/asset/img/common/cursor.svg';
 import { Page } from '@/enum/Page';
-import ContactPanel from '@/component/molecule/ContactPanel.tsx';
+import ContactPanel from '@/component/molecule/ContactPanel';
 
 type CategoryFilter = 'すべて' | WorkCategory;
 type SupportFilter = 'すべて' | WorkSupport;
