@@ -124,7 +124,7 @@ const FractalDiamond: React.FC = () => {
       </svg>
 
       <svg
-        viewBox="0 0 311 267"
+        viewBox="0 0 311 150"
         role="img"
         className={styles.small_media_diamonds}
         aria-label="プロジェクト全体のダブルダイヤモンドと、各工程の中にあるダブルダイヤモンド（SP版）"

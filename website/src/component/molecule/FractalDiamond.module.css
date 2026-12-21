@@ -1,7 +1,7 @@
 .framework {
   object-fit: cover;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1/1;
   display: flex;
   flex-direction: column;
   background-color: var(--color-neutral-100);
@@ -28,9 +28,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 0 16px;
-}
-
-.diamonds {
 }
 
 .small_media_diamonds {
@@ -119,7 +116,8 @@
 @media screen and (max-width: 768px) {
   .framework {
     width: 100%;
-    height: 311px;
+    aspect-ratio: 1/1;
+    padding: 12px 0;
   }
 
   .diamonds {
@@ -128,38 +126,14 @@
 
   .small_media_diamonds {
     display: block;
-    position: absolute;
-    top: 44px;
-    left: 16px;
     width: 100%;
     height: auto;
-  }
-
-  .diamond_contents_DISCOVER {
-    top: 78px;
-    left: 58px;
-  }
-
-  .diamond_contents_DEFINE {
-    top: 132px;
-    left: 84px;
-  }
-
-  .diamond_contents_DEVELOP {
-    top: 78px;
-    left: 200px;
-  }
-
-  .diamond_contents_DELIVER {
-    top: 132px;
-    left: 218px;
-  }
-
-  .spaceLabels_bottom {
-    top: 210px;
+    padding-left: 16px;
   }
 
   .caption {
-    top: 232px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 }

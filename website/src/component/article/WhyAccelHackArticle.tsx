@@ -47,7 +47,9 @@ const WhyAccelHackArticle: React.FC = () => {
                     />
                   ) : i === 1 ? (
                     <FractalDiamond />
-                  ) : null}
+                  ) : (
+                    <div className={styles.color_box} />
+                  )}
                 </div>
                 <div className={styles.card_body}>
                   <div className={styles.card_header}>
