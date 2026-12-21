@@ -1,8 +1,8 @@
 import React from 'react';
 import WorkCatalogArticle from '@/component/article/WorkCatalogArticle';
 
-const ServicePage: React.FC = () => {
+const WorksPage: React.FC = () => {
   return <WorkCatalogArticle />;
 };
 
-export default ServicePage;
+export default WorksPage;
