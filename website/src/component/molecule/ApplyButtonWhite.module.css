@@ -51,7 +51,7 @@
   }
 
   .link_text {
-    gap: var(--spcing-2xs);
+    gap: var(--spacing-2xs);
     box-sizing: border-box;
     white-space: nowrap;
     height: auto;
