@@ -160,6 +160,12 @@
   .content_wrapper {
     padding: var(--spacing-none) var(--spacing-xl) var(--spacing-5xl)
       var(--spacing-xl);
+    gap: 0;
+  }
+
+  .tabmenu_container {
+    width: 0;
+    overflow: visible;
   }
 }
 
