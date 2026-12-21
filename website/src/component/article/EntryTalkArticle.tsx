@@ -35,14 +35,14 @@ const EntryTalkArticle: React.FC = () => {
           />
         </div>
         <div className={styles.note}>
-          お申し込みの後の流れ：お申し込み→受付のご連絡→日程の調整（◯営業日以内にご連絡します）
+          お申し込みの後の流れ：お申し込み→受付のご連絡→日程の調整（３営業日以内にご連絡します）
         </div>
         <div className={styles.small_media_note}>
           お申し込みの後の流れ
           <br />
           お申し込み→受付のご連絡→日程の調整
           <br />
-          （◯営業日以内にご連絡します）
+          （３営業日以内にご連絡します）
         </div>
       </div>
     </div>

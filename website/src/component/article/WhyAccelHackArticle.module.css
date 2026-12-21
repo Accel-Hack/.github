@@ -48,7 +48,8 @@
 
 .cards_container {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr) minmax(0, 40px));
   box-sizing: border-box;
   gap: var(--spacing-lg);
   align-items: center;
@@ -57,21 +58,22 @@
 .card {
   display: flex;
   flex-direction: column;
-  width: 468px;
+  max-width: 468px;
   border: var(--border-width-sm) solid var(--color-border-default);
 }
 
 .card_image {
   background-color: var(--color-background-subtle);
-  width: 468px;
-  height: 298px;
+  max-width: 468px;
+  width: 100%;
+  aspect-ratio: 468/298;
   overflow: hidden;
 }
 
 .image {
   object-fit: cover;
   width: auto;
-  height: 298px;
+  max-height: 298px;
 }
 
 .card_body {

@@ -53,7 +53,7 @@ const FractalDiamond: React.FC = () => {
       </svg>
 
       <svg
-        viewBox="0 0 468 150"
+        viewBox="0 0 468 146"
         role="img"
         className={styles.diamonds}
         aria-label="プロジェクト全体のダブルダイヤモンドと、各工程の中にあるダブルダイヤモンド"
@@ -78,7 +78,7 @@ const FractalDiamond: React.FC = () => {
               {diamondPhases.map((phase, Index) => (
                 <g
                   key={Index}
-                  transform={`translate(${Index * 56}, ${Index * 35 + diamondIndex * 3})`}
+                  transform={`translate(${Index * 61}, ${Index * 35 + diamondIndex * 3})`}
                 >
                   <polygon
                     points="97.5,65 105.5,73 97.5,81 89.5,73"
@@ -93,6 +93,34 @@ const FractalDiamond: React.FC = () => {
             </g>
           ),
         )}
+
+        <g className={styles.diamond_contents} transform="translate(0, -47)">
+          {[phases.slice(0, 2), phases.slice(2, 4)].map(
+            (diamondPhases, diamondIndex) => (
+              <g
+                className={styles.big_diamond_contents}
+                key={diamondIndex}
+                transform={`translate(${diamondIndex * 209}, 0)`}
+              >
+                {diamondPhases.map((phase, Index) => (
+                  <text
+                    className={`${styles.diamond_contents} ${styles[`diamond_contents_${phase.label}`]}`}
+                    key={Index}
+                    transform={`translate(${Index * 63}, ${Index * 36})`}
+                    textAnchor="middle"
+                  >
+                    <tspan x="104" y="92" className={styles.contents_title}>
+                      {phase.title}
+                    </tspan>
+                    <tspan x="104" dy="16" className={styles.contents_label}>
+                      {phase.label}
+                    </tspan>
+                  </text>
+                ))}
+              </g>
+            ),
+          )}
+        </g>
       </svg>
 
       <svg
@@ -136,25 +164,35 @@ const FractalDiamond: React.FC = () => {
             </g>
           ),
         )}
-      </svg>
 
-      <div className={styles.diamond_contents}>
-        {[phases.slice(0, 2), phases.slice(2, 4)].map(
-          (diamondPhases, diamondIndex) => (
-            <div className={styles.big_diamond_contents} key={diamondIndex}>
-              {diamondPhases.map((phase, Index) => (
-                <div
-                  className={`${styles.diamond_contents} ${styles[`diamond_contents_${phase.label}`]}`}
-                  key={Index}
-                >
-                  <div className={styles.contents_title}>{phase.title}</div>
-                  <div className={styles.contents_label}>{phase.label}</div>
-                </div>
-              ))}
-            </div>
-          ),
-        )}
-      </div>
+        <g className={styles.diamond_contents} transform="translate(0, -47)">
+          {[phases.slice(0, 2), phases.slice(2, 4)].map(
+            (diamondPhases, diamondIndex) => (
+              <g
+                className={styles.big_diamond_contents}
+                key={diamondIndex}
+                transform={`translate(${diamondIndex * 134}, 0)`}
+              >
+                {diamondPhases.map((phase, Index) => (
+                  <text
+                    className={`${styles.diamond_contents} ${styles[`diamond_contents_${phase.label}`]}`}
+                    key={Index}
+                    transform={`translate(${Index * 22}, ${Index * 54})`}
+                    textAnchor="middle"
+                  >
+                    <tspan x="68" y="88" className={styles.contents_title}>
+                      {phase.title}
+                    </tspan>
+                    <tspan x="68" dy="16" className={styles.contents_label}>
+                      {phase.label}
+                    </tspan>
+                  </text>
+                ))}
+              </g>
+            ),
+          )}
+        </g>
+      </svg>
 
       <div className={styles.spaceLabels_bottom} aria-hidden="true">
         <span>PROJECT / MACRO</span>
