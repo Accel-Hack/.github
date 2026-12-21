@@ -76,7 +76,7 @@
 }
 
 .filterLabel {
-  width: 96px;
+  min-width: 65px;
   font-family: 'axia', sans-serif;
   font-size: 12px;
   font-weight: 400;
