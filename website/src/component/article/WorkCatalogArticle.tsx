@@ -48,51 +48,20 @@ const WorkImage: React.FC<{
 const WorkCatalogArticle: React.FC = () => {
   const [category, setCategory] = useState<CategoryFilter>('すべて');
   const [support, setSupport] = useState<SupportFilter>('すべて');
-  // const [modalWork, setModalWork] = useState<WorkCase>(WORK_CASES[0]);
-  // const dialogRef = useRef<HTMLDialogElement>(null);
-  // const modalTriggerRef = useRef<HTMLElement | null>(null);
 
   const filteredWorks = useMemo(() => {
     return WORK_CASES.filter((work) => {
       const matchesCategory =
         category === 'すべて' || work.category === category;
       const matchesSupport =
-        support === 'すべて' ||
-        work.supports.map((item) => {
-          item.includes(support);
-        });
+        support === 'すべて' || work.supports.includes(support);
       return matchesCategory && matchesSupport;
     });
   }, [category, support]);
 
-  // const scrollToWork = (work: WorkCase) => {
-  //   document
-  //     .getElementById(`work-${work.id}`)
-  //     ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  // };
-
-  // const openModal = (work: WorkCase, trigger: HTMLElement) => {
-  //   setModalWork(work);
-  //   modalTriggerRef.current = trigger;
-  //   window.requestAnimationFrame(() => dialogRef.current?.showModal());
-  // };
-
-  // const closeModal = () => {
-  //   dialogRef.current?.close();
-  // };
-
-  // const handleDetailKeyDown = (
-  //   event: React.KeyboardEvent<HTMLElement>,
-  //   work: WorkCase,
-  // ) => {
-  //   if (event.key !== 'Enter' && event.key !== ' ') return;
-  //   event.preventDefault();
-  //   openModal(work, event.currentTarget);
-  // };
-
   return (
     <div className={styles.page}>
-      <section className={styles.sectionHeader} aria-labelledby="works-title">
+      <section className={styles.sectionHeader} aria-label="works-title">
         <div className={styles.headerLabel}>Project Catalog</div>
         <div className={styles.statement}>領域を横断して、実績を見つける。</div>
         <div className={styles.lead}>
@@ -100,7 +69,7 @@ const WorkCatalogArticle: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.sectionProjects} aria-labelledby="works-lists">
+      <section className={styles.sectionProjects} aria-label="works-lists">
         <div className={styles.filters} aria-label="実績の絞り込み">
           <div className={styles.filterCategoryRow}>
             <span className={styles.filterLabel}>Category</span>
@@ -150,7 +119,7 @@ const WorkCatalogArticle: React.FC = () => {
                 <Link
                   key={work.id}
                   className={styles.card}
-                  href={`/works/${work.id}`}
+                  href={`${Page.WORKS}/${work.id}`}
                 >
                   <WorkImage work={work} />
 
@@ -177,10 +146,7 @@ const WorkCatalogArticle: React.FC = () => {
         </div>
       </section>
 
-      <section
-        className={styles.sectionContact}
-        aria-labelledby="contact-panel"
-      >
+      <section className={styles.sectionContact} aria-label="contact-panel">
         <div className={styles.contactPanel} aria-label="お問い合わせ">
           <div className={styles.panelHeader}>
             <div className={styles.label}>Contact</div>
@@ -199,94 +165,6 @@ const WorkCatalogArticle: React.FC = () => {
           </Link>
         </div>
       </section>
-
-      {/* <div className={styles.workDetails} aria-label="実績詳細一覧">
-        {WORK_CASES.map((work) => (
-          <section
-            key={work.id}
-            className={styles.workDetail}
-            id={`work-${work.id}`}
-            role="button"
-            tabIndex={0}
-            aria-haspopup="dialog"
-            aria-controls="work-case-modal"
-            aria-label={`${work.headline}を詳しく見る`}
-            onClick={(event) => openModal(work, event.currentTarget)}
-            onKeyDown={(event) => handleDetailKeyDown(event, work)}
-          >
-            <div className={styles.sectionBar}>PROJECT / {work.number}</div>
-            <div className={styles.detailLayout}>
-              <div className={styles.detailCopy}>
-                <p className={styles.caseNumber}>
-                  CASE {work.number} / {work.category}
-                </p>
-                {work.client && (
-                  <div className={styles.clientRow}>
-                    <span>CLIENT</span>
-                    <strong>{work.client}</strong>
-                  </div>
-                )}
-                <h2 id={`work-${work.id}-title`}>{work.headline}</h2>
-                <p className={styles.summary}>{work.summary}</p>
-                <span className={styles.readMore}>
-                  INSIDE THE PROJECT
-                  <b aria-hidden="true">↗</b>
-                </span>
-              </div>
-              <WorkImage work={work} size="detail" />
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <dialog
-        ref={dialogRef}
-        id="work-case-modal"
-        className={styles.modal}
-        aria-labelledby="work-modal-title"
-        onClose={() => modalTriggerRef.current?.focus()}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) closeModal();
-        }}
-      >
-        <div className={styles.modalHeader}>
-          <span>INSIDE THE PROJECT / {modalWork.number}</span>
-          <button
-            type="button"
-            aria-label="モーダルを閉じる"
-            onClick={closeModal}
-          >
-            ×
-          </button>
-        </div>
-        <div className={styles.modalScroll}>
-          {modalWork.interview && (
-            <blockquote className={styles.modalVoice}>
-              <span className={styles.voiceLabel}>
-                CUSTOMER VOICE / INTERVIEW
-              </span>
-              <p>{modalWork.interview.quote}</p>
-              <footer>{modalWork.interview.attribution}</footer>
-            </blockquote>
-          )}
-          <div className={styles.modalIntroduction}>
-            {modalWork.client && (
-              <div className={styles.modalClient}>
-                <span>CLIENT</span>
-                <strong>{modalWork.client}</strong>
-              </div>
-            )}
-            <h2 id="work-modal-title">{modalWork.headline}</h2>
-            <p>{modalWork.summary}</p>
-          </div>
-          <WorkImage work={modalWork} size="modal" />
-          <div className={styles.modalStory}>
-            {modalWork.story.map((paragraph, index) => (
-              <p key={`${modalWork.id}-${index}`}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </dialog> */}
     </div>
   );
 };
