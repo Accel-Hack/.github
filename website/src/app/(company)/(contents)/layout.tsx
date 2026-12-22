@@ -87,6 +87,7 @@ export default function ContentLayout({
   const pathname = usePathname();
   const pathSegments = pathname.split('/').filter(Boolean);
   const page = pathSegments[0] || '';
+  const isDetail = pathSegments.length > 1;
   const title = titleMap[page] || 'Accel Hack';
 
   return (
@@ -97,8 +98,9 @@ export default function ContentLayout({
             <ContentHeader
               caption={title}
               navItems={navItemMap[page]}
-              link={linkMap[page]}
               placeHolder={placeHolder[page]}
+              link={linkMap[page]}
+              isDetail={isDetail}
             />
             <div className={styles.article_container} data-article-container>
               <div className={styles.articles}>{children}</div>

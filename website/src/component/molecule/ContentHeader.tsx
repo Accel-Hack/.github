@@ -9,6 +9,7 @@ type Props = {
   navItems?: NavItem[];
   placeHolder?: boolean;
   link?: { text: string; url: string };
+  isDetail?: boolean;
 };
 
 const ContentHeader: React.FC<Props> = ({
@@ -16,6 +17,7 @@ const ContentHeader: React.FC<Props> = ({
   navItems,
   placeHolder,
   link,
+  isDetail,
 }: Props) => {
   return (
     <div className={styles.content_header}>
@@ -26,7 +28,7 @@ const ContentHeader: React.FC<Props> = ({
         </span>
       )}
 
-      {link && (
+      {link && isDetail && (
         <Link className={styles.link} href={link.url}>
           <Cursor className={styles.cursor} />
           <div className={styles.linkText}>{link.text}</div>
