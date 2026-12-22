@@ -74,6 +74,11 @@ const linkMap: { [key: string]: { text: string; url: string } } = {
   },
 };
 
+const placeHolder: { [key: string]: boolean } = {
+  about: true,
+  recruit: false,
+};
+
 export default function ContentLayout({
   children,
 }: Readonly<{
@@ -93,6 +98,7 @@ export default function ContentLayout({
               caption={title}
               navItems={navItemMap[page]}
               link={linkMap[page]}
+              placeHolder={placeHolder[page]}
             />
             <div className={styles.article_container} data-article-container>
               <div className={styles.articles}>{children}</div>
