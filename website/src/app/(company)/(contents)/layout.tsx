@@ -31,12 +31,12 @@ const navItemMap: { [key: string]: NavItem[] } = {
     {
       id: 'section2',
       num: '02',
-      title: '２人の視点',
+      title: '2人の視点',
     },
     {
       id: 'section3',
       num: '03',
-      title: '３つの行動指針',
+      title: '3つの行動指針',
     },
     {
       id: 'section4',

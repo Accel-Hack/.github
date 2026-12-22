@@ -113,7 +113,7 @@ const valueItems = [
         最速で前へ進め、{'\n'}
         掲げた約束は
         <br className="small_media_visible" />
-        必ず行動を証明する。
+        必ず行動で証明する。
       </>
     ),
   },
@@ -138,7 +138,7 @@ const cardItems = [
     label: 'プロダクト',
     value: 'めぐる・AI-Pal・Tenpla',
     text: '自社プロダクトを見る',
-    href: '',
+    href: Page.WORKS,
   },
   {
     category: '支援サービス',
@@ -148,7 +148,7 @@ const cardItems = [
     label: 'サービス',
     value: 'AI導入支援・システム開発',
     text: '支援サービスを見る',
-    href: '',
+    href: Page.SERVICE,
   },
 ];
 
@@ -207,7 +207,7 @@ const companyItems = [
 const AboutSections: React.FC = () => {
   return (
     <>
-      <section className={styles.section} id="section1">
+      <section className={styles.section} id="section1" aria-label="mission">
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>01 / Mission</div>
           <div className={styles.sectionHeading}>ミッション</div>
@@ -228,7 +228,7 @@ const AboutSections: React.FC = () => {
               1→100で崩れさせない。
             </div>
             <div className={styles.paragraph}>
-              アイデアが挫折するポイントは２つあります。
+              アイデアが挫折するポイントは2つあります。
               <br />
               ひとつは、0→1のリソース不足。
               <br />
@@ -245,7 +245,11 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section2">
+      <section
+        className={styles.section}
+        id="section2"
+        aria-label="perspective"
+      >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>02 / Perspective</div>
           <div className={styles.sectionHeading}>2人の視点</div>
@@ -310,10 +314,10 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section3">
+      <section className={styles.section} id="section3" aria-label="values">
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>03 / Values</div>
-          <div className={styles.sectionHeading}>３つの行動指針</div>
+          <div className={styles.sectionHeading}>3つの行動指針</div>
           <div className={styles.intro}>
             AccelHackの全員が、
             <br className="small_media_visible" />
@@ -338,7 +342,11 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section4">
+      <section
+        className={styles.section}
+        id="section4"
+        aria-label="how we work"
+      >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>04 / How We Work</div>
           <div className={styles.sectionHeading}>思いを形にしている仕組み</div>
@@ -378,7 +386,7 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section5">
+      <section className={styles.section} id="section5" aria-label="company">
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>05 / Company</div>
           <div className={styles.sectionHeading}>会社概要</div>
@@ -397,7 +405,7 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section6">
+      <section className={styles.section} id="section6" aria-label="access">
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>06 / Access</div>
           <div className={styles.sectionHeading}>アクセス</div>
@@ -435,7 +443,7 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.contact} aria-labelledby="contact-panel">
+      <section className={styles.contact} aria-label="contact-panel">
         <div className={styles.contactPanel}>
           <div className={styles.sectionHead}>
             <div className={styles.sectionLabel}>Contact</div>
@@ -448,7 +456,7 @@ const AboutSections: React.FC = () => {
               課題の整理から設計・開発まで、どの段階からでもご相談いただけます。まずはお気軽にお問い合わせください。
             </div>
           </div>
-          <Link className={styles.contactBotton} href={Page.CONTACT}>
+          <Link className={styles.contactButton} href={Page.CONTACT}>
             <div className={styles.textWrapper}>
               <div className={styles.contactLabel}>Contact</div>
               <div className={styles.contactText}>お問い合わせ</div>

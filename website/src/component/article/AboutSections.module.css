@@ -536,7 +536,7 @@
   color: var(--color-text-inverse);
 }
 
-.contactBotton {
+.contactButton {
   width: 320px;
   display: flex;
   justify-content: space-between;
@@ -579,7 +579,7 @@
 
 .linkBox,
 .linkText,
-.contactBotton,
+.contactButton,
 .contactLabel,
 .contactText {
   text-decoration: none;
@@ -855,7 +855,7 @@
     color: var(--color-text-inverse);
   }
 
-  .contactBotton {
+  .contactButton {
     width: 100%;
     padding: var(--spacing-sm) var(--spacing-md);
   }
