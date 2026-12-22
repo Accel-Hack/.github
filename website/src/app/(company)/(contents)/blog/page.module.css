@@ -19,7 +19,7 @@
 .blogList {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 328px) minmax(0, 328px) minmax(0, 328px);
   grid-template-rows: 1fr 1fr;
   column-gap: var(--spacing-lg);
   row-gap: var(--spacing-lg);
@@ -35,17 +35,29 @@
 .imgArea {
   position: relative;
   display: flex;
-  width: 328px;
-  height: 172px;
+  justify-content: center;
+  align-items: center;
+  max-width: 328px;
+  width: 100%;
+  aspect-ratio: 328 / 172;
   overflow: hidden;
+  background-color: var(--color-background-subtle);
 }
 
 .img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+.logo {
+  width: 30%;
+  aspect-ratio: 90/47.31;
 }
 
 .body {
   width: 100%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   padding: var(--spacing-lg);
@@ -63,6 +75,7 @@
 }
 
 .title {
+  margin: 0;
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 18px;
   font-weight: 700;
@@ -72,6 +85,7 @@
 }
 
 .spacer {
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -94,8 +108,8 @@
 }
 
 .cardCursor {
-  width: 24px;
-  height: 24px;
+  width: min(10%, 24px);
+  aspect-ratio: 1/1;
   transform: rotate(-45deg);
 }
 
@@ -181,7 +195,8 @@
 
   .imgArea {
     width: 100%;
-    height: 163px;
+    max-width: 100%;
+    aspect-ratio: 311/163;
   }
 
   .body {

@@ -17,12 +17,17 @@ const parser: Parser<string, CustomItem> = new Parser({
   },
 });
 
+export type NoteBlogsResult = {
+  blogs: NoteBlog[];
+  hasError: boolean;
+};
+
 export default async function fetchLatestNoteBlogs(
   rssUrl: string,
   limit: number = 6,
-): Promise<NoteBlog[]> {
+): Promise<NoteBlogsResult> {
   try {
-    const response = await fetch(rssUrl, { next: { revalidate: 3600 } });
+    const response = await fetch(rssUrl);
 
     if (!response.ok) {
       throw new Error(`HTTPエラー: ${response.status}`);
@@ -31,27 +36,33 @@ export default async function fetchLatestNoteBlogs(
     const xmlText = await response.text();
     const feed = await parser.parseString(xmlText);
 
-    return feed.items.slice(0, limit).map((item) => {
-      let formattedDate = 'unknown';
-      if (item.pubDate) {
-        const dateObj = new Date(item.pubDate);
-        formattedDate = dateObj.toLocaleString('ja-JP', {
-          timeZone: 'Asia/Tokyo',
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-        });
-      }
+    const blogs = feed.items
+      .filter(
+        (item) => typeof item.link === 'string' && item.link.trim().length > 0,
+      )
+      .slice(0, limit)
+      .map((item) => {
+        let formattedDate = '日付なし';
+        if (item.pubDate) {
+          const dateObj = new Date(item.pubDate);
+          formattedDate = dateObj.toLocaleString('ja-JP', {
+            timeZone: 'Asia/Tokyo',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+          });
+        }
 
-      return {
-        title: item.title ?? 'タイトルなし',
-        link: item.link ?? '',
-        date: formattedDate,
-        image: item['media:thumbnail'] ?? null,
-      };
-    });
+        return {
+          title: item.title ?? 'タイトルなし',
+          link: item.link ?? '',
+          date: formattedDate,
+          image: item['media:thumbnail'] ?? null,
+        };
+      });
+    return { blogs, hasError: false };
   } catch (error) {
     console.error('noteのRSS取得エラー:', error);
-    return [];
+    return { blogs: [], hasError: true };
   }
 }
