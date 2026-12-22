@@ -49,12 +49,13 @@
 }
 
 .titleImage {
-  width: 400px;
-  height: 267px;
+  width: min(50%, 400px);
+  aspect-ratio: 400 / 267;
   object-fit: cover;
 }
 
 .block {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
@@ -77,7 +78,6 @@
 
 .row {
   width: 100%;
-  height: 121px;
   display: flex;
   flex-direction: column;
   padding: var(--spacing-lg) 0;
@@ -178,7 +178,7 @@
 }
 
 .link {
-  width: 272px;
+  width: min(272px, 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -196,12 +196,11 @@
   line-height: 1.75;
   letter-spacing: 0em;
   color: var(--color-text-default);
-  white-space: nowrap;
 }
 
 .rightCursor {
-  width: 20px;
-  height: 20px;
+  width: min(calc(100% / 12), 20px);
+  aspect-ratio: 1/1;
 }
 
 .steps {
@@ -241,31 +240,50 @@
 
 .chevron {
   width: 20px;
-  height: 20px;
+  aspect-ratio: 1/1;
 }
+
 .products {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-3xl);
+  display: grid;
+  grid-template-columns: minmax(0, min(50%, 530px)) minmax(0, 1fr);
+  row-gap: var(--spacing-3xl);
   box-sizing: border-box;
 }
 
 .product {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
   align-items: center;
   padding: var(--spacing-lg);
-  gap: var(--spacing-2xl);
+  column-gap: var(--spacing-2xl);
   border: var(--border-width-sm) solid var(--color-border-default);
   box-sizing: border-box;
   background-color: var(--color-neutral-100);
 }
 
+.imgContainer {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 520/272;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-background-subtle);
+}
+
 .productImage {
-  width: 520px;
-  height: 272px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+.logo {
+  width: 25%;
+  aspect-ratio: 126 / 66.24;
 }
 
 .content {
@@ -345,7 +363,7 @@
 }
 
 .contactBotton {
-  width: 320px;
+  width: min(100%, 320px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -522,15 +540,20 @@
   }
 
   .product {
+    display: flex;
     flex-direction: column;
     padding: 0;
     gap: 0;
     box-sizing: content-box;
   }
 
-  .productImage {
-    width: 100%;
-    height: 163px;
+  .imgContainer {
+    aspect-ratio: 311 / 163;
+  }
+
+  .logo {
+    width: 30%;
+    aspect-ratio: 90 / 47.31;
   }
 
   .content {

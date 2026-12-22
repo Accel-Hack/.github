@@ -5,9 +5,10 @@ import { Page } from '@/enum/Page';
 import Link from 'next/link';
 import Cursor from '@/asset/img/common/cursor.svg';
 import { CheckIcon, ChevronRightIcon } from '@heroicons/react/20/solid';
-import futureOfficeImg from '@/asset/img/services/future_office_ai_network.png';
-import modernCloudImg from '@/asset/img/services/modern_cloud_work_space.png';
+import futureOfficeImg from '@/asset/img/services/future_office_ai_network.webp';
+import modernCloudImg from '@/asset/img/services/modern_cloud_work_space.webp';
 import meguruImg from '@/asset/img/service/meguru.jpg';
+import AccelHackLogo from '@/asset/img/top/logo.svg';
 
 const AIOfferItems = [
   {
@@ -60,7 +61,7 @@ const systemRequestItems = [
 const stepItems = [
   {
     index: 'Step 01',
-    heading: 'ヒヤリング',
+    heading: 'ヒアリング',
     desc: <>現状の業務や困りごと、{'\n'}目指す姿をお伺いします。</>,
   },
   {
@@ -125,11 +126,7 @@ const productItems = [
 const ServiceSections: React.FC = () => {
   return (
     <>
-      <section
-        className={styles.section}
-        aria-labelledby="AI導入支援"
-        id="section1"
-      >
+      <section className={styles.section} aria-label="AI導入支援" id="section1">
         <div className={styles.intro}>
           <div className={styles.introHead}>
             <div className={styles.index}>01 / AI Enablement</div>
@@ -177,7 +174,7 @@ const ServiceSections: React.FC = () => {
           </div>
         </div>
         <div className={styles.route}>
-          <Link className={styles.link} href={Page.SERVICE}>
+          <Link className={styles.link} href={Page.WORKS}>
             <div className={styles.linkText}>AI導入支援の実績を見る</div>
             <Cursor className={styles.rightCursor} />
           </Link>
@@ -186,7 +183,7 @@ const ServiceSections: React.FC = () => {
 
       <section
         className={styles.section}
-        aria-labelledby="システム開発"
+        aria-label="システム開発"
         id="section2"
       >
         <div className={styles.intro}>
@@ -236,18 +233,14 @@ const ServiceSections: React.FC = () => {
           </div>
         </div>
         <div className={styles.route}>
-          <Link className={styles.link} href={Page.SERVICE}>
+          <Link className={styles.link} href={Page.WORKS}>
             <div className={styles.linkText}>システム開発の実績を見る</div>
             <Cursor className={styles.rightCursor} />
           </Link>
         </div>
       </section>
 
-      <section
-        className={styles.section}
-        aria-labelledby="進め方"
-        id="section3"
-      >
+      <section className={styles.section} aria-label="進め方" id="section3">
         <div className={styles.intro}>
           <div className={styles.introHead}>
             <div className={styles.index}>03 / Process</div>
@@ -277,7 +270,7 @@ const ServiceSections: React.FC = () => {
 
       <section
         className={styles.section}
-        aria-labelledby="自社プロダクト"
+        aria-label="自社プロダクト"
         id="section4"
       >
         <div className={styles.intro}>
@@ -290,13 +283,19 @@ const ServiceSections: React.FC = () => {
           </div>
         </div>
         <div className={styles.products}>
-          {productItems.map((item, index) => (
-            <div className={styles.product} key={index}>
-              <Image
-                className={styles.productImage}
-                src={item.image.href}
-                alt={item.image.name}
-              />
+          {productItems.map((item) => (
+            <div className={styles.product} key={item.name}>
+              <div className={styles.imgContainer}>
+                {item.image.href ? (
+                  <Image
+                    className={styles.productImage}
+                    src={item.image.href}
+                    alt={item.image.name}
+                  />
+                ) : (
+                  <AccelHackLogo aria-label="NoImage" className={styles.logo} />
+                )}
+              </div>
               <div className={styles.content}>
                 <div className={styles.contentHead}>
                   <div className={styles.category}>{item.category}</div>
@@ -315,7 +314,7 @@ const ServiceSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.contact} aria-labelledby="contact-panel">
+      <section className={styles.contact} aria-label="contact-panel">
         <div className={styles.contactPanel}>
           <div className={styles.introHead}>
             <div className={styles.index}>Contact</div>
