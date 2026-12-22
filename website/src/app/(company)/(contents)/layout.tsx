@@ -94,6 +94,11 @@ const navItemMap: { [key: string]: NavItem[] } = {
   ],
 };
 
+const placeHolder: { [key: string]: boolean } = {
+  about: true,
+  recruit: false,
+};
+
 export default function ContentLayout({
   children,
 }: Readonly<{
@@ -109,7 +114,11 @@ export default function ContentLayout({
       <div className={styles.container} id="content">
         <div className={styles.content_wrapper}>
           <div className={styles.content}>
-            <ContentHeader caption={title} navItems={navItemMap[page]} />
+            <ContentHeader
+              caption={title}
+              navItems={navItemMap[page]}
+              placeHolder={placeHolder[page]}
+            />
             <div className={styles.article_container} data-article-container>
               <div className={styles.articles}>{children}</div>
             </div>
