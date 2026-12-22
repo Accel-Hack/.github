@@ -24,11 +24,6 @@ const titleMap: { [key: string]: string } = {
 const navItemMap: { [key: string]: NavItem[] } = {
   about: [
     {
-      id: 'section0',
-      num: '',
-      title: 'セクションを選ぶ',
-    },
-    {
       id: 'section1',
       num: '01',
       title: 'ミッション',
@@ -60,11 +55,6 @@ const navItemMap: { [key: string]: NavItem[] } = {
     },
   ],
   recruit: [
-    {
-      id: 'section1',
-      num: '01',
-      title: '採用メッセージ',
-    },
     {
       id: 'section1',
       num: '01',
