@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useId } from 'react';
 import styles from './PullDown.module.css';
 import { ChevronDownIcon } from '@heroicons/react/16/solid';
 
@@ -11,15 +11,25 @@ export interface NavItem {
 
 type Props = {
   navItems: NavItem[];
+  placeHolder?: boolean;
 };
 
-const PullDown: React.FC<Props> = ({ navItems }: Props) => {
+const PullDown: React.FC<Props> = ({ navItems, placeHolder }: Props) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [activeId, setActiveId] = React.useState(navItems[0].id);
-  // const selectedNum = navItems.find((item) => item.id === activeId)?.num || '';
-  // const selectedTitle =
-  //   navItems.find((item) => item.id === activeId)?.title || '';
   const pullDownRef = React.useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  const navItemList = placeHolder
+    ? [
+        {
+          id: '',
+          num: '',
+          title: 'セクションを選ぶ',
+        },
+        ...navItems,
+      ]
+    : navItems;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -66,7 +76,7 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
 
     const observer = new IntersectionObserver(changeSection, option);
 
-    const targets = navItems.map((item) => document.getElementById(item.id));
+    const targets = navItemList.map((item) => document.getElementById(item.id));
     targets.forEach((target) => {
       if (target) {
         observer.observe(target);
@@ -84,7 +94,7 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
 
     const handleScroll = () => {
       if (checkIsAtBottom()) {
-        const lastItem = navItems[navItems.length - 1];
+        const lastItem = navItemList[navItemList.length - 1];
         if (lastItem) {
           setActiveId(lastItem.id);
         }
@@ -99,17 +109,35 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
     };
   }, [navItems]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   return (
     <div className={styles.pulldown} ref={pullDownRef}>
       <div className={styles.button_container}>
-        {navItems.map((item, i) => (
+        {navItemList.map((item, i) => (
           <button
             className={`${styles.button} ${
               activeId === item.id ? styles.is_visible : styles.is_hidden
             }`}
             onClick={() => setIsOpen((isOpen) => !isOpen)}
             aria-expanded={isOpen}
+            aria-controls={menuId}
             key={i}
+            ref={buttonRef}
           >
             <React.Fragment>
               <span className={styles.button_value}>
@@ -126,7 +154,7 @@ const PullDown: React.FC<Props> = ({ navItems }: Props) => {
         ))}
       </div>
       {isOpen && (
-        <ul className={styles.section_menu}>
+        <ul className={styles.section_menu} id={menuId}>
           {navItems.map((item, i) => (
             <li key={i}>
               <a
