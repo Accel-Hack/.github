@@ -105,7 +105,6 @@ const TabMenu: React.FC = () => {
         className={`${styles.menuButton} ${isOpen ? styles.menuButtonOpen : ''}`}
         aria-label={isOpen ? 'ページメニューを閉じる' : 'ページメニューを開く'}
         aria-expanded={isOpen}
-        aria-controls="mobile-page-menu"
         onClick={() => setIsOpen((current) => !current)}
       >
         <span className={styles.menuButtonLabel} aria-hidden="true">
@@ -138,7 +137,6 @@ const TabMenu: React.FC = () => {
       {isOpen && (
         <div
           ref={menuRef}
-          id="mobile-page-menu"
           className={styles.mobileMenu}
           aria-modal="true"
           role="dialog"
