@@ -15,13 +15,41 @@ import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 
 const titleMap: { [key: string]: string } = {
   about: 'About',
-  works: 'Works',
+  services: 'Service',
+  service: 'Works',
   recruit: 'Recruit',
   blog: 'Blog',
   news: 'News',
 };
 
 const navItemMap: { [key: string]: NavItem[] } = {
+  services: [
+    {
+      id: 'section0',
+      num: '',
+      title: 'セクションを選ぶ',
+    },
+    {
+      id: 'section1',
+      num: '01',
+      title: 'AI導入支援',
+    },
+    {
+      id: 'section2',
+      num: '02',
+      title: 'システム開発',
+    },
+    {
+      id: 'section3',
+      num: '03',
+      title: '進め方',
+    },
+    {
+      id: 'section4',
+      num: '04',
+      title: '自社プロダクト',
+    },
+  ],
   recruit: [
     {
       id: 'section1',
