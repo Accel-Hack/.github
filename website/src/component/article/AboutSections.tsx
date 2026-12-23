@@ -207,20 +207,26 @@ const companyItems = [
 const AboutSections: React.FC = () => {
   return (
     <>
-      <section className={styles.section} id="section1" aria-label="mission">
+      <section
+        className={styles.section}
+        id="section1"
+        aria-labelledby="mission"
+      >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>01 / Mission</div>
-          <div className={styles.sectionHeading}>ミッション</div>
+          <h2 className={styles.sectionHeading} id="mission">
+            ミッション
+          </h2>
         </div>
 
         <div className={styles.content}>
-          <div className={styles.statement}>
+          <h3 className={styles.statement}>
             アイデアが、
             <br />
             途中で終わらない
             <br className="small_media_visible" />
             世界へ。
-          </div>
+          </h3>
           <div className={styles.contentBody}>
             <div className={styles.contentTitle}>
               0→1で諦めさせない。
@@ -248,11 +254,13 @@ const AboutSections: React.FC = () => {
       <section
         className={styles.section}
         id="section2"
-        aria-label="perspective"
+        aria-labelledby="perspective"
       >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>02 / Perspective</div>
-          <div className={styles.sectionHeading}>2人の視点</div>
+          <h2 className={styles.sectionHeading} id="perspective">
+            2人の視点
+          </h2>
           <div className={styles.intro}>
             0→1と1→100。
             <br className="small_media_visible" />
@@ -280,7 +288,7 @@ const AboutSections: React.FC = () => {
                       <div className={styles.role}>{member.role}</div>
                       <div className={styles.name}>{member.name}</div>
                     </div>
-                    <div className={styles.keyword}>{member.keyword}</div>
+                    <h3 className={styles.keyword}>{member.keyword}</h3>
                   </div>
                   <div className={styles.thought}>
                     <div className={styles.thoughtIntro}>{member.thought}</div>
@@ -314,10 +322,16 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section3" aria-label="values">
+      <section
+        className={styles.section}
+        id="section3"
+        aria-labelledby="values"
+      >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>03 / Values</div>
-          <div className={styles.sectionHeading}>3つの行動指針</div>
+          <h2 className={styles.sectionHeading} id="values">
+            3つの行動指針
+          </h2>
           <div className={styles.intro}>
             AccelHackの全員が、
             <br className="small_media_visible" />
@@ -333,7 +347,7 @@ const AboutSections: React.FC = () => {
             >
               <div className={styles.rowName}>
                 <div className={styles.nameLabel}>{item.label}</div>
-                <div className={styles.nameTitle}>{item.title}</div>
+                <h3 className={styles.nameTitle}>{item.title}</h3>
                 <div className={styles.nameCaption}>{item.caption}</div>
               </div>
               <div className={styles.valueText}>{item.text}</div>
@@ -345,11 +359,13 @@ const AboutSections: React.FC = () => {
       <section
         className={styles.section}
         id="section4"
-        aria-label="how we work"
+        aria-labelledby="how we work"
       >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>04 / How We Work</div>
-          <div className={styles.sectionHeading}>思いを形にしている仕組み</div>
+          <h2 className={styles.sectionHeading} id="how we work">
+            思いを形にしている仕組み
+          </h2>
           <div className={styles.intro}>
             ミッションと行動指針を、
             <br className="small_media_visible" />
@@ -365,7 +381,7 @@ const AboutSections: React.FC = () => {
               <div className={styles.cardBody}>
                 <div className={styles.cardTitle}>
                   <div className={styles.category}>{item.category}</div>
-                  <div className={styles.cardHeading}>{item.heading}</div>
+                  <h3 className={styles.cardHeading}>{item.heading}</h3>
                 </div>
                 <div className={styles.description}>{item.description}</div>
                 <div className={styles.meta}>
@@ -386,10 +402,16 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section5" aria-label="company">
+      <section
+        className={styles.section}
+        id="section5"
+        aria-labelledby="company"
+      >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>05 / Company</div>
-          <div className={styles.sectionHeading}>会社概要</div>
+          <h2 className={styles.sectionHeading} id="company">
+            会社概要
+          </h2>
         </div>
 
         <div className={styles.valuesContent}>
@@ -405,10 +427,16 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} id="section6" aria-label="access">
+      <section
+        className={styles.section}
+        id="section6"
+        aria-labelledby="access"
+      >
         <div className={styles.sectionHead}>
           <div className={styles.sectionLabel}>06 / Access</div>
-          <div className={styles.sectionHeading}>アクセス</div>
+          <h2 className={styles.sectionHeading} id="access">
+            アクセス
+          </h2>
         </div>
 
         <div className={styles.accessContent}>
@@ -443,15 +471,15 @@ const AboutSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.contact} aria-label="contact-panel">
+      <section className={styles.contact} aria-labelledby="contact-panel">
         <div className={styles.contactPanel}>
           <div className={styles.sectionHead}>
             <div className={styles.sectionLabel}>Contact</div>
-            <div className={styles.sectionHeading}>
+            <h2 className={styles.sectionHeading} id="contact-panel">
               プロジェクトの
               <br className="small_media_visible" />
               ご相談
-            </div>
+            </h2>
             <div className={styles.intro}>
               課題の整理から設計・開発まで、どの段階からでもご相談いただけます。まずはお気軽にお問い合わせください。
             </div>

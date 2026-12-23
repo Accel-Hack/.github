@@ -24,11 +24,11 @@ const AboutIntro: React.FC = () => {
       >
         <div className={styles.diamond}></div>
         <div className={styles.title}>ACCELHACK/ABOUT</div>
-        <div className={styles.catch}>
+        <h1 className={styles.catch} id="about-intro">
           アクセル全開、
           <br className="small_media_visible" />
           妥協ゼロ。
-        </div>
+        </h1>
         <div className={styles.tagline}>
           {items.map((item, index) => (
             <div className={styles.item} key={index}>
