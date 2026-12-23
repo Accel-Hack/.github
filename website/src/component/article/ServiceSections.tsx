@@ -126,11 +126,17 @@ const productItems = [
 const ServiceSections: React.FC = () => {
   return (
     <>
-      <section className={styles.section} aria-label="AI導入支援" id="section1">
+      <section
+        className={styles.section}
+        aria-labelledby="ai-enablement"
+        id="section1"
+      >
         <div className={styles.intro}>
           <div className={styles.introHead}>
             <div className={styles.index}>01 / AI Enablement</div>
-            <div className={styles.introHeading}>AI導入支援</div>
+            <h2 className={styles.introHeading} id="ai-enablement">
+              AI導入支援
+            </h2>
             <div className={styles.lead}>
               生成AIを「試して終わり」にせず、日々の業務で使い続けられる状態をつくります。今お使いの環境を活かしながら、ツールの導入から社内への定着までを支援します。
             </div>
@@ -142,7 +148,7 @@ const ServiceSections: React.FC = () => {
           />
         </div>
         <div className={styles.block}>
-          <div className={styles.subHeading}>支援内容</div>
+          <h3 className={styles.subHeading}>支援内容</h3>
           <div className={styles.offers}>
             {AIOfferItems.map((item, index) => (
               <div
@@ -151,7 +157,7 @@ const ServiceSections: React.FC = () => {
               >
                 <div className={styles.rowHead}>
                   <div className={styles.rowIndex}>{item.index}</div>
-                  <div className={styles.rowHeading}>{item.heading}</div>
+                  <h4 className={styles.rowHeading}>{item.heading}</h4>
                 </div>
                 <div className={styles.rowDesc}>
                   <div className={styles.desc}>{item.desc}</div>
@@ -161,7 +167,7 @@ const ServiceSections: React.FC = () => {
           </div>
         </div>
         <div className={styles.block}>
-          <div className={styles.subHeading}>こんなご要望にお応えします</div>
+          <h3 className={styles.subHeading}>こんなご要望にお応えします</h3>
           <div className={styles.requests}>
             {AIRequestItems.map((item, index) => (
               <div className={styles.request} key={index}>
@@ -183,13 +189,15 @@ const ServiceSections: React.FC = () => {
 
       <section
         className={styles.section}
-        aria-label="システム開発"
+        aria-labelledby="development"
         id="section2"
       >
         <div className={styles.intro}>
           <div className={styles.introHead}>
             <div className={styles.index}>02 / Development</div>
-            <div className={styles.introHeading}>システム開発</div>
+            <h2 className={styles.introHeading} id="development">
+              システム開発
+            </h2>
             <div className={styles.lead}>
               生成AIを活用した開発手法で、要件の整理から実装・運用までを一貫して担います。新しいシステムづくりから、他社が作ったシステムの引き継ぎまで対応します。
             </div>
@@ -201,7 +209,7 @@ const ServiceSections: React.FC = () => {
           />
         </div>
         <div className={styles.block}>
-          <div className={styles.subHeading}>支援内容</div>
+          <h3 className={styles.subHeading}>支援内容</h3>
           <div className={styles.offers}>
             {systemOfferItems.map((item, index) => (
               <div
@@ -210,7 +218,7 @@ const ServiceSections: React.FC = () => {
               >
                 <div className={styles.rowHead}>
                   <div className={styles.rowIndex}>{item.index}</div>
-                  <div className={styles.rowHeading}>{item.heading}</div>
+                  <h4 className={styles.rowHeading}>{item.heading}</h4>
                 </div>
                 <div className={styles.rowDesc}>
                   <div className={styles.desc}>{item.desc}</div>
@@ -220,7 +228,7 @@ const ServiceSections: React.FC = () => {
           </div>
         </div>
         <div className={styles.block}>
-          <div className={styles.subHeading}>こんなご要望にお応えします</div>
+          <h3 className={styles.subHeading}>こんなご要望にお応えします</h3>
           <div className={styles.requests}>
             {systemRequestItems.map((item, index) => (
               <div className={styles.request} key={index}>
@@ -240,11 +248,17 @@ const ServiceSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="進め方" id="section3">
+      <section
+        className={styles.section}
+        aria-labelledby="process"
+        id="section3"
+      >
         <div className={styles.intro}>
           <div className={styles.introHead}>
             <div className={styles.index}>03 / Process</div>
-            <div className={styles.introHeading}>進め方</div>
+            <h2 className={styles.introHeading} id="process">
+              進め方
+            </h2>
             <div className={styles.lead}>
               AI導入支援・システム開発のどちらも、次の流れで進めます。
             </div>
@@ -255,7 +269,7 @@ const ServiceSections: React.FC = () => {
             <React.Fragment key={index}>
               <div className={styles.step}>
                 <div className={styles.index}>{item.index}</div>
-                <div className={styles.rowHeading}>{item.heading}</div>
+                <h3 className={styles.rowHeading}>{item.heading}</h3>
                 <div className={styles.stepDesc}>{item.desc}</div>
               </div>
               {index !== 3 && (
@@ -270,13 +284,15 @@ const ServiceSections: React.FC = () => {
 
       <section
         className={styles.section}
-        aria-label="自社プロダクト"
+        aria-labelledby="products"
         id="section4"
       >
         <div className={styles.intro}>
           <div className={styles.introHead}>
             <div className={styles.index}>04 / Products</div>
-            <div className={styles.introHeading}>自社プロダクト</div>
+            <h2 className={styles.introHeading} id="products">
+              自社プロダクト
+            </h2>
             <div className={styles.lead}>
               業種や課題に合わせて開発した、AccelHackの自社プロダクトです。詳しい内容や料金は、各サービスのサイトでご覧いただけます。
             </div>
@@ -319,15 +335,15 @@ const ServiceSections: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.contact} aria-label="contact-panel">
+      <section className={styles.contact} aria-labelledby="contact-panel">
         <div className={styles.contactPanel}>
           <div className={styles.introHead}>
             <div className={styles.index}>Contact</div>
-            <div className={styles.introHeading}>
+            <h2 className={styles.introHeading} id="contact-panel">
               プロジェクトの
               <br className="small_media_visible" />
               ご相談
-            </div>
+            </h2>
             <div className={styles.lead}>
               課題の整理から設計・開発まで、どの段階からでもご相談いただけます。まずはお気軽にお問い合わせください。
             </div>

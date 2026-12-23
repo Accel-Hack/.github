@@ -34,13 +34,13 @@ const ServiceIntro: React.FC = () => {
       <div className={styles.intro}>
         <div className={styles.introHead}>
           <div className={styles.index}>Our Services</div>
-          <div className={styles.catch}>
+          <h1 className={styles.catch} id="service-intro">
             AIと開発の力で、
             <br className="small_media_visible" />
             アイデアを
             <br className="small_media_visible" />
             形にする。
-          </div>
+          </h1>
         </div>
         <div className={styles.introLead}>
           AccelHackは、生成AIの導入支援とシステム開発で企業の課題に応えるとともに、自社プロダクトを通じて新しい価値を世の中に届けています。
@@ -51,7 +51,7 @@ const ServiceIntro: React.FC = () => {
           <Link className={styles.entry} href={item.href} key={index}>
             <div className={styles.textContainer}>
               <div className={styles.index}>{item.index}</div>
-              <div className={styles.title}>{item.title}</div>
+              <h2 className={styles.title}>{item.title}</h2>
               <div className={styles.desc}>{item.desc}</div>
             </div>
 

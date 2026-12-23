@@ -36,6 +36,7 @@
   line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--color-text-default);
+  margin: 0;
 }
 
 .lead {
@@ -69,6 +70,7 @@
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--color-text-default);
+  margin: 0;
 }
 
 .offers {
@@ -114,6 +116,7 @@
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--color-text-default);
+  margin: 0;
 }
 
 .rowDesc {
@@ -445,7 +448,7 @@
 
   .titleImage {
     width: 100%;
-    height: 207px;
+    aspect-ratio: 311/207;
   }
 
   .block {
