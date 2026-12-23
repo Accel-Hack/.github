@@ -15,21 +15,21 @@ type Props = {
 };
 
 const PullDown: React.FC<Props> = ({ navItems, placeHolder }: Props) => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [activeId, setActiveId] = React.useState(navItems[0].id);
-  const pullDownRef = React.useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const menuId = useId();
   const navItemList = placeHolder
     ? [
         {
-          id: '',
+          id: 'section0',
           num: '',
           title: 'セクションを選ぶ',
         },
         ...navItems,
       ]
     : navItems;
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [activeId, setActiveId] = React.useState(navItemList[0].id);
+  const pullDownRef = React.useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
 
   useEffect(() => {
     if (!isOpen) return;

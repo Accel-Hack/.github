@@ -1,11 +1,11 @@
 import React from 'react';
 import AboutSections from '@/component/article/AboutSections';
-import ContentNavigation from '@/component/organism/ContentNavigation';
+import AboutIntro from '@/component/article/AboutIntro';
 
 const AboutPage: React.FC = () => {
   return (
     <>
-      <ContentNavigation page="about" />
+      <AboutIntro />
       <AboutSections />
     </>
   );
