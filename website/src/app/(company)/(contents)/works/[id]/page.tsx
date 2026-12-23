@@ -59,12 +59,17 @@ export default async function WorksDetail({
 
   return (
     <div className={styles.page}>
-      <section className={styles.introduction} aria-label={'お客様紹介'}>
+      <section
+        className={styles.introduction}
+        aria-labelledby="customer-introduction"
+      >
         <div className={styles.top}>
           <div className={styles.textArea}>
             <div className={styles.message}>
               <div className={styles.clientName}>{work.client}</div>
-              <div className={styles.messageTitle}>{work.headline}</div>
+              <h1 className={styles.messageTitle} id="customer-introduction">
+                {work.headline}
+              </h1>
               <div className={styles.tags}>
                 {work.category} / {work.supports.join(' / ')}
               </div>
