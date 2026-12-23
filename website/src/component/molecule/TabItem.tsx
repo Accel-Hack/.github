@@ -8,12 +8,14 @@ type Props = {
   page: Page;
   type: 'primary' | 'secondary';
   isCurrent?: boolean;
+  onClick?: () => void;
 };
 
 const TabItem: React.FC<Props> = ({
   page,
   type = 'primary',
   isCurrent = false,
+  onClick,
 }: Props) => {
   const item = (page: Page) => {
     switch (page) {
@@ -39,6 +41,7 @@ const TabItem: React.FC<Props> = ({
       href={page}
       className={`${styles.container} ${isCurrent ? styles.current : ''}`}
       aria-current={isCurrent ? 'page' : undefined}
+      onClick={onClick}
     >
       <div
         className={`${styles.content} ${type == 'primary' ? styles.primary : styles.secondary}`}

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-// import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import TabItem from '@/component/molecule/TabItem';
 import { Page } from '@/enum/Page';
@@ -9,6 +8,35 @@ import styles from './TabMenu.module.css';
 
 const MainTabs = [Page.ABOUT, Page.WORKS, Page.RECRUIT, Page.BLOG];
 const SubTabs = [Page.CONTACT];
+
+function lockScroll() {
+  const targets: Array<{
+    el: HTMLElement;
+    overflow: string;
+    scrollTop: number;
+  }> = [];
+
+  const container =
+    document.getElementById('content') ??
+    document.querySelector<HTMLElement>('[class*="layout_container"]');
+
+  for (const el of [document.documentElement, document.body, container]) {
+    if (!el) continue;
+    targets.push({
+      el,
+      overflow: el.style.overflow,
+      scrollTop: el.scrollTop,
+    });
+    el.style.overflow = 'hidden';
+  }
+
+  return () => {
+    for (const { el, overflow, scrollTop } of targets) {
+      el.style.overflow = overflow;
+      el.scrollTop = scrollTop;
+    }
+  };
+}
 
 const TabMenu: React.FC = () => {
   const pathname = usePathname();
@@ -28,8 +56,8 @@ const TabMenu: React.FC = () => {
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockScroll();
+
     toggleRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -64,8 +92,8 @@ const TabMenu: React.FC = () => {
     document.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
+      unlockScroll();
     };
   }, [isOpen]);
 
@@ -124,6 +152,7 @@ const TabMenu: React.FC = () => {
                     type="primary"
                     page={page}
                     isCurrent={isCurrent(page)}
+                    onClick={() => setIsOpen(false)}
                   />
                 </div>
               ))}
@@ -136,21 +165,6 @@ const TabMenu: React.FC = () => {
               ))}
             </div>
           </div>
-
-          {/* <div className={styles.mobileFooter}>
-            <Link
-              href={Page.CONTACT}
-              className={styles.contactLink}
-              onClick={() => setIsOpen(false)}
-            >
-              <span>
-                <small>05 / CONNECT</small>
-                Contact
-              </span>
-              <b aria-hidden="true">↗</b>
-            </Link>
-            <p>ACCEL YOUR INNOVATION</p>
-          </div> */}
         </div>
       )}
     </nav>
