@@ -8,20 +8,22 @@ const buttonItems = [
 
 const JoinUsArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
+    <section className={styles.wrapper} aria-labelledby="join-us" id="section1">
       <div className={styles.left}>
         <div className={styles.text_container}>
-          <div id="section1" className={styles.section_head}>
+          <div className={styles.section_head}>
             <div className={styles.section_head_index}>01 / Join Us</div>
-            <div className={styles.section_head_title}>採用メッセージ</div>
+            <h2 className={styles.section_head_title} id="join-us">
+              採用メッセージ
+            </h2>
           </div>
-          <div className={styles.contents_title}>
+          <h1 className={styles.contents_title}>
             <p>
               技術を使って、
               <br />
               課題のその先へ。
             </p>
-          </div>
+          </h1>
           <div className={styles.contents_message}>
             <p>
               つくることが好き。相手の課題に向き合いたい。
@@ -42,7 +44,7 @@ const JoinUsArticle: React.FC = () => {
       <div className={styles.image_container}>
         {/* <Image src={} alt={} width={640} height={420} /> */}
       </div>
-    </div>
+    </section>
   );
 };
 

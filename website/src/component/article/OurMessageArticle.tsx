@@ -18,18 +18,24 @@ const portraitItems = [
 
 const OurMessageArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
-      <div id="section2" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      aria-labelledby="our-message"
+      id="section2"
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>02 / Our Message</div>
-        <div className={styles.section_head_title}>代表の挨拶</div>
+        <h2 className={styles.section_head_title} id="our-message">
+          代表の挨拶
+        </h2>
       </div>
       <div className={styles.contents}>
         <div className={styles.left}>
-          <div className={styles.contents_title}>
+          <h3 className={styles.contents_title}>
             問いを持ち、
             <br />
             ともにつくる仲間へ。
-          </div>
+          </h3>
           <div className={styles.contents_message}>
             <div className={styles.message_paragraph}>
               私たちが大切にしているのは、技術を使って誰かの困りごとを解決すること
@@ -56,13 +62,13 @@ const OurMessageArticle: React.FC = () => {
               </div>
               <div className={styles.title}>
                 <div className={styles.role}>{item.role}</div>
-                <div className={styles.name}>{item.name}</div>
+                <h3 className={styles.name}>{item.name}</h3>
               </div>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

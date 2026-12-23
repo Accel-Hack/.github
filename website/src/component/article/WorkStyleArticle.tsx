@@ -50,10 +50,16 @@ const items = [
 
 const WorkStyleArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
-      <div id="section5" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      id="section5"
+      aria-labelledby="workstyle"
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>05 / Workstyle</div>
-        <div className={styles.section_head_title}>働き方・制度</div>
+        <h2 className={styles.section_head_title} id="workstyle">
+          働き方・制度
+        </h2>
       </div>
       <div className={styles.section_main}>
         {items.map((rowItems, rowIndex) => (
@@ -64,7 +70,7 @@ const WorkStyleArticle: React.FC = () => {
                 key={index}
               >
                 <div className={styles.item_label}>{item.label}</div>
-                <div className={styles.item_value}>{item.value}</div>
+                <h3 className={styles.item_value}>{item.value}</h3>
                 <div className={styles.item_note}>
                   {item.text1}
                   <br />
@@ -75,7 +81,7 @@ const WorkStyleArticle: React.FC = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

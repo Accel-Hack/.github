@@ -22,10 +22,16 @@ const items = [
 
 const WhyAccelHackArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
-      <div id="section4" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      id="section4"
+      aria-labelledby="why-accelHack"
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>04 / Why AccelHack</div>
-        <div className={styles.section_head_title}>働く魅力</div>
+        <h2 className={styles.section_head_title} id="why-accelHack">
+          働く魅力
+        </h2>
         <div className={styles.section_head_intro}>
           AccelHackで働く魅力は、大きく２つあります。
         </div>
@@ -53,7 +59,7 @@ const WhyAccelHackArticle: React.FC = () => {
                 </div>
                 <div className={styles.card_body}>
                   <div className={styles.card_header}>
-                    <div className={styles.title}>{item.title}</div>
+                    <h3 className={styles.title}>{item.title}</h3>
                     <div className={styles.description}>{item.description}</div>
                   </div>
 
@@ -69,7 +75,7 @@ const WhyAccelHackArticle: React.FC = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

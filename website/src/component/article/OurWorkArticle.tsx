@@ -35,17 +35,23 @@ const portraitItems = [
 
 const OurWorkArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
-      <div id="section3" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      id="section3"
+      aria-labelledby="our-work"
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>03 / Our Work</div>
-        <div className={styles.section_head_title}>AccelHackでできる仕事</div>
+        <h2 className={styles.section_head_title} id="our-work">
+          AccelHackでできる仕事
+        </h2>
       </div>
       <div className={styles.statement}>
-        <div className={styles.statement_title}>
+        <h3 className={styles.statement_title}>
           企業の課題に、
           <br className="small_media_visible" />
           ソフトウェアで応える。
-        </div>
+        </h3>
         <div className={styles.statement_message}>
           案件の種類と、関われる職種を紹介します。
         </div>
@@ -65,11 +71,11 @@ const OurWorkArticle: React.FC = () => {
             <div className={styles.card_text}>
               <div className={styles.card_header}>
                 <div className={styles.category}>{item.category}</div>
-                <div className={styles.title}>
+                <h4 className={styles.title}>
                   {item.title1}
                   <br />
                   {item.title2}
-                </div>
+                </h4>
               </div>
               <div className={styles.card_description}>{item.description}</div>
               <div className={styles.card_position}>
@@ -91,7 +97,7 @@ const OurWorkArticle: React.FC = () => {
         <span className={styles.note_highlight_text}>06 募集ポジション</span>
         」でご確認ください。
       </div>
-    </div>
+    </section>
   );
 };
 

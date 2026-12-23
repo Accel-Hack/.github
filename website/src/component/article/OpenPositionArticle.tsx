@@ -40,10 +40,16 @@ const positionItems = [
 
 const OpenPositionArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
-      <div id="section6" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      id="section6"
+      aria-labelledby="open-positions"
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>06 / Open Positions</div>
-        <div className={styles.section_head_title}>募集ポジション</div>
+        <h2 className={styles.section_head_title} id="open-positions">
+          募集ポジション
+        </h2>
         <div className={styles.section_head_note}>
           役割と条件から、自分に合う <br className="small_media_visible" />
           ポジションを探してください。 <br className="small_media_visible" />
@@ -56,7 +62,7 @@ const OpenPositionArticle: React.FC = () => {
           <div className={styles.card} key={i}>
             <div className={styles.card_text}>
               <div className={styles.text_header}>
-                <div className={styles.name}>{item.name}</div>
+                <h3 className={styles.name}>{item.name}</h3>
                 <div className={styles.name_ja}>{item.jname}</div>
               </div>
               <div className={styles.text_target}>{item.target}</div>
@@ -81,7 +87,7 @@ const OpenPositionArticle: React.FC = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

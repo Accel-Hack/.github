@@ -29,6 +29,7 @@
   line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--color-text-default);
+  margin: 0;
 }
 
 .section_head_intro {
@@ -107,6 +108,7 @@
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.01em;
+  margin: 0;
 }
 
 .description {

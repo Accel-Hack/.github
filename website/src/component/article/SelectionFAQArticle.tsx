@@ -46,10 +46,16 @@ const faqItems = [
 ];
 const SelectionFAQArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper}>
-      <div id="section7" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      id="section7"
+      aria-labelledby="selection-and-faq"
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>07 / Selection & FAQ</div>
-        <div className={styles.section_head_title}>選考の流れ・FAQ</div>
+        <h2 className={styles.section_head_title} id="selection-and-faq">
+          選考の流れ・FAQ
+        </h2>
         <div className={styles.section_head_note}>
           エントリーから内定までの流れと、{' '}
           <br className="small_media_visible" />
@@ -58,14 +64,14 @@ const SelectionFAQArticle: React.FC = () => {
       </div>
 
       <div className={styles.section_flow}>
-        <div className={styles.sub_heading}>選考の流れ</div>
+        <h3 className={styles.sub_heading}>選考の流れ</h3>
         <div className={styles.flow_steps}>
           {flowItems.map((item, i) => (
             <Fragment key={i}>
               <div className={styles.card}>
                 <div className={styles.label}>{item.label}</div>
                 <div className={styles.text_container}>
-                  <div className={styles.title}>{item.title}</div>
+                  <h4 className={styles.title}>{item.title}</h4>
                   <div className={styles.text_description}>
                     {item.description}
                   </div>
@@ -78,13 +84,13 @@ const SelectionFAQArticle: React.FC = () => {
       </div>
 
       <div className={styles.section_faq}>
-        <div className={styles.sub_heading}>よくある質問</div>
+        <h3 className={styles.sub_heading}>よくある質問</h3>
         <div className={styles.faq_panel}>
           {faqItems.map((item, i) => (
             <details className={styles.faq} key={i}>
               <summary className={styles.question}>
                 <div className={styles.q_mark}>Q</div>
-                <div className={styles.q_text}>{item.q}</div>
+                <h4 className={styles.q_text}>{item.q}</h4>
                 <ChevronDownIcon className={styles.toggle_faq} />
               </summary>
               <div className={styles.answer}>
@@ -95,7 +101,7 @@ const SelectionFAQArticle: React.FC = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

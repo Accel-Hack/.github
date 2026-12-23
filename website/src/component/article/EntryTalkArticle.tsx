@@ -4,14 +4,19 @@ import { Page } from '@/enum/Page';
 
 const EntryTalkArticle: React.FC = () => {
   return (
-    <div className={styles.wrapper} data-content-section-rail>
-      <div id="section8" className={styles.section_head}>
+    <section
+      className={styles.wrapper}
+      id="section8"
+      aria-labelledby="entry-ad-talk"
+      data-content-section-rail
+    >
+      <div className={styles.section_head}>
         <div className={styles.section_head_index}>08 / Entry & Talk</div>
-        <div className={styles.section_head_title}>
+        <h2 className={styles.section_head_title} id="entry-ad-talk">
           応募・
           <br className="small_media_visible" />
           カジュアル面談
-        </div>
+        </h2>
         <div className={styles.section_head_note}>
           応募したい方も、
           <br className="small_media_visible" />
@@ -45,7 +50,7 @@ const EntryTalkArticle: React.FC = () => {
           （３営業日以内にご連絡します）
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
