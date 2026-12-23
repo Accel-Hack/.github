@@ -406,6 +406,7 @@
   gap: var(--spacing-md);
   border-top: var(--border-width-sm) dashed var(--color-border-default);
   box-sizing: border-box;
+  margin-top: auto;
 }
 
 .metaRow {
@@ -440,6 +441,7 @@
   padding: var(--spacing-md) var(--spacing-lg);
   border-top: var(--border-width-sm) solid var(--color-border-default);
   box-sizing: border-box;
+  margin-top: auto;
 }
 
 .linkBox {
