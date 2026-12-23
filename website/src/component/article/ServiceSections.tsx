@@ -109,17 +109,17 @@ const productItems = [
   },
   {
     image: { href: '', name: 'AI-Pal' },
-    category: '向け',
+    category: '全企業向け',
     name: 'AI-Pal',
-    desc: '',
-    link: '',
+    desc: 'pal（パル）は、ふだんの言葉で仕事を頼める、可愛いAIの相棒です。プロンプトを書かなくても、パルと相談しながら仕事の手順をつくり、使った感想から少しずつ育てられます。育てたパルはチームにシェアして、一人の工夫を組織の力にできます。',
+    link: 'https://web.ai-pal.cloud/',
   },
   {
     image: { href: '', name: 'TenPla' },
-    category: '向け',
+    category: '全企業向け',
     name: 'TenPla',
-    desc: '',
-    link: '',
+    desc: 'TenPlaは、AccelHackの担当者が業務の相談を受け、自社の仕事に合う業務システムを一からつくる超低額のコンサルティングサービスです。初回相談・初期案作成・見積もりまで無料で、試作した画面を実際に触りながら、現場で使える形に仕上げていきます。',
+    link: 'https://ten-pla.com/',
   },
 ];
 
@@ -303,10 +303,15 @@ const ServiceSections: React.FC = () => {
                 </div>
                 <div className={styles.desc}>{item.desc}</div>
                 <div className={styles.productRoute}>
-                  <Link className={styles.link} href={item.link}>
+                  <a
+                    className={styles.link}
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <div className={styles.linkText}>サービスサイトを見る</div>
                     <Cursor className={styles.diagonalCursor} />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
