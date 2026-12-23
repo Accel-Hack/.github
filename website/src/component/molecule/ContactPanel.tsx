@@ -6,11 +6,13 @@ import { Page } from '@/enum/Page';
 
 const ContactPanel: React.FC = () => {
   return (
-    <section className={styles.sectionContact} aria-label="contact-panel">
+    <section className={styles.sectionContact} aria-labelledby="contact-panel">
       <div className={styles.contactPanel} aria-label="お問い合わせ">
         <div className={styles.panelHeader}>
           <div className={styles.label}>Contact</div>
-          <div className={styles.headerHeading}>プロジェクトのご相談</div>
+          <h2 className={styles.headerHeading} id="contact-panel">
+            プロジェクトのご相談
+          </h2>
           <div className={styles.headerLead}>
             課題の整理から設計・開発まで、どの段階からでもご相談いただけます。まずはお気軽にお問い合わせください。
           </div>

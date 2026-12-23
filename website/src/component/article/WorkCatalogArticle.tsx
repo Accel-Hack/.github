@@ -62,9 +62,11 @@ const WorkCatalogArticle: React.FC = () => {
 
   return (
     <div className={styles.page}>
-      <section className={styles.sectionHeader} aria-label="works-title">
+      <section className={styles.sectionHeader} aria-labelledby="works-title">
         <div className={styles.headerLabel}>Project Catalog</div>
-        <div className={styles.statement}>領域を横断して、実績を見つける。</div>
+        <h1 className={styles.statement} id="works-title">
+          領域を横断して、実績を見つける。
+        </h1>
         <div className={styles.lead}>
           業界や支援範囲から、AccelHackが向き合ってきたプロジェクトを探せます。
         </div>
@@ -128,7 +130,7 @@ const WorkCatalogArticle: React.FC = () => {
                     {work.client && (
                       <p className={styles.clientName}>{work.client}</p>
                     )}
-                    <div className={styles.title}>{work.headline}</div>
+                    <h2 className={styles.title}>{work.headline}</h2>
                     <div className={styles.cardFooter}>
                       <div className={styles.tags}>
                         {work.category} / {work.supports.join(' / ')}
