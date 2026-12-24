@@ -126,6 +126,10 @@ const linkMap: { [key: string]: { text: string; url: string } } = {
     text: '実績一覧へ戻る',
     url: Page.WORKS,
   },
+  news: {
+    text: 'お知らせ一覧へ戻る',
+    url: Page.NEWS,
+  },
 };
 
 const placeHolder: { [key: string]: boolean } = {
