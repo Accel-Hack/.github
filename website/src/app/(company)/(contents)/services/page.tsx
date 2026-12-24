@@ -1,8 +1,14 @@
 import React from 'react';
-import WorkCatalogArticle from '@/component/article/WorkCatalogArticle';
+import ServiceSections from '@/component/article/ServiceSections';
+import ServiceIntro from '@/component/article/ServiceIntro';
 
-const ServicePage: React.FC = () => {
-  return <WorkCatalogArticle />;
+const ServicesPage: React.FC = () => {
+  return (
+    <>
+      <ServiceIntro />
+      <ServiceSections />
+    </>
+  );
 };
 
-export default ServicePage;
+export default ServicesPage;
