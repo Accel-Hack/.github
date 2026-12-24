@@ -16,7 +16,7 @@ import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 const titleMap: { [key: string]: string } = {
   about: 'About',
   services: 'Service',
-  service: 'Works',
+  works: 'Works',
   recruit: 'Recruit',
   blog: 'Blog',
   news: 'News',

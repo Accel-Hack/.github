@@ -6,6 +6,7 @@ import styles from './page.module.css';
 import Link from 'next/link';
 import Cursor from '@/asset/img/common/cursor.svg';
 import ContactPanel from '@/component/molecule/ContactPanel';
+import { Page } from '@/enum/Page';
 
 const WorkImage: React.FC<{
   work: WorkCase;
@@ -143,7 +144,7 @@ export default async function WorksDetail({
             <div className={styles.headLabel}>Other Works</div>
             <div className={styles.heading}>その他の実績</div>
           </div>
-          <Link className={styles.link} href={`/service`}>
+          <Link className={styles.link} href={Page.WORKS}>
             <div className={styles.linkText}>実績一覧を見る</div>
             <Cursor className={styles.headCursor} />
           </Link>
@@ -156,7 +157,7 @@ export default async function WorksDetail({
               <Link
                 key={work.id}
                 className={styles.card}
-                href={`/works/${work.id}`}
+                href={`${Page.WORKS}/${work.id}`}
               >
                 <WorkImage work={work} />
 
