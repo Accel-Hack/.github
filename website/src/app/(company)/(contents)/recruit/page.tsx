@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './page.module.css';
+// import ContentFooter from '@/component/layout/ContentFooter';
 
 import JoinUsArticle from '@/component/article/JoinUsArticle';
 import OurMessageArticle from '@/component/article/OurMessageArticle';

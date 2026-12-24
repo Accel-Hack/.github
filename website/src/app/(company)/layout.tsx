@@ -52,7 +52,7 @@ export default function CompanyLayout({
           />
 
           <FrameBottomLine
-            className={`${styles.small_media_frame_top_line} small_media_visible`}
+            className={`${styles.small_media_frame_top_line} small_media_vissible`}
           />
           <ColorSquares
             style={{
