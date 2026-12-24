@@ -121,11 +121,27 @@
     border-bottom: none;
   }
 
+  .row {
+    flex-direction: column;
+    border-top: none;
+    padding: 0;
+  }
+
   .row_item {
     width: 100%;
     gap: var(--spacing-xs);
     padding: var(--spacing-md) 0;
     border-top: var(--border-width-sm) solid var(--color-border-default);
+    box-sizing: border-box;
+  }
+
+  .row_item_1 {
+    border-left: none;
+    border-right: none;
+  }
+
+  .row_item_2 {
+    padding-left: none;
   }
 
   .item_label {
