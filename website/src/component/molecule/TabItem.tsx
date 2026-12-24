@@ -21,6 +21,8 @@ const TabItem: React.FC<Props> = ({
     switch (page) {
       case Page.ABOUT:
         return { caption: 'About', detail: '私たちについて' };
+      case Page.SERVICE:
+        return { caption: 'Service', detail: '支援メニュー' };
       case Page.WORKS:
         return { caption: 'Works', detail: '実績一覧' };
       case Page.RECRUIT:
