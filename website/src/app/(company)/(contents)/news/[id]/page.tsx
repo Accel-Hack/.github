@@ -79,7 +79,12 @@ const NewsIdPage = async ({
                 {article.content2.subHeading}
               </div>
               <div className={styles.paragraph}>{article.content2.text}</div>
-              <a className={styles.link} href={article.content2.link}>
+              <a
+                className={styles.link}
+                href={article.content2.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {article.content2.linkText}
               </a>
             </div>
