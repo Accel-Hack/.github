@@ -57,31 +57,37 @@ export default function Home() {
               size="lg"
             />
             <LinkBox
-              href={Page.WORKS}
-              text="Works"
-              subtext="実績一覧"
+              href={Page.SERVICE}
+              text="Service"
+              subtext="支援メニュー"
               size="lg"
             />
           </LinkBoxContainer>
 
           <LinkBoxContainer size="md">
             <LinkBox
+              href={Page.WORKS}
+              text="Works"
+              subtext="実績一覧"
+              size="md"
+            />
+            <LinkBox
               href={Page.RECRUIT}
               text="Recruit"
               subtext="採用情報"
               size="md"
-              variant="recruit"
-            />
-            <LinkBox
-              href={Page.BLOG}
-              text="Blog"
-              subtext="技術ブログ"
-              size="md"
-              variant="blog"
+              badge={true}
             />
           </LinkBoxContainer>
 
           <LinkBoxContainer size="sm">
+            <LinkBox
+              href={Page.BLOG}
+              text="Blog"
+              subtext="技術ブログ"
+              variant="blog"
+              size="sm"
+            />
             <LinkBox
               href={Page.CONTACT}
               text="Contact"
@@ -90,13 +96,6 @@ export default function Home() {
               variant="contact"
               cursorVariant="mint"
             />
-            {/*<LinkBox*/}
-            {/*  href={Page.PRIVACY_POLICY}*/}
-            {/*  text="Privacy Policy"*/}
-            {/*  size="sm"*/}
-            {/*  variant="privacy"*/}
-            {/*  showCursor={false}*/}
-            {/*/>*/}
           </LinkBoxContainer>
         </div>
 
