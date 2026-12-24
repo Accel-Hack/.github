@@ -12,16 +12,14 @@
   display: grid;
   width: 100%;
   max-width: 1440px;
-  grid-template-columns: max(400px, clamp(280px, 27.78vw, 480px)) minmax(0, 1fr);
+  grid-template-columns: clamp(280px, 27.78vw, 480px) minmax(0, 1fr);
   padding: var(--spacing-4xl) var(--spacing-7xl);
   box-sizing: border-box;
   gap: var(--spacing-5xl);
 }
 
 .left_container {
-  max-width: 480px;
-  min-width: 0;
-  width: fit-content;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -36,6 +34,7 @@
 }
 
 .catch_copy {
+  width: 100%;
   font-family: 'axia', 'Noto Sans JP', sans-serif;
   font-size: 32px;
   font-weight: 500;
@@ -49,6 +48,7 @@
 }
 
 .meguru_link {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   gap: 12px;

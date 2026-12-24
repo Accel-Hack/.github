@@ -5,18 +5,11 @@ import { LinkBoxSize } from './LinkBox';
 type Props = {
   size: LinkBoxSize;
   children: React.ReactNode;
-  className?: string;
 };
 
-const LinkBoxContainer: React.FC<Props> = ({
-  size,
-  children,
-  className = '',
-}) => {
+const LinkBoxContainer: React.FC<Props> = ({ size, children }) => {
   return (
-    <div
-      className={`${styles.container} ${styles[`container_${size}`]} ${className}`}
-    >
+    <div className={`${styles.container} ${styles[`container_${size}`]}`}>
       {children}
     </div>
   );

@@ -4,12 +4,7 @@ import styles from './LinkBox.module.css';
 import Cursor from '@/asset/img/common/cursor.svg';
 
 export type LinkBoxSize = 'lg' | 'md' | 'sm';
-export type LinkBoxVariant =
-  | 'default'
-  | 'recruit'
-  | 'blog'
-  | 'contact'
-  | 'privacy';
+export type LinkBoxVariant = 'default' | 'blog' | 'contact';
 export type CursorVariant = 'default' | 'mint';
 
 type Props = {
@@ -19,7 +14,7 @@ type Props = {
   size: LinkBoxSize;
   variant?: LinkBoxVariant;
   cursorVariant?: CursorVariant;
-  className?: string;
+  badge?: boolean;
 };
 
 const LinkBox: React.FC<Props> = ({
@@ -29,7 +24,7 @@ const LinkBox: React.FC<Props> = ({
   size,
   variant = 'default',
   cursorVariant,
-  className = '',
+  badge = false,
 }) => {
   const sizeClass = styles[`link_box_${size}`];
   const variantClass =
@@ -39,19 +34,38 @@ const LinkBox: React.FC<Props> = ({
     : styles[`cursor`];
   const textContainer = styles[`link_box_${size}_textContainer`];
   const textClass = styles[`link_box_${size}_text`];
+  const variantTextClass =
+    variant !== 'default' ? styles[`link_box_${variant}_text`] : '';
   const subtextClass = styles[`link_box_${size}_subtext`];
+  const variantSubTextClass =
+    variant !== 'default' ? styles[`link_box_${variant}_subtext`] : '';
+  const footClass = styles[`foot_${size}`];
 
   return (
     <Link
       href={href}
-      className={`${styles.link_box} ${sizeClass} ${variantClass} ${className}`}
+      className={`${styles.link_box} ${sizeClass} ${variantClass} `}
     >
       <div className={textContainer}>
-        <span className={textClass}>{text}</span>
-        <span className={subtextClass}>{subtext}</span>
+        <span className={` ${textClass} ${variantTextClass} `}>{text}</span>
+        <span className={` ${subtextClass} ${variantSubTextClass} `}>
+          {subtext}
+        </span>
+        {badge && (
+          <div className={styles.mobileBadge}>
+            <div className={styles.label}>募集中</div>
+          </div>
+        )}
       </div>
 
-      <Cursor className={cursorClass} />
+      <div className={`${styles.foot} ${footClass} `}>
+        {badge && (
+          <div className={styles.badge}>
+            <div className={styles.label}>募集中</div>
+          </div>
+        )}
+        <Cursor className={cursorClass} />
+      </div>
     </Link>
   );
 };
