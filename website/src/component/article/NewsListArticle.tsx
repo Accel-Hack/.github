@@ -11,6 +11,13 @@ type Props = {
     title: string;
     thumbnail: string;
     description: string;
+    content1?: { subHeading: string; text: string };
+    content2?: {
+      subHeading: string;
+      text: string;
+      linkText?: string;
+      link?: string;
+    };
   }[];
 };
 
