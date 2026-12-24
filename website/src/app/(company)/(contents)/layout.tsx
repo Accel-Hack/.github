@@ -7,14 +7,15 @@ import styles from './layout.module.css';
 import ContentHeader from '@/component/molecule/ContentHeader';
 import { usePathname } from 'next/navigation';
 import { NavItem } from '@/component/molecule/PullDown';
-
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
+import { Page } from '@/enum/Page';
 import AccelHackLogo from '@/asset/img/layout/background_side_logo.svg';
 
 const titleMap: { [key: string]: string } = {
   about: 'About',
+  services: 'Service',
   works: 'Works',
   recruit: 'Recruit',
   blog: 'Blog',
@@ -22,6 +23,60 @@ const titleMap: { [key: string]: string } = {
 };
 
 const navItemMap: { [key: string]: NavItem[] } = {
+  about: [
+    {
+      id: 'section1',
+      num: '01',
+      title: 'ミッション',
+    },
+    {
+      id: 'section2',
+      num: '02',
+      title: '2人の視点',
+    },
+    {
+      id: 'section3',
+      num: '03',
+      title: '3つの行動指針',
+    },
+    {
+      id: 'section4',
+      num: '04',
+      title: '思いを形にしている仕組み',
+    },
+    {
+      id: 'section5',
+      num: '05',
+      title: '会社概要',
+    },
+    {
+      id: 'section6',
+      num: '06',
+      title: 'アクセス',
+    },
+  ],
+  services: [
+    {
+      id: 'section1',
+      num: '01',
+      title: 'AI導入支援',
+    },
+    {
+      id: 'section2',
+      num: '02',
+      title: 'システム開発',
+    },
+    {
+      id: 'section3',
+      num: '03',
+      title: '進め方',
+    },
+    {
+      id: 'section4',
+      num: '04',
+      title: '自社プロダクト',
+    },
+  ],
   recruit: [
     {
       id: 'section1',
@@ -66,6 +121,17 @@ const navItemMap: { [key: string]: NavItem[] } = {
   ],
 };
 
+const linkMap: { [key: string]: { text: string; url: string } } = {
+  works: {
+    text: '実績一覧へ戻る',
+    url: Page.WORKS,
+  },
+  news: {
+    text: 'お知らせ一覧へ戻る',
+    url: Page.NEWS,
+  },
+};
+
 const placeHolder: { [key: string]: boolean } = {
   about: true,
   recruit: false,
@@ -79,6 +145,7 @@ export default function ContentLayout({
   const pathname = usePathname();
   const pathSegments = pathname.split('/').filter(Boolean);
   const page = pathSegments[0] || '';
+  const isDetail = pathSegments.length > 1;
   const title = titleMap[page] || 'Accel Hack';
 
   return (
@@ -90,6 +157,8 @@ export default function ContentLayout({
               caption={title}
               navItems={navItemMap[page]}
               placeHolder={placeHolder[page]}
+              link={linkMap[page]}
+              isDetail={isDetail}
             />
             <div className={styles.article_container} data-article-container>
               <div className={styles.articles}>{children}</div>
@@ -110,7 +179,6 @@ export default function ContentLayout({
             <SmallMediaFooter />
           </footer>
         </div>
-
         {/* 左右のAccelHackのレイヤー */}
         <div className="small_media_hidden">
           <div className={`${styles.background} ${styles.bg_responsive}`}>

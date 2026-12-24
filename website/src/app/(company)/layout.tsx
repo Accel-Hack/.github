@@ -8,9 +8,10 @@ import FrameSideMiddleLine from '@/asset/img/layout/frame_side_middle_line.svg';
 import FrameCornerTriangle from '@/asset/img/layout/frame_corner_triangle.svg';
 import FrameTopLine from '@/asset/img/layout/frame_top_line.svg';
 import FrameBottomLine from '@/asset/img/layout/frame_bottom_line.svg';
+
 import ColorSquares from '@/asset/img/layout/color_squares.svg';
 
-import Transition from '@/app/(company)/transition';
+import IntroWrapper from '@/component/organism/IntroWrapper';
 
 export default function CompanyLayout({
   children,
@@ -19,7 +20,7 @@ export default function CompanyLayout({
 }>) {
   return (
     <div className={styles.body}>
-      <Transition>
+      <IntroWrapper>
         <header className={styles.header}>
           <Header />
         </header>
@@ -49,8 +50,9 @@ export default function CompanyLayout({
           <FrameTopLine
             className={`${styles.frame_top_line} small_media_hidden`}
           />
+
           <FrameBottomLine
-            className={`${styles.small_media_frame_top_line} small_media_visible`}
+            className={`${styles.small_media_frame_top_line} small_media_vissible`}
           />
           <ColorSquares
             style={{
@@ -92,19 +94,19 @@ export default function CompanyLayout({
           <FrameSideMiddleLine
             style={{
               position: 'absolute',
-              zIndex: -2,
+              // zIndex: -2,
             }}
             className={styles.middle_line_left}
           />
           <FrameSideMiddleLine
             style={{
               position: 'absolute',
-              zIndex: -2,
+              // zIndex: -2,
             }}
             className={styles.middle_line_right}
           />
         </div>
-      </Transition>
+      </IntroWrapper>
 
       {/* 左右のAccelHackのレイヤー */}
       {/* <div className="small_media_hidden">
