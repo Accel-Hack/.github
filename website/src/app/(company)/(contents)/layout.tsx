@@ -7,7 +7,6 @@ import styles from './layout.module.css';
 import ContentHeader from '@/component/molecule/ContentHeader';
 import { usePathname } from 'next/navigation';
 import { NavItem } from '@/component/molecule/PullDown';
-
 import ContentFooter from '@/component/layout/ContentFooter';
 import Footer from '@/component/layout/Footer';
 import SmallMediaFooter from '@/component/layout/SmallMediaFooter';
@@ -110,7 +109,6 @@ export default function ContentLayout({
             <SmallMediaFooter />
           </footer>
         </div>
-
         {/* 左右のAccelHackのレイヤー */}
         <div className="small_media_hidden">
           <div className={`${styles.background} ${styles.bg_responsive}`}>
