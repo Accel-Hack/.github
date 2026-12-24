@@ -140,6 +140,17 @@ export default function Home() {
         </span>
         <TopDiagonalLine className={styles.top_diagonal_line} />
       </div>
+      <div className="small_media_hidden">
+        <footer className={styles.footer} role="contentinfo">
+          <ContentFooter />
+          <Footer />
+        </footer>
+      </div>
+      <div className="small_media_visible">
+        <footer className={styles.small_media_footer} role="contentinfo">
+          <SmallMediaFooter />
+        </footer>
+      </div>
 
       <footer className={styles.footer} role="contentinfo">
         <ContentFooter />
