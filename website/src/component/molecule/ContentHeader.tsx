@@ -35,13 +35,6 @@ const ContentHeader: React.FC<Props> = ({
           <div className={styles.linkText}>{link.text}</div>
         </Link>
       )}
-
-      {link && isDetail && (
-        <Link className={styles.link} href={link.url}>
-          <Cursor className={styles.cursor} />
-          <div className={styles.linkText}>{link.text}</div>
-        </Link>
-      )}
     </div>
   );
 };
